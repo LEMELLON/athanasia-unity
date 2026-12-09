@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a4080ca43b308f47856b80f4df48148, type: 3}
+  m_Name: AthanasiaTheme
+  m_EditorClassIdentifier: Athanasia.Runtime::Athanasia.Theme.AthanasiaThemeSO
+  ParchmentBase: {r: 0.7882353, g: 0.6666667, b: 0.4392157, a: 1}
+  ParchmentLight: {r: 0.90588236, g: 0.83137256, b: 0.65882355, a: 1}
+  ParchmentDark: {r: 0.54509807, g: 0.42352942, b: 0.24313726, a: 1}
+  BackdropDark: {r: 0.13333334, g: 0.09803922, b: 0.07058824, a: 1}
+  InkSepia: {r: 0.16470589, g: 0.11764706, b: 0.078431375, a: 1}
+  AntiqueGold: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+  Talvaris: {r: 0.24313726, g: 0.41960785, b: 0.14117648, a: 1}
+  Liyabarya: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+  Alonawon: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+  Himaraya: {r: 0.7882353, g: 0.827451, b: 0.8627451, a: 1}
+  Aetherya: {r: 0.3647059, g: 0.23137255, b: 0.50980395, a: 1}
+  TileDaan: {r: 0.9607843, g: 0.9490196, b: 0.92156863, a: 1}
+  TilePagsubok: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+  TileKapalaran: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}

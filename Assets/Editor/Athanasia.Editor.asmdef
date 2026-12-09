@@ -1,0 +1,26 @@
+{
+  "name": "Athanasia.Editor",
+  "rootNamespace": "Athanasia.Editor",
+  "references": [
+    "Athanasia.Core",
+    "Athanasia.Runtime",
+    "Unity.2D.Sprite.Editor",
+    "Unity.TextMeshPro",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.2D.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

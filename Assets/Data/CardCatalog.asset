@@ -1,0 +1,972 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbc3b36374cfdbd4fbff7bd7498643a8, type: 3}
+  m_Name: CardCatalog
+  m_EditorClassIdentifier: Athanasia.Runtime::Athanasia.Cards.CardCatalogSO
+  biyayaVisuals:
+  - DeckKind: 0
+    CardId: ISA_PA
+    Title: ISA PA
+    Subtitle: Biyaya
+    BodyText: Magkaroon ng isa pang turno pagkatapos ng kasalukuyang turno
+    BadgeText: BIYAYA
+    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Take one extra turn after this turn ends (cannot be chained).
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 0
+    CardId: SANGGA
+    Title: SANGGA
+    Subtitle: "Biyaya \u2022 Reaksyon"
+    BodyText: Protektahan ang sarili laban sa isang negatibong epekto ng kard
+    BadgeText: REAKSYON
+    AccentColor: {r: 0.11764706, g: 0.5647059, b: 0.65882355, a: 1}
+    IsReaction: 1
+    RequiresTarget: 0
+    BiyayaId: 1
+    FlavorText: 'Reaction card: Cancels one negative Kapalaran/Biyaya effect aimed at you, or the Anino''s haunt.'
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 0
+    CardId: LAKTAW
+    Title: LAKTAW
+    Subtitle: Biyaya
+    BodyText: Ang susunod na manlalaro ay lalaktaw sa kaniyang turno
+    BadgeText: BIYAYA
+    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 2
+    FlavorText: Next player in turn order adds 1 to their skip counter.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 0
+    CardId: BALIKTAD
+    Title: BALIKTAD
+    Subtitle: Biyaya
+    BodyText: Baligtarin ang direksiyon ng paggalaw ng lahat ng manlalaro
+    BadgeText: BIYAYA
+    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 3
+    FlavorText: Reverses turn order (like Uno reverse). Tokens still advance forward.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 0
+    CardId: PALIT_ANYO
+    Title: PALIT ANYO
+    Subtitle: "Biyaya \u2022 May Target"
+    BodyText: Makipagpalit ng puwesto sa isang manlalarong nasa kaparehong lupain
+    BadgeText: TARGET
+    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    IsReaction: 0
+    RequiresTarget: 1
+    BiyayaId: 4
+    FlavorText: Swap positions with a player in the same realm. Tiles trigger on each player's own next turn.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 0
+    CardId: DAGDAG_HAKBANG
+    Title: DAGDAG HAKBANG
+    Subtitle: Biyaya
+    BodyText: Sumulong ng dalawang karagdagang puwesto
+    BadgeText: BIYAYA
+    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 5
+    FlavorText: Move two extra spaces forward. Only the space where you finally stop triggers.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 0
+    CardId: HATAK
+    Title: HATAK
+    Subtitle: "Biyaya \u2022 May Target"
+    BodyText: Ilipat ang isang manlalaro sa puwestong kinaroroonan mo sa kaparehong lupain.
+    BadgeText: TARGET
+    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    IsReaction: 0
+    RequiresTarget: 1
+    BiyayaId: 6
+    FlavorText: Pull another player in the same realm to your space (cannot cross locked gate). Tile triggers on their next turn.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  kapalaranVisuals:
+  - DeckKind: 1
+    CardId: 1
+    Title: Puno ng Pagpili
+    Subtitle: "Kapalaran #1 \u2022 Baryante 1"
+    BodyText: Kumuha ng 1 Biyaya Card, ngunit umatras ng 1 puwesto.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Nahati ang landas sa magkabilang panig ng isang malaking punong akasya na may dalawang pangunahing katawan.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 2
+    Title: Puno ng Pagpili
+    Subtitle: "Kapalaran #2 \u2022 Baryante 2"
+    BodyText: Sumulong ng 2 puwesto.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Nahati ang landas sa magkabilang panig ng isang malaking punong akasya na may dalawang pangunahing katawan.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 3
+    Title: Ang Sigwa ng Karimlan
+    Subtitle: "Kapalaran #3 \u2022 Baryante 1"
+    BodyText: Umatras ng 3 puwesto.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: May mga bugso ng madilim at tiwaling hamog na gumagapang mula sa hangganan ng lupain.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 4
+    Title: Ang Sigwa ng Karimlan
+    Subtitle: "Kapalaran #4 \u2022 Baryante 2"
+    BodyText: Manatili sa iyong puwesto at kumuha ng 1 Biyaya Card.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: May mga bugso ng madilim at tiwaling hamog na gumagapang mula sa hangganan ng lupain.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 5
+    Title: Gintong Butil
+    Subtitle: "Kapalaran #5 \u2022 Baryante 1"
+    BodyText: Sumulong ng 1 puwesto.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: May nakita kang kumikinang na gintong bao sa ilalim ng isang nabubulok na troso.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 6
+    Title: Gintong Butil
+    Subtitle: "Kapalaran #6 \u2022 Baryante 2"
+    BodyText: Kumuha ng 1 Biyaya Card.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: May nakita kang kumikinang na gintong bao sa ilalim ng isang nabubulok na troso.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 7
+    Title: Hula ng Manghuhula
+    Subtitle: "Kapalaran #7 \u2022 Baryante 1"
+    BodyText: Umatras ng 2 puwesto
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: May isang manghuhula mula sa nayon na lumitaw sa gitna ng hamog
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 8
+    Title: Hula ng Manghuhula
+    Subtitle: "Kapalaran #8 \u2022 Baryante 2"
+    BodyText: Kumuha ng 2 Biyaya Card
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: May isang manghuhula mula sa nayon na lumitaw sa gitna ng hamog
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 9
+    Title: Bigat ng Dala
+    Subtitle: "Kapalaran #9 \u2022 Baryante 1"
+    BodyText: Sumulong ng 2 puwesto, ngunit isuko ang 1 Biyaya Card.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Nabuksan ang iyong bag habang umaakyat sa matarik at mabatong daan.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 10
+    Title: Bigat ng Dala
+    Subtitle: "Kapalaran #10 \u2022 Baryante 2"
+    BodyText: Lumaktaw sa susunod na turno
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Nabuksan ang iyong bag habang umaakyat sa matarik at mabatong daan.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 11
+    Title: Anino sa Balete
+    Subtitle: "Kapalaran #11 \u2022 Baryante 1"
+    BodyText: Umatras ng 3 puwesto.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Napakalaking aninong humiwalay mula sa mga sanga ng balete.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 12
+    Title: Anino sa Balete
+    Subtitle: "Kapalaran #12 \u2022 Baryante 2"
+    BodyText: Kumuha ng 1 Biyaya Card.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Napakalaking aninong humiwalay mula sa mga sanga ng balete.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 13
+    Title: Lason sa Tubig
+    Subtitle: "Kapalaran #13 \u2022 Baryante 1"
+    BodyText: Lumaktaw sa susunod na turno
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Isang mapait at malabong imbakan ng tubig-tabang.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 14
+    Title: Lason sa Tubig
+    Subtitle: "Kapalaran #14 \u2022 Baryante 2"
+    BodyText: Kumuha ng 1 Biyaya Card.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Isang mapait at malabong imbakan ng tubig-tabang.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 15
+    Title: Batis ng Katotohanan
+    Subtitle: "Kapalaran #15 \u2022 Baryante 1"
+    BodyText: Umatras ng 1 puwesto.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Bukal na tila sumasalamin sa iyong mga nakatagong hangarin.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 16
+    Title: Batis ng Katotohanan
+    Subtitle: "Kapalaran #16 \u2022 Baryante 2"
+    BodyText: Kumuha ng 1 Kapalaran Card.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Bukal na tila sumasalamin sa iyong mga nakatagong hangarin.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 17
+    Title: Ang Hanging Amihan
+    Subtitle: "Kapalaran #17 \u2022 Baryante 1"
+    BodyText: Manatili sa iyong puwesto
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Ang malakas na hangin mula sa matataas na bangin.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 18
+    Title: Ang Hanging Amihan
+    Subtitle: "Kapalaran #18 \u2022 Baryante 2"
+    BodyText: Sumulong ng 3 puwesto at umatras ng 2 puwesto
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Ang malakas na hangin mula sa matataas na bangin.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 19
+    Title: Ang Mangkukulam
+    Subtitle: "Kapalaran #19 \u2022 Baryante 1"
+    BodyText: Sumulong ng 1 puwesto
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: May usok na nagmumula sa isang liblib na kubo.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 20
+    Title: Ang Mangkukulam
+    Subtitle: "Kapalaran #20 \u2022 Baryante 2"
+    BodyText: Kumuha ng 1 Kapalaran Card.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: May usok na nagmumula sa isang liblib na kubo.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 21
+    Title: Ang Alikabok
+    Subtitle: "Kapalaran #21 \u2022 Baryante 1"
+    BodyText: Umatras ng 2 puwesto.
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Pagpaikot ng makapal na alikabok na tumatakip sa iyong paningin.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 22
+    Title: Ang Alikabok
+    Subtitle: "Kapalaran #22 \u2022 Baryante 2"
+    BodyText: Lumaktaw sa susunod na turno
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Pagpaikot ng makapal na alikabok na tumatakip sa iyong paningin.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 23
+    Title: Talahibang Ligaw
+    Subtitle: "Kapalaran #23 \u2022 Baryante 1"
+    BodyText: Sumulong ng 3 puwesto, at magbigay ng 1 Biyaya Card
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Nakaharang sa landas ang matataas at matatalim na talahib.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 24
+    Title: Talahibang Ligaw
+    Subtitle: "Kapalaran #24 \u2022 Baryante 2"
+    BodyText: Sumulong ng 1 puwesto
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Nakaharang sa landas ang matataas at matatalim na talahib.
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 25
+    Title: Pulang Alitaptap
+    Subtitle: "Kapalaran #25 \u2022 Baryante 1"
+    BodyText: Magbigay ng 1 Biyaya Card kung mayroon ka
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Napapalibutan ng alitaptap na may kakaibang pulang liwanag
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 26
+    Title: Pulang Alitaptap
+    Subtitle: "Kapalaran #26 \u2022 Baryante 2"
+    BodyText: Lampasan ang susunod na panganib
+    BadgeText: DISABLED
+    AccentColor: {r: 0.54509807, g: 0.42352942, b: 0.24313726, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Napapalibutan ng alitaptap na may kakaibang pulang liwanag
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 1
+  - DeckKind: 1
+    CardId: 27
+    Title: Lumang Libingan
+    Subtitle: "Kapalaran #27 \u2022 Baryante 1"
+    BodyText: Umatras ng 3 puwesto
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Nakita mo ang isang puntod na nababalutan ng lumot
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 28
+    Title: Lumang Libingan
+    Subtitle: "Kapalaran #28 \u2022 Baryante 2"
+    BodyText: Kumuha ng 1 Biyaya Card
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Nakita mo ang isang puntod na nababalutan ng lumot
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 29
+    Title: Silaw ng Sirena
+    Subtitle: "Kapalaran #29 \u2022 Baryante 1"
+    BodyText: Sumulong ng 1 puwesto
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Isang nakabibighaning awit ang umaalingawngaw sa ibabaw ng ilog
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 1
+    CardId: 30
+    Title: Silaw ng Sirena
+    Subtitle: "Kapalaran #30 \u2022 Baryante 2"
+    BodyText: Umatras ng 2 puwesto, at kumuha ng 1 Biyaya Card
+    BadgeText: KAPALARAN
+    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: Isang nakabibighaning awit ang umaalingawngaw sa ibabaw ng ilog
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  sumpaVisuals:
+  - DeckKind: 2
+    CardId: BAKUNAWA
+    Title: BAKUNAWA
+    Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
+    BodyText: Napapanaginipan kong nilalamon ng isang higanteng ahas ang langit
+    BadgeText: ANINO
+    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 2
+    CardId: KAPRE
+    Title: KAPRE
+    Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
+    BodyText: Amoy tabako ang hininga ko kahit hindi ako naninigarilyo
+    BadgeText: ANINO
+    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 2
+    CardId: MANANANGGAL
+    Title: MANANANGGAL
+    Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
+    BodyText: Bago mag-umaga, kailangan kong hanapin ang iniwan ko
+    BadgeText: ANINO
+    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 2
+    CardId: TIKBALANG
+    Title: TIKBALANG
+    Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
+    BodyText: Kapag baligtad lamang ang suot kong damit ko matatagpuan ang daan
+    BadgeText: ANINO
+    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 2
+    CardId: TIYANAK
+    Title: TIYANAK
+    Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
+    BodyText: May iyak ng sanggol sa gubat na ako lamang ang pinagmumulan
+    BadgeText: ANINO
+    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 2
+    CardId: DUWENDE
+    Title: DUWENDE
+    Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
+    BodyText: Sumasakit ang katawan ko kapag may nakalimot magsabi ng "tabi-tabi po"
+    BadgeText: ANINO
+    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 0
+    IsDisabled: 0
+  pahiwatigVisuals:
+  - DeckKind: 3
+    CardId: 1
+    Title: Pahiwatig #1
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF\u25CF"
+    BodyText: Sino ang hindi tumatanda?
+    BadgeText: 6 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 6
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 2
+    Title: Pahiwatig #2
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF\u25CF"
+    BodyText: Sino ang nanlilinlang sa mga maawain?
+    BadgeText: 6 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 6
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 3
+    Title: Pahiwatig #3
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF\u25CF"
+    BodyText: Sino ang pinagmumulan ng iyak sa gubat?
+    BadgeText: 6 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 6
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 4
+    Title: Pahiwatig #4
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF"
+    BodyText: Sino ang sinusundan ng matandang bata lamang ang nakakakita?
+    BadgeText: 5 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 5
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 5
+    Title: Pahiwatig #5
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF"
+    BodyText: Sino ang nag-iiwan ng punso saan man humiga?
+    BadgeText: 5 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 5
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 6
+    Title: Pahiwatig #6
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF"
+    BodyText: Sino ang sumasakit ang katawan kapag walang nagpaalam sa lupa?
+    BadgeText: 5 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 5
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 7
+    Title: Pahiwatig #7
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF"
+    BodyText: Sino ang dahilan ng pagkaligaw ng mga manlalakbay?
+    BadgeText: 4 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 4
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 8
+    Title: Pahiwatig #8
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF"
+    BodyText: Sino ang amoy usok ang hininga?
+    BadgeText: 4 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 4
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 9
+    Title: Pahiwatig #9
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF"
+    BodyText: Sino ang napapayapa ng kalansing ng kaldero at kawali?
+    BadgeText: 3 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 3
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 10
+    Title: Pahiwatig #10
+    Subtitle: "Tuldok: \u25CF\u25CF\u25CF"
+    BodyText: Sino ang nananaginip ng ahas na lumalamon sa buwan?
+    BadgeText: 3 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 3
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 11
+    Title: Pahiwatig #11
+    Subtitle: "Tuldok: \u25CF\u25CF"
+    BodyText: Sino ang may itinatago sa kanyang likod?
+    BadgeText: 2 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 2
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 12
+    Title: Pahiwatig #12
+    Subtitle: "Tuldok: \u25CF\u25CF"
+    BodyText: Sino ang kailangang bumalik sa iniwan niya bago sumikat ang araw?
+    BadgeText: 2 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 2
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 13
+    Title: Pahiwatig #13
+    Subtitle: "Tuldok: \u25CF\u25CF"
+    BodyText: Sino ang buo lamang sa liwanag ng araw?
+    BadgeText: 2 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 2
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 14
+    Title: Pahiwatig #14
+    Subtitle: "Tuldok: \u25CF"
+    BodyText: Sino ang kailangang magsuot ng damit nang pabaligtad upang makita ang daan?
+    BadgeText: 1 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 1
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 15
+    Title: Pahiwatig #15
+    Subtitle: "Tuldok: \u25CF"
+    BodyText: Sino ang nakaririnig ng yabag ng kabayo ngunit walang nakikitang sakay?
+    BadgeText: 1 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 1
+    IsDisabled: 0
+  - DeckKind: 3
+    CardId: 16
+    Title: Pahiwatig #16
+    Subtitle: "Tuldok: \u25CF"
+    BodyText: Sino ang laging napapabalik sa kanyang pinagsimulan?
+    BadgeText: 1 TULDOK
+    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 0
+    Dots: 1
+    IsDisabled: 0
+  pagsubokVisuals:
+  - DeckKind: 4
+    CardId: pagsubok_1
+    Title: Pagsubok
+    Subtitle: 'Oras: 45s'
+    BodyText: '[TEST CONTENT] Pagsubok ng Talvaris: Ayon sa alamat ng mga Bathala, anong nilalang ang nagbabantay sa mga puno ng Balete?'
+    BadgeText: TEST CONTENT
+    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 45
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 4
+    CardId: pagsubok_2
+    Title: Pagsubok
+    Subtitle: 'Oras: 30s'
+    BodyText: '[TEST CONTENT] Bugtong ng Liyabarya: ''Kay lapit-lapit na sa mata, di mo pa rin makita.'' Ano ito?'
+    BadgeText: TEST CONTENT
+    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 30
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 4
+    CardId: pagsubok_3
+    Title: Pagsubok
+    Subtitle: 'Oras: 30s'
+    BodyText: '[TEST CONTENT] Salawikain ng Alonawon: Kumpletuhin ang kasabihan: ''Ang hindi marunong lumingon sa pinanggalingan...'''
+    BadgeText: TEST CONTENT
+    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 30
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 4
+    CardId: pagsubok_4
+    Title: Pagsubok
+    Subtitle: 'Oras: 45s'
+    BodyText: '[TEST CONTENT] Pagsubok ng Himaraya: Sa mitolohiyang Pilipino, anong ibon ang may mahiwagang awit na nagpapagaling ng karamdaman at nagpapatulog?'
+    BadgeText: TEST CONTENT
+    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 45
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 4
+    CardId: pagsubok_5
+    Title: Pagsubok
+    Subtitle: 'Oras: 30s'
+    BodyText: '[TEST CONTENT] Bugtong ng Diwa: ''Isang prinsesa, nakaupo sa tasa.'' Ano ito?'
+    BadgeText: TEST CONTENT
+    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 30
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 4
+    CardId: pagsubok_6
+    Title: Pagsubok
+    Subtitle: 'Oras: 30s'
+    BodyText: '[TEST CONTENT] Pagsubok ng Katapangan: Bakit nagsasabi ng ''Tabi-tabi po'' ang mga naglalakbay sa kagubatan?'
+    BadgeText: TEST CONTENT
+    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 30
+    Dots: 0
+    IsDisabled: 0
+  hulingHamonVisuals:
+  - DeckKind: 5
+    CardId: huling_hamon_1
+    Title: Huling Hamon
+    Subtitle: "Aetherya \u2022 60s"
+    BodyText: '[TEST CONTENT] Huling Hamon ng Diwa: ''Ano ang liwanag na hindi nagmumula sa araw o apoy, kundi sa pagkakaisa at katotohanan ng mga manlalakbay?'''
+    BadgeText: TEST CONTENT
+    AccentColor: {r: 0.3647059, g: 0.23137255, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 60
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 5
+    CardId: huling_hamon_2
+    Title: Huling Hamon
+    Subtitle: "Aetherya \u2022 60s"
+    BodyText: '[TEST CONTENT] Huling Pagsubok sa Aetherya: ''Pangalanan ang apat na sinaunang elemento na binagtas upang marating ang sanktwaryong ito.'''
+    BadgeText: TEST CONTENT
+    AccentColor: {r: 0.3647059, g: 0.23137255, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 60
+    Dots: 0
+    IsDisabled: 0
+  - DeckKind: 5
+    CardId: huling_hamon_3
+    Title: Huling Hamon
+    Subtitle: "Aetherya \u2022 60s"
+    BodyText: '[TEST CONTENT] Pag-angat ng Diwa: ''Ano ang pinagmulan ng sumpang lumulukob sa baybayin kapag ang Bakunawa ay humalik sa buwan?'''
+    BadgeText: TEST CONTENT
+    AccentColor: {r: 0.3647059, g: 0.23137255, b: 0.50980395, a: 1}
+    IsReaction: 0
+    RequiresTarget: 0
+    BiyayaId: 0
+    FlavorText: 
+    TimeLimitSec: 60
+    Dots: 0
+    IsDisabled: 0

@@ -1,0 +1,7562 @@
+{
+  "schemaVersion": 2,
+  "mapId": "athanasia_canonical_journey_v2",
+  "name": "ATHANASIA: Ang Hiwaga ng Diwa (Canonical Journey)",
+  "description": "Canonical linear board progression starting at the Starting Gate, traversing the 4 Guardian Gates, and culminating at Aetherya.",
+  "background": {
+    "source": "Assets/Art/Map/athanasia_map_bg.jpg",
+    "intrinsicWidth": 1080.0,
+    "intrinsicHeight": 1080.0,
+    "locked": true,
+    "alignment": {
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "rotation": 0.0
+    }
+  },
+  "grid": {
+    "type": "triangular",
+    "orientation": "vertical-columns",
+    "spacing": 0.42211,
+    "origin": {
+      "x": -3.1149,
+      "y": 3.3528
+    }
+  },
+  "vertices": [
+    {
+      "id": "v_1_0",
+      "lattice": {
+        "q": 1,
+        "r": 0
+      },
+      "position": {
+        "x": -3.1149,
+        "y": 3.7749099999999998
+      }
+    },
+    {
+      "id": "v_2_0",
+      "lattice": {
+        "q": 2,
+        "r": 0
+      },
+      "position": {
+        "x": -3.1149,
+        "y": 4.19702
+      }
+    },
+    {
+      "id": "v_1_1",
+      "lattice": {
+        "q": 1,
+        "r": 1
+      },
+      "position": {
+        "x": -2.7493420168085505,
+        "y": 3.9859649999999998
+      }
+    },
+    {
+      "id": "v_3_0",
+      "lattice": {
+        "q": 3,
+        "r": 0
+      },
+      "position": {
+        "x": -3.1149,
+        "y": 4.61913
+      }
+    },
+    {
+      "id": "v_2_1",
+      "lattice": {
+        "q": 2,
+        "r": 1
+      },
+      "position": {
+        "x": -2.7493420168085505,
+        "y": 4.408075
+      }
+    },
+    {
+      "id": "v_0_1",
+      "lattice": {
+        "q": 0,
+        "r": 1
+      },
+      "position": {
+        "x": -2.7493420168085505,
+        "y": 3.5638549999999998
+      }
+    },
+    {
+      "id": "v_3_1",
+      "lattice": {
+        "q": 3,
+        "r": 1
+      },
+      "position": {
+        "x": -2.7493420168085505,
+        "y": 4.830185
+      }
+    },
+    {
+      "id": "v_0_2",
+      "lattice": {
+        "q": 0,
+        "r": 2
+      },
+      "position": {
+        "x": -2.3837840336171014,
+        "y": 3.7749099999999998
+      }
+    },
+    {
+      "id": "v_1_2",
+      "lattice": {
+        "q": 1,
+        "r": 2
+      },
+      "position": {
+        "x": -2.3837840336171014,
+        "y": 4.19702
+      }
+    },
+    {
+      "id": "v_2_2",
+      "lattice": {
+        "q": 2,
+        "r": 2
+      },
+      "position": {
+        "x": -2.3837840336171014,
+        "y": 4.61913
+      }
+    },
+    {
+      "id": "v_-1_2",
+      "lattice": {
+        "q": -1,
+        "r": 2
+      },
+      "position": {
+        "x": -2.3837840336171014,
+        "y": 3.3528
+      }
+    },
+    {
+      "id": "v_3_2",
+      "lattice": {
+        "q": 3,
+        "r": 2
+      },
+      "position": {
+        "x": -2.3837840336171014,
+        "y": 5.04124
+      }
+    },
+    {
+      "id": "v_-1_3",
+      "lattice": {
+        "q": -1,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": 3.5638549999999998
+      }
+    },
+    {
+      "id": "v_0_3",
+      "lattice": {
+        "q": 0,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": 3.9859649999999998
+      }
+    },
+    {
+      "id": "v_1_3",
+      "lattice": {
+        "q": 1,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": 4.408075
+      }
+    },
+    {
+      "id": "v_2_3",
+      "lattice": {
+        "q": 2,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": 4.830185
+      }
+    },
+    {
+      "id": "v_-1_4",
+      "lattice": {
+        "q": -1,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": 3.7749099999999998
+      }
+    },
+    {
+      "id": "v_0_4",
+      "lattice": {
+        "q": 0,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": 4.19702
+      }
+    },
+    {
+      "id": "v_1_4",
+      "lattice": {
+        "q": 1,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": 4.61913
+      }
+    },
+    {
+      "id": "v_-8_1",
+      "lattice": {
+        "q": -8,
+        "r": 1
+      },
+      "position": {
+        "x": -2.7493420168085505,
+        "y": 0.1869749999999999
+      }
+    },
+    {
+      "id": "v_-9_2",
+      "lattice": {
+        "q": -9,
+        "r": 2
+      },
+      "position": {
+        "x": -2.3837840336171014,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "v_-10_2",
+      "lattice": {
+        "q": -10,
+        "r": 2
+      },
+      "position": {
+        "x": -2.3837840336171014,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "v_-10_1",
+      "lattice": {
+        "q": -10,
+        "r": 1
+      },
+      "position": {
+        "x": -2.7493420168085505,
+        "y": -0.6572450000000001
+      }
+    },
+    {
+      "id": "v_-9_0",
+      "lattice": {
+        "q": -9,
+        "r": 0
+      },
+      "position": {
+        "x": -3.1149,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "v_-8_0",
+      "lattice": {
+        "q": -8,
+        "r": 0
+      },
+      "position": {
+        "x": -3.1149,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "v_-9_1",
+      "lattice": {
+        "q": -9,
+        "r": 1
+      },
+      "position": {
+        "x": -2.7493420168085505,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "v_-19_9",
+      "lattice": {
+        "q": -19,
+        "r": 9
+      },
+      "position": {
+        "x": 0.17512184872304415,
+        "y": -2.767795
+      }
+    },
+    {
+      "id": "v_-20_10",
+      "lattice": {
+        "q": -20,
+        "r": 10
+      },
+      "position": {
+        "x": 0.5406798319144936,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "v_-21_10",
+      "lattice": {
+        "q": -21,
+        "r": 10
+      },
+      "position": {
+        "x": 0.5406798319144936,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "v_-21_9",
+      "lattice": {
+        "q": -21,
+        "r": 9
+      },
+      "position": {
+        "x": 0.17512184872304415,
+        "y": -3.612015
+      }
+    },
+    {
+      "id": "v_-20_8",
+      "lattice": {
+        "q": -20,
+        "r": 8
+      },
+      "position": {
+        "x": -0.1904361344684049,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "v_-19_8",
+      "lattice": {
+        "q": -19,
+        "r": 8
+      },
+      "position": {
+        "x": -0.1904361344684049,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "v_-20_9",
+      "lattice": {
+        "q": -20,
+        "r": 9
+      },
+      "position": {
+        "x": 0.17512184872304415,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "v_-18_15",
+      "lattice": {
+        "q": -18,
+        "r": 15
+      },
+      "position": {
+        "x": 2.3684697478717402,
+        "y": -1.079355
+      }
+    },
+    {
+      "id": "v_-19_16",
+      "lattice": {
+        "q": -19,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -1.29041
+      }
+    },
+    {
+      "id": "v_-20_16",
+      "lattice": {
+        "q": -20,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -1.71252
+      }
+    },
+    {
+      "id": "v_-20_15",
+      "lattice": {
+        "q": -20,
+        "r": 15
+      },
+      "position": {
+        "x": 2.3684697478717402,
+        "y": -1.923575
+      }
+    },
+    {
+      "id": "v_-19_14",
+      "lattice": {
+        "q": -19,
+        "r": 14
+      },
+      "position": {
+        "x": 2.002911764680291,
+        "y": -1.71252
+      }
+    },
+    {
+      "id": "v_-18_14",
+      "lattice": {
+        "q": -18,
+        "r": 14
+      },
+      "position": {
+        "x": 2.002911764680291,
+        "y": -1.29041
+      }
+    },
+    {
+      "id": "v_-19_15",
+      "lattice": {
+        "q": -19,
+        "r": 15
+      },
+      "position": {
+        "x": 2.3684697478717402,
+        "y": -1.501465
+      }
+    },
+    {
+      "id": "v_-9_11",
+      "lattice": {
+        "q": -9,
+        "r": 11
+      },
+      "position": {
+        "x": 0.9062378151059431,
+        "y": 1.8754149999999998
+      }
+    },
+    {
+      "id": "v_-10_12",
+      "lattice": {
+        "q": -10,
+        "r": 12
+      },
+      "position": {
+        "x": 1.271795798297393,
+        "y": 1.6643599999999998
+      }
+    },
+    {
+      "id": "v_-11_12",
+      "lattice": {
+        "q": -11,
+        "r": 12
+      },
+      "position": {
+        "x": 1.271795798297393,
+        "y": 1.2422499999999999
+      }
+    },
+    {
+      "id": "v_-11_11",
+      "lattice": {
+        "q": -11,
+        "r": 11
+      },
+      "position": {
+        "x": 0.9062378151059431,
+        "y": 1.0311949999999999
+      }
+    },
+    {
+      "id": "v_-10_10",
+      "lattice": {
+        "q": -10,
+        "r": 10
+      },
+      "position": {
+        "x": 0.5406798319144936,
+        "y": 1.2422499999999999
+      }
+    },
+    {
+      "id": "v_-9_10",
+      "lattice": {
+        "q": -9,
+        "r": 10
+      },
+      "position": {
+        "x": 0.5406798319144936,
+        "y": 1.6643599999999998
+      }
+    },
+    {
+      "id": "v_-10_11",
+      "lattice": {
+        "q": -10,
+        "r": 11
+      },
+      "position": {
+        "x": 0.9062378151059431,
+        "y": 1.4533049999999998
+      }
+    },
+    {
+      "id": "v_-2_4",
+      "lattice": {
+        "q": -2,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": 3.3528
+      }
+    },
+    {
+      "id": "v_-3_4",
+      "lattice": {
+        "q": -3,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": 2.93069
+      }
+    },
+    {
+      "id": "v_-3_3",
+      "lattice": {
+        "q": -3,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": 2.719635
+      }
+    },
+    {
+      "id": "v_-2_2",
+      "lattice": {
+        "q": -2,
+        "r": 2
+      },
+      "position": {
+        "x": -2.3837840336171014,
+        "y": 2.93069
+      }
+    },
+    {
+      "id": "v_-2_3",
+      "lattice": {
+        "q": -2,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": 3.141745
+      }
+    },
+    {
+      "id": "v_-10_3",
+      "lattice": {
+        "q": -10,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "v_-9_3",
+      "lattice": {
+        "q": -9,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": 0.1869749999999999
+      }
+    },
+    {
+      "id": "v_-10_4",
+      "lattice": {
+        "q": -10,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "v_-9_4",
+      "lattice": {
+        "q": -9,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": 0.3980299999999999
+      }
+    },
+    {
+      "id": "v_-10_5",
+      "lattice": {
+        "q": -10,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": 0.1869749999999999
+      }
+    },
+    {
+      "id": "v_-11_5",
+      "lattice": {
+        "q": -11,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "v_-11_6",
+      "lattice": {
+        "q": -11,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "v_-12_6",
+      "lattice": {
+        "q": -12,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "v_-12_7",
+      "lattice": {
+        "q": -12,
+        "r": 7
+      },
+      "position": {
+        "x": -0.5559941176598544,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "v_-13_7",
+      "lattice": {
+        "q": -13,
+        "r": 7
+      },
+      "position": {
+        "x": -0.5559941176598544,
+        "y": -0.6572450000000001
+      }
+    },
+    {
+      "id": "v_-13_8",
+      "lattice": {
+        "q": -13,
+        "r": 8
+      },
+      "position": {
+        "x": -0.1904361344684049,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "v_-14_8",
+      "lattice": {
+        "q": -14,
+        "r": 8
+      },
+      "position": {
+        "x": -0.1904361344684049,
+        "y": -0.8683000000000001
+      }
+    },
+    {
+      "id": "v_-14_7",
+      "lattice": {
+        "q": -14,
+        "r": 7
+      },
+      "position": {
+        "x": -0.5559941176598544,
+        "y": -1.079355
+      }
+    },
+    {
+      "id": "v_-13_6",
+      "lattice": {
+        "q": -13,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": -0.8683000000000001
+      }
+    },
+    {
+      "id": "v_-14_6",
+      "lattice": {
+        "q": -14,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": -1.29041
+      }
+    },
+    {
+      "id": "v_-13_5",
+      "lattice": {
+        "q": -13,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": -1.079355
+      }
+    },
+    {
+      "id": "v_-14_5",
+      "lattice": {
+        "q": -14,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": -1.501465
+      }
+    },
+    {
+      "id": "v_-15_6",
+      "lattice": {
+        "q": -15,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": -1.71252
+      }
+    },
+    {
+      "id": "v_-15_5",
+      "lattice": {
+        "q": -15,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": -1.923575
+      }
+    },
+    {
+      "id": "v_-16_6",
+      "lattice": {
+        "q": -16,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": -2.13463
+      }
+    },
+    {
+      "id": "v_-16_5",
+      "lattice": {
+        "q": -16,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": -2.345685
+      }
+    },
+    {
+      "id": "v_-15_4",
+      "lattice": {
+        "q": -15,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": -2.13463
+      }
+    },
+    {
+      "id": "v_-16_4",
+      "lattice": {
+        "q": -16,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": -2.55674
+      }
+    },
+    {
+      "id": "v_-15_3",
+      "lattice": {
+        "q": -15,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": -2.345685
+      }
+    },
+    {
+      "id": "v_-16_3",
+      "lattice": {
+        "q": -16,
+        "r": 3
+      },
+      "position": {
+        "x": -2.0182260504256515,
+        "y": -2.767795
+      }
+    },
+    {
+      "id": "v_-17_4",
+      "lattice": {
+        "q": -17,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "v_-17_5",
+      "lattice": {
+        "q": -17,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": -2.767795
+      }
+    },
+    {
+      "id": "v_-18_5",
+      "lattice": {
+        "q": -18,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "v_-18_6",
+      "lattice": {
+        "q": -18,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "v_-19_6",
+      "lattice": {
+        "q": -19,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "v_-19_7",
+      "lattice": {
+        "q": -19,
+        "r": 7
+      },
+      "position": {
+        "x": -0.5559941176598544,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "v_-20_7",
+      "lattice": {
+        "q": -20,
+        "r": 7
+      },
+      "position": {
+        "x": -0.5559941176598544,
+        "y": -3.612015
+      }
+    },
+    {
+      "id": "v_-21_11",
+      "lattice": {
+        "q": -21,
+        "r": 11
+      },
+      "position": {
+        "x": 0.9062378151059431,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "v_-20_11",
+      "lattice": {
+        "q": -20,
+        "r": 11
+      },
+      "position": {
+        "x": 0.9062378151059431,
+        "y": -2.767795
+      }
+    },
+    {
+      "id": "v_-21_12",
+      "lattice": {
+        "q": -21,
+        "r": 12
+      },
+      "position": {
+        "x": 1.271795798297393,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "v_-22_12",
+      "lattice": {
+        "q": -22,
+        "r": 12
+      },
+      "position": {
+        "x": 1.271795798297393,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "v_-22_13",
+      "lattice": {
+        "q": -22,
+        "r": 13
+      },
+      "position": {
+        "x": 1.6373537814888413,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "v_-23_13",
+      "lattice": {
+        "q": -23,
+        "r": 13
+      },
+      "position": {
+        "x": 1.6373537814888413,
+        "y": -3.612015
+      }
+    },
+    {
+      "id": "v_-23_14",
+      "lattice": {
+        "q": -23,
+        "r": 14
+      },
+      "position": {
+        "x": 2.002911764680291,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "v_-24_14",
+      "lattice": {
+        "q": -24,
+        "r": 14
+      },
+      "position": {
+        "x": 2.002911764680291,
+        "y": -3.82307
+      }
+    },
+    {
+      "id": "v_-24_13",
+      "lattice": {
+        "q": -24,
+        "r": 13
+      },
+      "position": {
+        "x": 1.6373537814888413,
+        "y": -4.0341249999999995
+      }
+    },
+    {
+      "id": "v_-25_14",
+      "lattice": {
+        "q": -25,
+        "r": 14
+      },
+      "position": {
+        "x": 2.002911764680291,
+        "y": -4.2451799999999995
+      }
+    },
+    {
+      "id": "v_-25_15",
+      "lattice": {
+        "q": -25,
+        "r": 15
+      },
+      "position": {
+        "x": 2.3684697478717402,
+        "y": -4.0341249999999995
+      }
+    },
+    {
+      "id": "v_-26_15",
+      "lattice": {
+        "q": -26,
+        "r": 15
+      },
+      "position": {
+        "x": 2.3684697478717402,
+        "y": -4.4562349999999995
+      }
+    },
+    {
+      "id": "v_-26_16",
+      "lattice": {
+        "q": -26,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -4.2451799999999995
+      }
+    },
+    {
+      "id": "v_-25_16",
+      "lattice": {
+        "q": -25,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -3.82307
+      }
+    },
+    {
+      "id": "v_-26_17",
+      "lattice": {
+        "q": -26,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": -4.0341249999999995
+      }
+    },
+    {
+      "id": "v_-25_17",
+      "lattice": {
+        "q": -25,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": -3.612015
+      }
+    },
+    {
+      "id": "v_-24_16",
+      "lattice": {
+        "q": -24,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "v_-24_17",
+      "lattice": {
+        "q": -24,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "v_-23_16",
+      "lattice": {
+        "q": -23,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "v_-23_17",
+      "lattice": {
+        "q": -23,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": -2.767795
+      }
+    },
+    {
+      "id": "v_-24_18",
+      "lattice": {
+        "q": -24,
+        "r": 18
+      },
+      "position": {
+        "x": 3.4651436974460883,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "v_-23_18",
+      "lattice": {
+        "q": -23,
+        "r": 18
+      },
+      "position": {
+        "x": 3.4651436974460883,
+        "y": -2.55674
+      }
+    },
+    {
+      "id": "v_-22_17",
+      "lattice": {
+        "q": -22,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": -2.345685
+      }
+    },
+    {
+      "id": "v_-22_18",
+      "lattice": {
+        "q": -22,
+        "r": 18
+      },
+      "position": {
+        "x": 3.4651436974460883,
+        "y": -2.13463
+      }
+    },
+    {
+      "id": "v_-21_17",
+      "lattice": {
+        "q": -21,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": -1.923575
+      }
+    },
+    {
+      "id": "v_-21_16",
+      "lattice": {
+        "q": -21,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -2.13463
+      }
+    },
+    {
+      "id": "v_-17_14",
+      "lattice": {
+        "q": -17,
+        "r": 14
+      },
+      "position": {
+        "x": 2.002911764680291,
+        "y": -0.8683000000000001
+      }
+    },
+    {
+      "id": "v_-17_15",
+      "lattice": {
+        "q": -17,
+        "r": 15
+      },
+      "position": {
+        "x": 2.3684697478717402,
+        "y": -0.6572450000000001
+      }
+    },
+    {
+      "id": "v_-18_16",
+      "lattice": {
+        "q": -18,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -0.8683000000000001
+      }
+    },
+    {
+      "id": "v_-17_16",
+      "lattice": {
+        "q": -17,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "v_-18_17",
+      "lattice": {
+        "q": -18,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": -0.6572450000000001
+      }
+    },
+    {
+      "id": "v_-17_17",
+      "lattice": {
+        "q": -17,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "v_-16_16",
+      "lattice": {
+        "q": -16,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "v_-16_17",
+      "lattice": {
+        "q": -16,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": 0.1869749999999999
+      }
+    },
+    {
+      "id": "v_-15_16",
+      "lattice": {
+        "q": -15,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": 0.3980299999999999
+      }
+    },
+    {
+      "id": "v_-15_17",
+      "lattice": {
+        "q": -15,
+        "r": 17
+      },
+      "position": {
+        "x": 3.0995857142546392,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "v_-14_16",
+      "lattice": {
+        "q": -14,
+        "r": 16
+      },
+      "position": {
+        "x": 2.73402773106319,
+        "y": 0.8201399999999999
+      }
+    },
+    {
+      "id": "v_-14_15",
+      "lattice": {
+        "q": -14,
+        "r": 15
+      },
+      "position": {
+        "x": 2.3684697478717402,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "v_-13_15",
+      "lattice": {
+        "q": -13,
+        "r": 15
+      },
+      "position": {
+        "x": 2.3684697478717402,
+        "y": 1.0311949999999999
+      }
+    },
+    {
+      "id": "v_-13_14",
+      "lattice": {
+        "q": -13,
+        "r": 14
+      },
+      "position": {
+        "x": 2.002911764680291,
+        "y": 0.8201399999999999
+      }
+    },
+    {
+      "id": "v_-14_14",
+      "lattice": {
+        "q": -14,
+        "r": 14
+      },
+      "position": {
+        "x": 2.002911764680291,
+        "y": 0.3980299999999999
+      }
+    },
+    {
+      "id": "v_-13_13",
+      "lattice": {
+        "q": -13,
+        "r": 13
+      },
+      "position": {
+        "x": 1.6373537814888413,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "v_-14_13",
+      "lattice": {
+        "q": -14,
+        "r": 13
+      },
+      "position": {
+        "x": 1.6373537814888413,
+        "y": 0.1869749999999999
+      }
+    },
+    {
+      "id": "v_-13_12",
+      "lattice": {
+        "q": -13,
+        "r": 12
+      },
+      "position": {
+        "x": 1.271795798297393,
+        "y": 0.3980299999999999
+      }
+    },
+    {
+      "id": "v_-12_12",
+      "lattice": {
+        "q": -12,
+        "r": 12
+      },
+      "position": {
+        "x": 1.271795798297393,
+        "y": 0.8201399999999999
+      }
+    },
+    {
+      "id": "v_-12_11",
+      "lattice": {
+        "q": -12,
+        "r": 11
+      },
+      "position": {
+        "x": 0.9062378151059431,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "v_-8_10",
+      "lattice": {
+        "q": -8,
+        "r": 10
+      },
+      "position": {
+        "x": 0.5406798319144936,
+        "y": 2.08647
+      }
+    },
+    {
+      "id": "v_-8_11",
+      "lattice": {
+        "q": -8,
+        "r": 11
+      },
+      "position": {
+        "x": 0.9062378151059431,
+        "y": 2.297525
+      }
+    },
+    {
+      "id": "v_-7_10",
+      "lattice": {
+        "q": -7,
+        "r": 10
+      },
+      "position": {
+        "x": 0.5406798319144936,
+        "y": 2.50858
+      }
+    },
+    {
+      "id": "v_-7_9",
+      "lattice": {
+        "q": -7,
+        "r": 9
+      },
+      "position": {
+        "x": 0.17512184872304415,
+        "y": 2.297525
+      }
+    },
+    {
+      "id": "v_-6_9",
+      "lattice": {
+        "q": -6,
+        "r": 9
+      },
+      "position": {
+        "x": 0.17512184872304415,
+        "y": 2.719635
+      }
+    },
+    {
+      "id": "v_-6_8",
+      "lattice": {
+        "q": -6,
+        "r": 8
+      },
+      "position": {
+        "x": -0.1904361344684049,
+        "y": 2.50858
+      }
+    },
+    {
+      "id": "v_-5_8",
+      "lattice": {
+        "q": -5,
+        "r": 8
+      },
+      "position": {
+        "x": -0.1904361344684049,
+        "y": 2.93069
+      }
+    },
+    {
+      "id": "v_-5_7",
+      "lattice": {
+        "q": -5,
+        "r": 7
+      },
+      "position": {
+        "x": -0.5559941176598544,
+        "y": 2.719635
+      }
+    },
+    {
+      "id": "v_-6_7",
+      "lattice": {
+        "q": -6,
+        "r": 7
+      },
+      "position": {
+        "x": -0.5559941176598544,
+        "y": 2.297525
+      }
+    },
+    {
+      "id": "v_-5_6",
+      "lattice": {
+        "q": -5,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": 2.50858
+      }
+    },
+    {
+      "id": "v_-6_6",
+      "lattice": {
+        "q": -6,
+        "r": 6
+      },
+      "position": {
+        "x": -0.9215521008513035,
+        "y": 2.08647
+      }
+    },
+    {
+      "id": "v_-5_5",
+      "lattice": {
+        "q": -5,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": 2.297525
+      }
+    },
+    {
+      "id": "v_-4_5",
+      "lattice": {
+        "q": -4,
+        "r": 5
+      },
+      "position": {
+        "x": -1.2871100840427532,
+        "y": 2.719635
+      }
+    },
+    {
+      "id": "v_-4_4",
+      "lattice": {
+        "q": -4,
+        "r": 4
+      },
+      "position": {
+        "x": -1.6526680672342025,
+        "y": 2.50858
+      }
+    }
+  ],
+  "triangleTiles": [
+    {
+      "id": "tri_u_1_0",
+      "vertexIds": [
+        "v_1_0",
+        "v_2_0",
+        "v_1_1"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 1,
+        "r": 0
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.9930473389361834,
+        "y": 3.985965
+      }
+    },
+    {
+      "id": "tri_u_2_0",
+      "vertexIds": [
+        "v_2_0",
+        "v_3_0",
+        "v_2_1"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 2,
+        "r": 0
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.9930473389361834,
+        "y": 4.408075
+      }
+    },
+    {
+      "id": "tri_d_0_0",
+      "vertexIds": [
+        "v_0_1",
+        "v_1_1",
+        "v_1_0"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": 0,
+        "r": 0
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.871194677872367,
+        "y": 3.7749099999999998
+      }
+    },
+    {
+      "id": "tri_d_1_0",
+      "vertexIds": [
+        "v_1_1",
+        "v_2_1",
+        "v_2_0"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": 1,
+        "r": 0
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.871194677872367,
+        "y": 4.19702
+      }
+    },
+    {
+      "id": "tri_d_2_0",
+      "vertexIds": [
+        "v_2_1",
+        "v_3_1",
+        "v_3_0"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": 2,
+        "r": 0
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.871194677872367,
+        "y": 4.61913
+      }
+    },
+    {
+      "id": "tri_u_0_1",
+      "vertexIds": [
+        "v_0_1",
+        "v_1_1",
+        "v_0_2"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 0,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.6274893557447343,
+        "y": 3.7749099999999998
+      }
+    },
+    {
+      "id": "tri_u_1_1",
+      "vertexIds": [
+        "v_1_1",
+        "v_2_1",
+        "v_1_2"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 1,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.6274893557447343,
+        "y": 4.19702
+      }
+    },
+    {
+      "id": "tri_u_2_1",
+      "vertexIds": [
+        "v_2_1",
+        "v_3_1",
+        "v_2_2"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 2,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.6274893557447343,
+        "y": 4.61913
+      }
+    },
+    {
+      "id": "tri_d_-1_1",
+      "vertexIds": [
+        "v_-1_2",
+        "v_0_2",
+        "v_0_1"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -1,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.5056366946809177,
+        "y": 3.5638549999999998
+      }
+    },
+    {
+      "id": "tri_d_0_1",
+      "vertexIds": [
+        "v_0_2",
+        "v_1_2",
+        "v_1_1"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": 0,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.5056366946809177,
+        "y": 3.985965
+      }
+    },
+    {
+      "id": "tri_d_1_1",
+      "vertexIds": [
+        "v_1_2",
+        "v_2_2",
+        "v_2_1"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": 1,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.5056366946809177,
+        "y": 4.408075
+      }
+    },
+    {
+      "id": "tri_d_2_1",
+      "vertexIds": [
+        "v_2_2",
+        "v_3_2",
+        "v_3_1"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": 2,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.5056366946809177,
+        "y": 4.830185
+      }
+    },
+    {
+      "id": "tri_u_-1_2",
+      "vertexIds": [
+        "v_-1_2",
+        "v_0_2",
+        "v_-1_3"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -1,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.261931372553285,
+        "y": 3.5638549999999998
+      }
+    },
+    {
+      "id": "tri_u_0_2",
+      "vertexIds": [
+        "v_0_2",
+        "v_1_2",
+        "v_0_3"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 0,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.261931372553285,
+        "y": 3.985965
+      }
+    },
+    {
+      "id": "tri_u_1_2",
+      "vertexIds": [
+        "v_1_2",
+        "v_2_2",
+        "v_1_3"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 1,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.261931372553285,
+        "y": 4.408075
+      }
+    },
+    {
+      "id": "tri_u_2_2",
+      "vertexIds": [
+        "v_2_2",
+        "v_3_2",
+        "v_2_3"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 2,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.261931372553285,
+        "y": 4.830185
+      }
+    },
+    {
+      "id": "tri_d_-1_2",
+      "vertexIds": [
+        "v_-1_3",
+        "v_0_3",
+        "v_0_2"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -1,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.140078711489468,
+        "y": 3.7749099999999998
+      }
+    },
+    {
+      "id": "tri_d_0_2",
+      "vertexIds": [
+        "v_0_3",
+        "v_1_3",
+        "v_1_2"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": 0,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.140078711489468,
+        "y": 4.19702
+      }
+    },
+    {
+      "id": "tri_d_1_2",
+      "vertexIds": [
+        "v_1_3",
+        "v_2_3",
+        "v_2_2"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": 1,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -2.140078711489468,
+        "y": 4.61913
+      }
+    },
+    {
+      "id": "tri_u_-1_3",
+      "vertexIds": [
+        "v_-1_3",
+        "v_0_3",
+        "v_-1_4"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -1,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -1.896373389361835,
+        "y": 3.7749099999999998
+      }
+    },
+    {
+      "id": "tri_u_0_3",
+      "vertexIds": [
+        "v_0_3",
+        "v_1_3",
+        "v_0_4"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 0,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -1.896373389361835,
+        "y": 4.19702
+      }
+    },
+    {
+      "id": "tri_u_1_3",
+      "vertexIds": [
+        "v_1_3",
+        "v_2_3",
+        "v_1_4"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": 1,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -1.896373389361835,
+        "y": 4.61913
+      }
+    },
+    {
+      "id": "tri_d_-1_3",
+      "vertexIds": [
+        "v_-1_4",
+        "v_0_4",
+        "v_0_3"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -1,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -1.7745207282980189,
+        "y": 3.985965
+      }
+    },
+    {
+      "id": "tri_d_0_3",
+      "vertexIds": [
+        "v_0_4",
+        "v_1_4",
+        "v_1_3"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": 0,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_aetherya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Aetherya",
+      "routeIds": [],
+      "gateIds": [],
+      "hulingHamonRegionIds": [
+        "region_aetherya"
+      ],
+      "isAetherya": true,
+      "center": {
+        "x": -1.7745207282980189,
+        "y": 4.408075
+      }
+    },
+    {
+      "id": "tri_u_-9_1",
+      "vertexIds": [
+        "v_-9_1",
+        "v_-8_1",
+        "v_-9_2"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -9,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "start",
+      "label": "Starting Gate (Bungad)",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [
+        "starting_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "isStartingGateCell": true,
+      "center": {
+        "x": -2.6274893557447343,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "tri_u_-10_1",
+      "vertexIds": [
+        "v_-10_1",
+        "v_-9_1",
+        "v_-10_2"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -10,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "start",
+      "label": "Starting Gate (Bungad)",
+      "routeIds": [],
+      "gateIds": [
+        "starting_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "isStartingGateCell": true,
+      "center": {
+        "x": -2.6274893557447343,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "tri_u_-9_0",
+      "vertexIds": [
+        "v_-9_0",
+        "v_-8_0",
+        "v_-9_1"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -9,
+        "r": 0
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "start",
+      "label": "Starting Gate (Bungad)",
+      "routeIds": [],
+      "gateIds": [
+        "starting_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "isStartingGateCell": true,
+      "center": {
+        "x": -2.9930473389361834,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "tri_d_-9_0",
+      "vertexIds": [
+        "v_-9_1",
+        "v_-8_1",
+        "v_-8_0"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -9,
+        "r": 0
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "start",
+      "label": "Starting Gate (Bungad)",
+      "routeIds": [],
+      "gateIds": [
+        "starting_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "isStartingGateCell": true,
+      "center": {
+        "x": -2.871194677872367,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "tri_d_-10_0",
+      "vertexIds": [
+        "v_-10_1",
+        "v_-9_1",
+        "v_-9_0"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -10,
+        "r": 0
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "start",
+      "label": "Starting Gate (Bungad)",
+      "routeIds": [],
+      "gateIds": [
+        "starting_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "isStartingGateCell": true,
+      "center": {
+        "x": -2.871194677872367,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "tri_d_-10_1",
+      "vertexIds": [
+        "v_-10_2",
+        "v_-9_2",
+        "v_-9_1"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -10,
+        "r": 1
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "start",
+      "label": "Starting Gate (Bungad)",
+      "routeIds": [],
+      "gateIds": [
+        "starting_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "isStartingGateCell": true,
+      "center": {
+        "x": -2.5056366946809177,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "tri_u_-20_9",
+      "vertexIds": [
+        "v_-20_9",
+        "v_-19_9",
+        "v_-20_10"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -20,
+        "r": 9
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "fire",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 1: Liyab",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [
+        "guardian_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.29697450978686063,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "tri_u_-21_9",
+      "vertexIds": [
+        "v_-21_9",
+        "v_-20_9",
+        "v_-21_10"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -21,
+        "r": 9
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "fire",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 1: Liyab",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.29697450978686063,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "tri_u_-20_8",
+      "vertexIds": [
+        "v_-20_8",
+        "v_-19_8",
+        "v_-20_9"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -20,
+        "r": 8
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "fire",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 1: Liyab",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.06858347340458855,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "tri_d_-20_8",
+      "vertexIds": [
+        "v_-20_9",
+        "v_-19_9",
+        "v_-19_8"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -20,
+        "r": 8
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "fire",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 1: Liyab",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.0532691876592278,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "tri_d_-21_8",
+      "vertexIds": [
+        "v_-21_9",
+        "v_-20_9",
+        "v_-20_8"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -21,
+        "r": 8
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "fire",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 1: Liyab",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.0532691876592278,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "tri_d_-21_9",
+      "vertexIds": [
+        "v_-21_10",
+        "v_-20_10",
+        "v_-20_9"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -21,
+        "r": 9
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "fire",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 1: Liyab",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_1"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.41882717085067717,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "tri_u_-19_15",
+      "vertexIds": [
+        "v_-19_15",
+        "v_-18_15",
+        "v_-19_16"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -19,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "water",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 2: Agos",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [
+        "guardian_gate_2"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.490322408935557,
+        "y": -1.29041
+      }
+    },
+    {
+      "id": "tri_u_-20_15",
+      "vertexIds": [
+        "v_-20_15",
+        "v_-19_15",
+        "v_-20_16"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -20,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "water",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 2: Agos",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_2"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.490322408935557,
+        "y": -1.7125200000000003
+      }
+    },
+    {
+      "id": "tri_u_-19_14",
+      "vertexIds": [
+        "v_-19_14",
+        "v_-18_14",
+        "v_-19_15"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -19,
+        "r": 14
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "water",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 2: Agos",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_2"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.1247644257441074,
+        "y": -1.5014650000000003
+      }
+    },
+    {
+      "id": "tri_d_-19_14",
+      "vertexIds": [
+        "v_-19_15",
+        "v_-18_15",
+        "v_-18_14"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -19,
+        "r": 14
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "water",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 2: Agos",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_2"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.2466170868079236,
+        "y": -1.29041
+      }
+    },
+    {
+      "id": "tri_d_-20_14",
+      "vertexIds": [
+        "v_-20_15",
+        "v_-19_15",
+        "v_-19_14"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -20,
+        "r": 14
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "water",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 2: Agos",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_2"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.2466170868079236,
+        "y": -1.7125200000000003
+      }
+    },
+    {
+      "id": "tri_d_-20_15",
+      "vertexIds": [
+        "v_-20_16",
+        "v_-19_16",
+        "v_-19_15"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -20,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "water",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 2: Agos",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_2"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.6121750699993735,
+        "y": -1.5014650000000003
+      }
+    },
+    {
+      "id": "tri_u_-10_11",
+      "vertexIds": [
+        "v_-10_11",
+        "v_-9_11",
+        "v_-10_12"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -10,
+        "r": 11
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "air",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 3: Amihan",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [
+        "guardian_gate_3"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.0280904761697598,
+        "y": 1.6643599999999996
+      }
+    },
+    {
+      "id": "tri_u_-11_11",
+      "vertexIds": [
+        "v_-11_11",
+        "v_-10_11",
+        "v_-11_12"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -11,
+        "r": 11
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "air",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 3: Amihan",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_3"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.0280904761697598,
+        "y": 1.2422499999999999
+      }
+    },
+    {
+      "id": "tri_u_-10_10",
+      "vertexIds": [
+        "v_-10_10",
+        "v_-9_10",
+        "v_-10_11"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -10,
+        "r": 10
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "air",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 3: Amihan",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_3"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.6625324929783102,
+        "y": 1.4533049999999996
+      }
+    },
+    {
+      "id": "tri_d_-10_10",
+      "vertexIds": [
+        "v_-10_11",
+        "v_-9_11",
+        "v_-9_10"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -10,
+        "r": 10
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "air",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 3: Amihan",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_3"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.7843851540421266,
+        "y": 1.6643599999999996
+      }
+    },
+    {
+      "id": "tri_d_-11_10",
+      "vertexIds": [
+        "v_-11_11",
+        "v_-10_11",
+        "v_-10_10"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -11,
+        "r": 10
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "air",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 3: Amihan",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_3"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.7843851540421266,
+        "y": 1.2422499999999999
+      }
+    },
+    {
+      "id": "tri_d_-11_11",
+      "vertexIds": [
+        "v_-11_12",
+        "v_-10_12",
+        "v_-10_11"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -11,
+        "r": 11
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "air",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 3: Amihan",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_3"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.1499431372335764,
+        "y": 1.4533049999999996
+      }
+    },
+    {
+      "id": "tri_u_-2_3",
+      "vertexIds": [
+        "v_-2_3",
+        "v_-1_3",
+        "v_-2_4"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -2,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 4: Aetherya",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [
+        "guardian_gate_4"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.896373389361835,
+        "y": 3.3528
+      }
+    },
+    {
+      "id": "tri_u_-3_3",
+      "vertexIds": [
+        "v_-3_3",
+        "v_-2_3",
+        "v_-3_4"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -3,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 4: Aetherya",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_4"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.896373389361835,
+        "y": 2.93069
+      }
+    },
+    {
+      "id": "tri_u_-2_2",
+      "vertexIds": [
+        "v_-2_2",
+        "v_-1_2",
+        "v_-2_3"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -2,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 4: Aetherya",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_4"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -2.261931372553285,
+        "y": 3.141745
+      }
+    },
+    {
+      "id": "tri_d_-2_2",
+      "vertexIds": [
+        "v_-2_3",
+        "v_-1_3",
+        "v_-1_2"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -2,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 4: Aetherya",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_4"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -2.140078711489468,
+        "y": 3.3528
+      }
+    },
+    {
+      "id": "tri_d_-3_2",
+      "vertexIds": [
+        "v_-3_3",
+        "v_-2_3",
+        "v_-2_2"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -3,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 4: Aetherya",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_4"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -2.140078711489468,
+        "y": 2.93069
+      }
+    },
+    {
+      "id": "tri_d_-3_3",
+      "vertexIds": [
+        "v_-3_4",
+        "v_-2_4",
+        "v_-2_3"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -3,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "neutral",
+      "tileType": "ordinary",
+      "label": "Guardian Gate 4: Aetherya",
+      "routeIds": [],
+      "gateIds": [
+        "guardian_gate_4"
+      ],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.7745207282980189,
+        "y": 3.141745
+      }
+    },
+    {
+      "id": "tri_u_-10_2",
+      "vertexIds": [
+        "v_-10_2",
+        "v_-9_2",
+        "v_-10_3"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -10,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 1",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -2.261931372553285,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "tri_d_-10_2",
+      "vertexIds": [
+        "v_-10_3",
+        "v_-9_3",
+        "v_-9_2"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -10,
+        "r": 2
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 2",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -2.140078711489468,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "tri_u_-10_3",
+      "vertexIds": [
+        "v_-10_3",
+        "v_-9_3",
+        "v_-10_4"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -10,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 3",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.896373389361835,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "tri_d_-10_3",
+      "vertexIds": [
+        "v_-10_4",
+        "v_-9_4",
+        "v_-9_3"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -10,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 4",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.7745207282980189,
+        "y": 0.1869749999999999
+      }
+    },
+    {
+      "id": "tri_u_-10_4",
+      "vertexIds": [
+        "v_-10_4",
+        "v_-9_4",
+        "v_-10_5"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -10,
+        "r": 4
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 5",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.530815406170386,
+        "y": 0.1869749999999999
+      }
+    },
+    {
+      "id": "tri_d_-11_4",
+      "vertexIds": [
+        "v_-11_5",
+        "v_-10_5",
+        "v_-10_4"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -11,
+        "r": 4
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 6",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.4089627451065698,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "tri_u_-11_5",
+      "vertexIds": [
+        "v_-11_5",
+        "v_-10_5",
+        "v_-11_6"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -11,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 7",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.1652574229789365,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "tri_d_-12_5",
+      "vertexIds": [
+        "v_-12_6",
+        "v_-11_6",
+        "v_-11_5"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -12,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 8",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.04340476191512,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "tri_u_-12_6",
+      "vertexIds": [
+        "v_-12_6",
+        "v_-11_6",
+        "v_-12_7"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -12,
+        "r": 6
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 9",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.7996994397874871,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "tri_d_-13_6",
+      "vertexIds": [
+        "v_-13_7",
+        "v_-12_7",
+        "v_-12_6"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -13,
+        "r": 6
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 10",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.6778467787236707,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "tri_u_-13_7",
+      "vertexIds": [
+        "v_-13_7",
+        "v_-12_7",
+        "v_-13_8"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -13,
+        "r": 7
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 11",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.4341414565960379,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "tri_d_-14_7",
+      "vertexIds": [
+        "v_-14_8",
+        "v_-13_8",
+        "v_-13_7"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -14,
+        "r": 7
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 12",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.3122887955322214,
+        "y": -0.6572450000000001
+      }
+    },
+    {
+      "id": "tri_u_-14_7",
+      "vertexIds": [
+        "v_-14_7",
+        "v_-13_7",
+        "v_-14_8"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -14,
+        "r": 7
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 13",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.4341414565960379,
+        "y": -0.8683000000000001
+      }
+    },
+    {
+      "id": "tri_d_-14_6",
+      "vertexIds": [
+        "v_-14_7",
+        "v_-13_7",
+        "v_-13_6"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -14,
+        "r": 6
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 14",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.6778467787236707,
+        "y": -0.8683000000000001
+      }
+    },
+    {
+      "id": "tri_u_-14_6",
+      "vertexIds": [
+        "v_-14_6",
+        "v_-13_6",
+        "v_-14_7"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -14,
+        "r": 6
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 15",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.7996994397874871,
+        "y": -1.079355
+      }
+    },
+    {
+      "id": "tri_d_-14_5",
+      "vertexIds": [
+        "v_-14_6",
+        "v_-13_6",
+        "v_-13_5"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -14,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 16",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.04340476191512,
+        "y": -1.079355
+      }
+    },
+    {
+      "id": "tri_u_-14_5",
+      "vertexIds": [
+        "v_-14_5",
+        "v_-13_5",
+        "v_-14_6"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -14,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 17",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.1652574229789365,
+        "y": -1.29041
+      }
+    },
+    {
+      "id": "tri_d_-15_5",
+      "vertexIds": [
+        "v_-15_6",
+        "v_-14_6",
+        "v_-14_5"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -15,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 18",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.04340476191512,
+        "y": -1.5014650000000003
+      }
+    },
+    {
+      "id": "tri_u_-15_5",
+      "vertexIds": [
+        "v_-15_5",
+        "v_-14_5",
+        "v_-15_6"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -15,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 19",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.1652574229789365,
+        "y": -1.7125200000000003
+      }
+    },
+    {
+      "id": "tri_d_-16_5",
+      "vertexIds": [
+        "v_-16_6",
+        "v_-15_6",
+        "v_-15_5"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -16,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 20",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.04340476191512,
+        "y": -1.9235750000000003
+      }
+    },
+    {
+      "id": "tri_u_-16_5",
+      "vertexIds": [
+        "v_-16_5",
+        "v_-15_5",
+        "v_-16_6"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -16,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 21",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.1652574229789365,
+        "y": -2.13463
+      }
+    },
+    {
+      "id": "tri_d_-16_4",
+      "vertexIds": [
+        "v_-16_5",
+        "v_-15_5",
+        "v_-15_4"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -16,
+        "r": 4
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 22",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.4089627451065698,
+        "y": -2.13463
+      }
+    },
+    {
+      "id": "tri_u_-16_4",
+      "vertexIds": [
+        "v_-16_4",
+        "v_-15_4",
+        "v_-16_5"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -16,
+        "r": 4
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 23",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.530815406170386,
+        "y": -2.345685
+      }
+    },
+    {
+      "id": "tri_d_-16_3",
+      "vertexIds": [
+        "v_-16_4",
+        "v_-15_4",
+        "v_-15_3"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -16,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 24",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.7745207282980189,
+        "y": -2.345685
+      }
+    },
+    {
+      "id": "tri_u_-16_3",
+      "vertexIds": [
+        "v_-16_3",
+        "v_-15_3",
+        "v_-16_4"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -16,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 25",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.896373389361835,
+        "y": -2.55674
+      }
+    },
+    {
+      "id": "tri_d_-17_3",
+      "vertexIds": [
+        "v_-17_4",
+        "v_-16_4",
+        "v_-16_3"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -17,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 26",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.7745207282980189,
+        "y": -2.767795
+      }
+    },
+    {
+      "id": "tri_u_-17_4",
+      "vertexIds": [
+        "v_-17_4",
+        "v_-16_4",
+        "v_-17_5"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -17,
+        "r": 4
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 27",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.530815406170386,
+        "y": -2.767795
+      }
+    },
+    {
+      "id": "tri_d_-18_4",
+      "vertexIds": [
+        "v_-18_5",
+        "v_-17_5",
+        "v_-17_4"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -18,
+        "r": 4
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 28",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.4089627451065698,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "tri_u_-18_5",
+      "vertexIds": [
+        "v_-18_5",
+        "v_-17_5",
+        "v_-18_6"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -18,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 29",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.1652574229789365,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "tri_d_-19_5",
+      "vertexIds": [
+        "v_-19_6",
+        "v_-18_6",
+        "v_-18_5"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -19,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 30",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.04340476191512,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "tri_u_-19_6",
+      "vertexIds": [
+        "v_-19_6",
+        "v_-18_6",
+        "v_-19_7"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -19,
+        "r": 6
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 31",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.7996994397874871,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "tri_d_-20_6",
+      "vertexIds": [
+        "v_-20_7",
+        "v_-19_7",
+        "v_-19_6"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -20,
+        "r": 6
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 32",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.6778467787236707,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "tri_u_-20_7",
+      "vertexIds": [
+        "v_-20_7",
+        "v_-19_7",
+        "v_-20_8"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -20,
+        "r": 7
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "daan",
+      "label": "Daan 33",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.4341414565960379,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "tri_d_-20_7",
+      "vertexIds": [
+        "v_-20_8",
+        "v_-19_8",
+        "v_-19_7"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -20,
+        "r": 7
+      },
+      "enabled": true,
+      "realmId": "realm_talvaris",
+      "terrain": "earth",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 34",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.3122887955322214,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "tri_u_-21_10",
+      "vertexIds": [
+        "v_-21_10",
+        "v_-20_10",
+        "v_-21_11"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -21,
+        "r": 10
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 35",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.6625324929783102,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "tri_d_-21_10",
+      "vertexIds": [
+        "v_-21_11",
+        "v_-20_11",
+        "v_-20_10"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -21,
+        "r": 10
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 36",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.7843851540421266,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "tri_u_-21_11",
+      "vertexIds": [
+        "v_-21_11",
+        "v_-20_11",
+        "v_-21_12"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -21,
+        "r": 11
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 37",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.0280904761697598,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "tri_d_-22_11",
+      "vertexIds": [
+        "v_-22_12",
+        "v_-21_12",
+        "v_-21_11"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -22,
+        "r": 11
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 38",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.1499431372335764,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "tri_u_-22_12",
+      "vertexIds": [
+        "v_-22_12",
+        "v_-21_12",
+        "v_-22_13"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -22,
+        "r": 12
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 39",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.3936484593612093,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "tri_d_-23_12",
+      "vertexIds": [
+        "v_-23_13",
+        "v_-22_13",
+        "v_-22_12"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -23,
+        "r": 12
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 40",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.515501120425025,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "tri_u_-23_13",
+      "vertexIds": [
+        "v_-23_13",
+        "v_-22_13",
+        "v_-23_14"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -23,
+        "r": 13
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 41",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.7592064425526577,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "tri_d_-24_13",
+      "vertexIds": [
+        "v_-24_14",
+        "v_-23_14",
+        "v_-23_13"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -24,
+        "r": 13
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 42",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.8810591036164748,
+        "y": -3.612015
+      }
+    },
+    {
+      "id": "tri_u_-24_13",
+      "vertexIds": [
+        "v_-24_13",
+        "v_-23_13",
+        "v_-24_14"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -24,
+        "r": 13
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 43",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.7592064425526577,
+        "y": -3.8230699999999995
+      }
+    },
+    {
+      "id": "tri_d_-25_13",
+      "vertexIds": [
+        "v_-25_14",
+        "v_-24_14",
+        "v_-24_13"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -25,
+        "r": 13
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 44",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.8810591036164748,
+        "y": -4.0341249999999995
+      }
+    },
+    {
+      "id": "tri_u_-25_14",
+      "vertexIds": [
+        "v_-25_14",
+        "v_-24_14",
+        "v_-25_15"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -25,
+        "r": 14
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 45",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.1247644257441074,
+        "y": -4.0341249999999995
+      }
+    },
+    {
+      "id": "tri_d_-26_14",
+      "vertexIds": [
+        "v_-26_15",
+        "v_-25_15",
+        "v_-25_14"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -26,
+        "r": 14
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 46",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.2466170868079236,
+        "y": -4.2451799999999995
+      }
+    },
+    {
+      "id": "tri_u_-26_15",
+      "vertexIds": [
+        "v_-26_15",
+        "v_-25_15",
+        "v_-26_16"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -26,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 47",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.490322408935557,
+        "y": -4.2451799999999995
+      }
+    },
+    {
+      "id": "tri_d_-26_15",
+      "vertexIds": [
+        "v_-26_16",
+        "v_-25_16",
+        "v_-25_15"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -26,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 48",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.6121750699993735,
+        "y": -4.0341249999999995
+      }
+    },
+    {
+      "id": "tri_u_-26_16",
+      "vertexIds": [
+        "v_-26_16",
+        "v_-25_16",
+        "v_-26_17"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -26,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 49",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.855880392127007,
+        "y": -4.0341249999999995
+      }
+    },
+    {
+      "id": "tri_d_-26_16",
+      "vertexIds": [
+        "v_-26_17",
+        "v_-25_17",
+        "v_-25_16"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -26,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 50",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.977733053190823,
+        "y": -3.8230699999999995
+      }
+    },
+    {
+      "id": "tri_u_-25_16",
+      "vertexIds": [
+        "v_-25_16",
+        "v_-24_16",
+        "v_-25_17"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -25,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 51",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.855880392127007,
+        "y": -3.612015
+      }
+    },
+    {
+      "id": "tri_d_-25_16",
+      "vertexIds": [
+        "v_-25_17",
+        "v_-24_17",
+        "v_-24_16"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -25,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 52",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.977733053190823,
+        "y": -3.40096
+      }
+    },
+    {
+      "id": "tri_u_-24_16",
+      "vertexIds": [
+        "v_-24_16",
+        "v_-23_16",
+        "v_-24_17"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -24,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 53",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.855880392127007,
+        "y": -3.189905
+      }
+    },
+    {
+      "id": "tri_d_-24_16",
+      "vertexIds": [
+        "v_-24_17",
+        "v_-23_17",
+        "v_-23_16"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -24,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 54",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.977733053190823,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "tri_u_-24_17",
+      "vertexIds": [
+        "v_-24_17",
+        "v_-23_17",
+        "v_-24_18"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -24,
+        "r": 17
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 55",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 3.221438375318456,
+        "y": -2.97885
+      }
+    },
+    {
+      "id": "tri_d_-24_17",
+      "vertexIds": [
+        "v_-24_18",
+        "v_-23_18",
+        "v_-23_17"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -24,
+        "r": 17
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 56",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 3.343291036382272,
+        "y": -2.767795
+      }
+    },
+    {
+      "id": "tri_u_-23_17",
+      "vertexIds": [
+        "v_-23_17",
+        "v_-22_17",
+        "v_-23_18"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -23,
+        "r": 17
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 57",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 3.221438375318456,
+        "y": -2.55674
+      }
+    },
+    {
+      "id": "tri_d_-23_17",
+      "vertexIds": [
+        "v_-23_18",
+        "v_-22_18",
+        "v_-22_17"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -23,
+        "r": 17
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 58",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 3.343291036382272,
+        "y": -2.345685
+      }
+    },
+    {
+      "id": "tri_u_-22_17",
+      "vertexIds": [
+        "v_-22_17",
+        "v_-21_17",
+        "v_-22_18"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -22,
+        "r": 17
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 59",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 3.221438375318456,
+        "y": -2.13463
+      }
+    },
+    {
+      "id": "tri_d_-22_16",
+      "vertexIds": [
+        "v_-22_17",
+        "v_-21_17",
+        "v_-21_16"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -22,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 60",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.977733053190823,
+        "y": -2.13463
+      }
+    },
+    {
+      "id": "tri_u_-21_16",
+      "vertexIds": [
+        "v_-21_16",
+        "v_-20_16",
+        "v_-21_17"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -21,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 61",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.855880392127007,
+        "y": -1.9235750000000003
+      }
+    },
+    {
+      "id": "tri_d_-21_15",
+      "vertexIds": [
+        "v_-21_16",
+        "v_-20_16",
+        "v_-20_15"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -21,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alabarya",
+      "terrain": "fire",
+      "tileType": "daan",
+      "label": "Daan 62",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.6121750699993735,
+        "y": -1.9235750000000003
+      }
+    },
+    {
+      "id": "tri_u_-18_14",
+      "vertexIds": [
+        "v_-18_14",
+        "v_-17_14",
+        "v_-18_15"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -18,
+        "r": 14
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 63",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.1247644257441074,
+        "y": -1.079355
+      }
+    },
+    {
+      "id": "tri_d_-18_14",
+      "vertexIds": [
+        "v_-18_15",
+        "v_-17_15",
+        "v_-17_14"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -18,
+        "r": 14
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 64",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.2466170868079236,
+        "y": -0.8683000000000001
+      }
+    },
+    {
+      "id": "tri_u_-18_15",
+      "vertexIds": [
+        "v_-18_15",
+        "v_-17_15",
+        "v_-18_16"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -18,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "daan",
+      "label": "Daan 65",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.490322408935557,
+        "y": -0.8683000000000001
+      }
+    },
+    {
+      "id": "tri_d_-18_15",
+      "vertexIds": [
+        "v_-18_16",
+        "v_-17_16",
+        "v_-17_15"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -18,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 66",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.6121750699993735,
+        "y": -0.6572450000000001
+      }
+    },
+    {
+      "id": "tri_u_-18_16",
+      "vertexIds": [
+        "v_-18_16",
+        "v_-17_16",
+        "v_-18_17"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -18,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "daan",
+      "label": "Daan 67",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.855880392127007,
+        "y": -0.6572450000000001
+      }
+    },
+    {
+      "id": "tri_d_-18_16",
+      "vertexIds": [
+        "v_-18_17",
+        "v_-17_17",
+        "v_-17_16"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -18,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 68",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.977733053190823,
+        "y": -0.4461900000000001
+      }
+    },
+    {
+      "id": "tri_u_-17_16",
+      "vertexIds": [
+        "v_-17_16",
+        "v_-16_16",
+        "v_-17_17"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -17,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 69",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.855880392127007,
+        "y": -0.2351350000000001
+      }
+    },
+    {
+      "id": "tri_d_-17_16",
+      "vertexIds": [
+        "v_-17_17",
+        "v_-16_17",
+        "v_-16_16"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -17,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 70",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.977733053190823,
+        "y": -0.0240800000000001
+      }
+    },
+    {
+      "id": "tri_u_-16_16",
+      "vertexIds": [
+        "v_-16_16",
+        "v_-15_16",
+        "v_-16_17"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -16,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 71",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.855880392127007,
+        "y": 0.1869749999999999
+      }
+    },
+    {
+      "id": "tri_d_-16_16",
+      "vertexIds": [
+        "v_-16_17",
+        "v_-15_17",
+        "v_-15_16"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -16,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 72",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.977733053190823,
+        "y": 0.3980299999999999
+      }
+    },
+    {
+      "id": "tri_u_-15_16",
+      "vertexIds": [
+        "v_-15_16",
+        "v_-14_16",
+        "v_-15_17"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -15,
+        "r": 16
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "daan",
+      "label": "Daan 73",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.855880392127007,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "tri_d_-15_15",
+      "vertexIds": [
+        "v_-15_16",
+        "v_-14_16",
+        "v_-14_15"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -15,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "daan",
+      "label": "Daan 74",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.6121750699993735,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "tri_u_-14_15",
+      "vertexIds": [
+        "v_-14_15",
+        "v_-13_15",
+        "v_-14_16"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -14,
+        "r": 15
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 75",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.490322408935557,
+        "y": 0.8201399999999999
+      }
+    },
+    {
+      "id": "tri_d_-14_14",
+      "vertexIds": [
+        "v_-14_15",
+        "v_-13_15",
+        "v_-13_14"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -14,
+        "r": 14
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 76",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.2466170868079236,
+        "y": 0.8201399999999999
+      }
+    },
+    {
+      "id": "tri_u_-14_14",
+      "vertexIds": [
+        "v_-14_14",
+        "v_-13_14",
+        "v_-14_15"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -14,
+        "r": 14
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "daan",
+      "label": "Daan 77",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 2.1247644257441074,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "tri_d_-14_13",
+      "vertexIds": [
+        "v_-14_14",
+        "v_-13_14",
+        "v_-13_13"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -14,
+        "r": 13
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "daan",
+      "label": "Daan 78",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.8810591036164748,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "tri_u_-14_13",
+      "vertexIds": [
+        "v_-14_13",
+        "v_-13_13",
+        "v_-14_14"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -14,
+        "r": 13
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 79",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.7592064425526577,
+        "y": 0.3980299999999999
+      }
+    },
+    {
+      "id": "tri_d_-14_12",
+      "vertexIds": [
+        "v_-14_13",
+        "v_-13_13",
+        "v_-13_12"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -14,
+        "r": 12
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "daan",
+      "label": "Daan 80",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.515501120425025,
+        "y": 0.3980299999999999
+      }
+    },
+    {
+      "id": "tri_u_-13_12",
+      "vertexIds": [
+        "v_-13_12",
+        "v_-12_12",
+        "v_-13_13"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -13,
+        "r": 12
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 81",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.3936484593612093,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "tri_d_-13_11",
+      "vertexIds": [
+        "v_-13_12",
+        "v_-12_12",
+        "v_-12_11"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -13,
+        "r": 11
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 82",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.1499431372335764,
+        "y": 0.6090849999999999
+      }
+    },
+    {
+      "id": "tri_u_-12_11",
+      "vertexIds": [
+        "v_-12_11",
+        "v_-11_11",
+        "v_-12_12"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -12,
+        "r": 11
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 83",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.0280904761697598,
+        "y": 0.8201399999999999
+      }
+    },
+    {
+      "id": "tri_d_-12_11",
+      "vertexIds": [
+        "v_-12_12",
+        "v_-11_12",
+        "v_-11_11"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -12,
+        "r": 11
+      },
+      "enabled": true,
+      "realmId": "realm_alonawon",
+      "terrain": "water",
+      "tileType": "daan",
+      "label": "Daan 84",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 1.1499431372335764,
+        "y": 1.0311949999999999
+      }
+    },
+    {
+      "id": "tri_u_-9_10",
+      "vertexIds": [
+        "v_-9_10",
+        "v_-8_10",
+        "v_-9_11"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -9,
+        "r": 10
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 85",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.6625324929783102,
+        "y": 1.8754149999999996
+      }
+    },
+    {
+      "id": "tri_d_-9_10",
+      "vertexIds": [
+        "v_-9_11",
+        "v_-8_11",
+        "v_-8_10"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -9,
+        "r": 10
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 86",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.7843851540421266,
+        "y": 2.08647
+      }
+    },
+    {
+      "id": "tri_u_-8_10",
+      "vertexIds": [
+        "v_-8_10",
+        "v_-7_10",
+        "v_-8_11"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -8,
+        "r": 10
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "daan",
+      "label": "Daan 87",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.6625324929783102,
+        "y": 2.297525
+      }
+    },
+    {
+      "id": "tri_d_-8_9",
+      "vertexIds": [
+        "v_-8_10",
+        "v_-7_10",
+        "v_-7_9"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -8,
+        "r": 9
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 88",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.41882717085067717,
+        "y": 2.297525
+      }
+    },
+    {
+      "id": "tri_u_-7_9",
+      "vertexIds": [
+        "v_-7_9",
+        "v_-6_9",
+        "v_-7_10"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -7,
+        "r": 9
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 89",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.29697450978686063,
+        "y": 2.50858
+      }
+    },
+    {
+      "id": "tri_d_-7_8",
+      "vertexIds": [
+        "v_-7_9",
+        "v_-6_9",
+        "v_-6_8"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -7,
+        "r": 8
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "daan",
+      "label": "Daan 90",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": 0.0532691876592278,
+        "y": 2.50858
+      }
+    },
+    {
+      "id": "tri_u_-6_8",
+      "vertexIds": [
+        "v_-6_8",
+        "v_-5_8",
+        "v_-6_9"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -6,
+        "r": 8
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 91",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.06858347340458855,
+        "y": 2.719635
+      }
+    },
+    {
+      "id": "tri_d_-6_7",
+      "vertexIds": [
+        "v_-6_8",
+        "v_-5_8",
+        "v_-5_7"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -6,
+        "r": 7
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "daan",
+      "label": "Daan 92",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.3122887955322214,
+        "y": 2.719635
+      }
+    },
+    {
+      "id": "tri_u_-6_7",
+      "vertexIds": [
+        "v_-6_7",
+        "v_-5_7",
+        "v_-6_8"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -6,
+        "r": 7
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 93",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.4341414565960379,
+        "y": 2.50858
+      }
+    },
+    {
+      "id": "tri_d_-6_6",
+      "vertexIds": [
+        "v_-6_7",
+        "v_-5_7",
+        "v_-5_6"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -6,
+        "r": 6
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "daan",
+      "label": "Daan 94",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.6778467787236707,
+        "y": 2.50858
+      }
+    },
+    {
+      "id": "tri_u_-6_6",
+      "vertexIds": [
+        "v_-6_6",
+        "v_-5_6",
+        "v_-6_7"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -6,
+        "r": 6
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 95",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -0.7996994397874871,
+        "y": 2.297525
+      }
+    },
+    {
+      "id": "tri_d_-6_5",
+      "vertexIds": [
+        "v_-6_6",
+        "v_-5_6",
+        "v_-5_5"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -6,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "daan",
+      "label": "Daan 96",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.04340476191512,
+        "y": 2.297525
+      }
+    },
+    {
+      "id": "tri_u_-5_5",
+      "vertexIds": [
+        "v_-5_5",
+        "v_-4_5",
+        "v_-5_6"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -5,
+        "r": 5
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 97",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.1652574229789365,
+        "y": 2.50858
+      }
+    },
+    {
+      "id": "tri_d_-5_4",
+      "vertexIds": [
+        "v_-5_5",
+        "v_-4_5",
+        "v_-4_4"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -5,
+        "r": 4
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "pagsubok",
+      "label": "Pagsubok 98",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.4089627451065698,
+        "y": 2.50858
+      }
+    },
+    {
+      "id": "tri_u_-4_4",
+      "vertexIds": [
+        "v_-4_4",
+        "v_-3_4",
+        "v_-4_5"
+      ],
+      "orientation": "up",
+      "lattice": {
+        "q": -4,
+        "r": 4
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "kapalaran",
+      "label": "Kapalaran 99",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.530815406170386,
+        "y": 2.719635
+      }
+    },
+    {
+      "id": "tri_d_-4_3",
+      "vertexIds": [
+        "v_-4_4",
+        "v_-3_4",
+        "v_-3_3"
+      ],
+      "orientation": "down",
+      "lattice": {
+        "q": -4,
+        "r": 3
+      },
+      "enabled": true,
+      "realmId": "realm_himaraya",
+      "terrain": "air",
+      "tileType": "daan",
+      "label": "Daan 100",
+      "routeIds": [
+        "route_canonical_linear"
+      ],
+      "gateIds": [],
+      "hulingHamonRegionIds": [],
+      "center": {
+        "x": -1.7745207282980189,
+        "y": 2.719635
+      }
+    }
+  ],
+  "adjacency": {
+    "tri_u_1_0": [
+      "tri_d_1_0",
+      "tri_d_0_0"
+    ],
+    "tri_u_2_0": [
+      "tri_d_2_0",
+      "tri_d_1_0"
+    ],
+    "tri_d_0_0": [
+      "tri_u_1_0",
+      "tri_u_0_1"
+    ],
+    "tri_d_1_0": [
+      "tri_u_1_0",
+      "tri_u_2_0",
+      "tri_u_1_1"
+    ],
+    "tri_d_2_0": [
+      "tri_u_2_0",
+      "tri_u_2_1"
+    ],
+    "tri_u_0_1": [
+      "tri_d_0_0",
+      "tri_d_0_1",
+      "tri_d_-1_1"
+    ],
+    "tri_u_1_1": [
+      "tri_d_1_0",
+      "tri_d_1_1",
+      "tri_d_0_1"
+    ],
+    "tri_u_2_1": [
+      "tri_d_2_0",
+      "tri_d_2_1",
+      "tri_d_1_1"
+    ],
+    "tri_d_-1_1": [
+      "tri_u_0_1",
+      "tri_u_-1_2"
+    ],
+    "tri_d_0_1": [
+      "tri_u_0_1",
+      "tri_u_1_1",
+      "tri_u_0_2"
+    ],
+    "tri_d_1_1": [
+      "tri_u_1_1",
+      "tri_u_2_1",
+      "tri_u_1_2"
+    ],
+    "tri_d_2_1": [
+      "tri_u_2_1",
+      "tri_u_2_2"
+    ],
+    "tri_u_-1_2": [
+      "tri_d_-1_1",
+      "tri_d_-1_2",
+      "tri_d_-2_2"
+    ],
+    "tri_u_0_2": [
+      "tri_d_0_1",
+      "tri_d_0_2",
+      "tri_d_-1_2"
+    ],
+    "tri_u_1_2": [
+      "tri_d_1_1",
+      "tri_d_1_2",
+      "tri_d_0_2"
+    ],
+    "tri_u_2_2": [
+      "tri_d_2_1",
+      "tri_d_1_2"
+    ],
+    "tri_d_-1_2": [
+      "tri_u_-1_2",
+      "tri_u_0_2",
+      "tri_u_-1_3"
+    ],
+    "tri_d_0_2": [
+      "tri_u_0_2",
+      "tri_u_1_2",
+      "tri_u_0_3"
+    ],
+    "tri_d_1_2": [
+      "tri_u_1_2",
+      "tri_u_2_2",
+      "tri_u_1_3"
+    ],
+    "tri_u_-1_3": [
+      "tri_d_-1_2",
+      "tri_d_-1_3"
+    ],
+    "tri_u_0_3": [
+      "tri_d_0_2",
+      "tri_d_0_3",
+      "tri_d_-1_3"
+    ],
+    "tri_u_1_3": [
+      "tri_d_1_2",
+      "tri_d_0_3"
+    ],
+    "tri_d_-1_3": [
+      "tri_u_-1_3",
+      "tri_u_0_3"
+    ],
+    "tri_d_0_3": [
+      "tri_u_0_3",
+      "tri_u_1_3"
+    ],
+    "tri_u_-9_1": [
+      "tri_d_-9_0",
+      "tri_d_-10_1"
+    ],
+    "tri_u_-10_1": [
+      "tri_d_-10_0",
+      "tri_d_-10_1"
+    ],
+    "tri_u_-9_0": [
+      "tri_d_-9_0",
+      "tri_d_-10_0"
+    ],
+    "tri_d_-9_0": [
+      "tri_u_-9_1",
+      "tri_u_-9_0"
+    ],
+    "tri_d_-10_0": [
+      "tri_u_-10_1",
+      "tri_u_-9_0"
+    ],
+    "tri_d_-10_1": [
+      "tri_u_-9_1",
+      "tri_u_-10_1",
+      "tri_u_-10_2"
+    ],
+    "tri_u_-20_9": [
+      "tri_d_-20_8",
+      "tri_d_-21_9"
+    ],
+    "tri_u_-21_9": [
+      "tri_d_-21_8",
+      "tri_d_-21_9"
+    ],
+    "tri_u_-20_8": [
+      "tri_d_-20_7",
+      "tri_d_-20_8",
+      "tri_d_-21_8"
+    ],
+    "tri_d_-20_8": [
+      "tri_u_-20_9",
+      "tri_u_-20_8"
+    ],
+    "tri_d_-21_8": [
+      "tri_u_-21_9",
+      "tri_u_-20_8"
+    ],
+    "tri_d_-21_9": [
+      "tri_u_-20_9",
+      "tri_u_-21_9",
+      "tri_u_-21_10"
+    ],
+    "tri_u_-19_15": [
+      "tri_d_-19_14",
+      "tri_d_-20_15"
+    ],
+    "tri_u_-20_15": [
+      "tri_d_-20_14",
+      "tri_d_-20_15",
+      "tri_d_-21_15"
+    ],
+    "tri_u_-19_14": [
+      "tri_d_-19_14",
+      "tri_d_-20_14"
+    ],
+    "tri_d_-19_14": [
+      "tri_u_-19_15",
+      "tri_u_-19_14",
+      "tri_u_-18_14"
+    ],
+    "tri_d_-20_14": [
+      "tri_u_-20_15",
+      "tri_u_-19_14"
+    ],
+    "tri_d_-20_15": [
+      "tri_u_-19_15",
+      "tri_u_-20_15"
+    ],
+    "tri_u_-10_11": [
+      "tri_d_-10_10",
+      "tri_d_-11_11"
+    ],
+    "tri_u_-11_11": [
+      "tri_d_-11_10",
+      "tri_d_-11_11",
+      "tri_d_-12_11"
+    ],
+    "tri_u_-10_10": [
+      "tri_d_-10_10",
+      "tri_d_-11_10"
+    ],
+    "tri_d_-10_10": [
+      "tri_u_-10_11",
+      "tri_u_-10_10",
+      "tri_u_-9_10"
+    ],
+    "tri_d_-11_10": [
+      "tri_u_-11_11",
+      "tri_u_-10_10"
+    ],
+    "tri_d_-11_11": [
+      "tri_u_-10_11",
+      "tri_u_-11_11"
+    ],
+    "tri_u_-2_3": [
+      "tri_d_-2_2",
+      "tri_d_-3_3"
+    ],
+    "tri_u_-3_3": [
+      "tri_d_-3_2",
+      "tri_d_-3_3",
+      "tri_d_-4_3"
+    ],
+    "tri_u_-2_2": [
+      "tri_d_-2_2",
+      "tri_d_-3_2"
+    ],
+    "tri_d_-2_2": [
+      "tri_u_-1_2",
+      "tri_u_-2_3",
+      "tri_u_-2_2"
+    ],
+    "tri_d_-3_2": [
+      "tri_u_-3_3",
+      "tri_u_-2_2"
+    ],
+    "tri_d_-3_3": [
+      "tri_u_-2_3",
+      "tri_u_-3_3"
+    ],
+    "tri_u_-10_2": [
+      "tri_d_-10_1",
+      "tri_d_-10_2"
+    ],
+    "tri_d_-10_2": [
+      "tri_u_-10_2",
+      "tri_u_-10_3"
+    ],
+    "tri_u_-10_3": [
+      "tri_d_-10_2",
+      "tri_d_-10_3"
+    ],
+    "tri_d_-10_3": [
+      "tri_u_-10_3",
+      "tri_u_-10_4"
+    ],
+    "tri_u_-10_4": [
+      "tri_d_-10_3",
+      "tri_d_-11_4"
+    ],
+    "tri_d_-11_4": [
+      "tri_u_-10_4",
+      "tri_u_-11_5"
+    ],
+    "tri_u_-11_5": [
+      "tri_d_-11_4",
+      "tri_d_-12_5"
+    ],
+    "tri_d_-12_5": [
+      "tri_u_-11_5",
+      "tri_u_-12_6"
+    ],
+    "tri_u_-12_6": [
+      "tri_d_-12_5",
+      "tri_d_-13_6"
+    ],
+    "tri_d_-13_6": [
+      "tri_u_-12_6",
+      "tri_u_-13_7"
+    ],
+    "tri_u_-13_7": [
+      "tri_d_-13_6",
+      "tri_d_-14_7"
+    ],
+    "tri_d_-14_7": [
+      "tri_u_-13_7",
+      "tri_u_-14_7"
+    ],
+    "tri_u_-14_7": [
+      "tri_d_-14_7",
+      "tri_d_-14_6"
+    ],
+    "tri_d_-14_6": [
+      "tri_u_-14_7",
+      "tri_u_-14_6"
+    ],
+    "tri_u_-14_6": [
+      "tri_d_-14_6",
+      "tri_d_-14_5"
+    ],
+    "tri_d_-14_5": [
+      "tri_u_-14_6",
+      "tri_u_-14_5"
+    ],
+    "tri_u_-14_5": [
+      "tri_d_-14_5",
+      "tri_d_-15_5"
+    ],
+    "tri_d_-15_5": [
+      "tri_u_-14_5",
+      "tri_u_-15_5"
+    ],
+    "tri_u_-15_5": [
+      "tri_d_-15_5",
+      "tri_d_-16_5"
+    ],
+    "tri_d_-16_5": [
+      "tri_u_-15_5",
+      "tri_u_-16_5"
+    ],
+    "tri_u_-16_5": [
+      "tri_d_-16_5",
+      "tri_d_-16_4"
+    ],
+    "tri_d_-16_4": [
+      "tri_u_-16_5",
+      "tri_u_-16_4"
+    ],
+    "tri_u_-16_4": [
+      "tri_d_-16_4",
+      "tri_d_-16_3"
+    ],
+    "tri_d_-16_3": [
+      "tri_u_-16_4",
+      "tri_u_-16_3"
+    ],
+    "tri_u_-16_3": [
+      "tri_d_-16_3",
+      "tri_d_-17_3"
+    ],
+    "tri_d_-17_3": [
+      "tri_u_-16_3",
+      "tri_u_-17_4"
+    ],
+    "tri_u_-17_4": [
+      "tri_d_-17_3",
+      "tri_d_-18_4"
+    ],
+    "tri_d_-18_4": [
+      "tri_u_-17_4",
+      "tri_u_-18_5"
+    ],
+    "tri_u_-18_5": [
+      "tri_d_-18_4",
+      "tri_d_-19_5"
+    ],
+    "tri_d_-19_5": [
+      "tri_u_-18_5",
+      "tri_u_-19_6"
+    ],
+    "tri_u_-19_6": [
+      "tri_d_-19_5",
+      "tri_d_-20_6"
+    ],
+    "tri_d_-20_6": [
+      "tri_u_-19_6",
+      "tri_u_-20_7"
+    ],
+    "tri_u_-20_7": [
+      "tri_d_-20_6",
+      "tri_d_-20_7"
+    ],
+    "tri_d_-20_7": [
+      "tri_u_-20_8",
+      "tri_u_-20_7"
+    ],
+    "tri_u_-21_10": [
+      "tri_d_-21_9",
+      "tri_d_-21_10"
+    ],
+    "tri_d_-21_10": [
+      "tri_u_-21_10",
+      "tri_u_-21_11"
+    ],
+    "tri_u_-21_11": [
+      "tri_d_-21_10",
+      "tri_d_-22_11"
+    ],
+    "tri_d_-22_11": [
+      "tri_u_-21_11",
+      "tri_u_-22_12"
+    ],
+    "tri_u_-22_12": [
+      "tri_d_-22_11",
+      "tri_d_-23_12"
+    ],
+    "tri_d_-23_12": [
+      "tri_u_-22_12",
+      "tri_u_-23_13"
+    ],
+    "tri_u_-23_13": [
+      "tri_d_-23_12",
+      "tri_d_-24_13"
+    ],
+    "tri_d_-24_13": [
+      "tri_u_-23_13",
+      "tri_u_-24_13"
+    ],
+    "tri_u_-24_13": [
+      "tri_d_-24_13",
+      "tri_d_-25_13"
+    ],
+    "tri_d_-25_13": [
+      "tri_u_-24_13",
+      "tri_u_-25_14"
+    ],
+    "tri_u_-25_14": [
+      "tri_d_-25_13",
+      "tri_d_-26_14"
+    ],
+    "tri_d_-26_14": [
+      "tri_u_-25_14",
+      "tri_u_-26_15"
+    ],
+    "tri_u_-26_15": [
+      "tri_d_-26_14",
+      "tri_d_-26_15"
+    ],
+    "tri_d_-26_15": [
+      "tri_u_-26_15",
+      "tri_u_-26_16"
+    ],
+    "tri_u_-26_16": [
+      "tri_d_-26_15",
+      "tri_d_-26_16"
+    ],
+    "tri_d_-26_16": [
+      "tri_u_-26_16",
+      "tri_u_-25_16"
+    ],
+    "tri_u_-25_16": [
+      "tri_d_-26_16",
+      "tri_d_-25_16"
+    ],
+    "tri_d_-25_16": [
+      "tri_u_-25_16",
+      "tri_u_-24_16"
+    ],
+    "tri_u_-24_16": [
+      "tri_d_-25_16",
+      "tri_d_-24_16"
+    ],
+    "tri_d_-24_16": [
+      "tri_u_-24_16",
+      "tri_u_-24_17"
+    ],
+    "tri_u_-24_17": [
+      "tri_d_-24_16",
+      "tri_d_-24_17"
+    ],
+    "tri_d_-24_17": [
+      "tri_u_-24_17",
+      "tri_u_-23_17"
+    ],
+    "tri_u_-23_17": [
+      "tri_d_-24_17",
+      "tri_d_-23_17"
+    ],
+    "tri_d_-23_17": [
+      "tri_u_-23_17",
+      "tri_u_-22_17"
+    ],
+    "tri_u_-22_17": [
+      "tri_d_-23_17",
+      "tri_d_-22_16"
+    ],
+    "tri_d_-22_16": [
+      "tri_u_-22_17",
+      "tri_u_-21_16"
+    ],
+    "tri_u_-21_16": [
+      "tri_d_-22_16",
+      "tri_d_-21_15"
+    ],
+    "tri_d_-21_15": [
+      "tri_u_-20_15",
+      "tri_u_-21_16"
+    ],
+    "tri_u_-18_14": [
+      "tri_d_-19_14",
+      "tri_d_-18_14"
+    ],
+    "tri_d_-18_14": [
+      "tri_u_-18_14",
+      "tri_u_-18_15"
+    ],
+    "tri_u_-18_15": [
+      "tri_d_-18_14",
+      "tri_d_-18_15"
+    ],
+    "tri_d_-18_15": [
+      "tri_u_-18_15",
+      "tri_u_-18_16"
+    ],
+    "tri_u_-18_16": [
+      "tri_d_-18_15",
+      "tri_d_-18_16"
+    ],
+    "tri_d_-18_16": [
+      "tri_u_-18_16",
+      "tri_u_-17_16"
+    ],
+    "tri_u_-17_16": [
+      "tri_d_-18_16",
+      "tri_d_-17_16"
+    ],
+    "tri_d_-17_16": [
+      "tri_u_-17_16",
+      "tri_u_-16_16"
+    ],
+    "tri_u_-16_16": [
+      "tri_d_-17_16",
+      "tri_d_-16_16"
+    ],
+    "tri_d_-16_16": [
+      "tri_u_-16_16",
+      "tri_u_-15_16"
+    ],
+    "tri_u_-15_16": [
+      "tri_d_-16_16",
+      "tri_d_-15_15"
+    ],
+    "tri_d_-15_15": [
+      "tri_u_-15_16",
+      "tri_u_-14_15"
+    ],
+    "tri_u_-14_15": [
+      "tri_d_-15_15",
+      "tri_d_-14_14"
+    ],
+    "tri_d_-14_14": [
+      "tri_u_-14_15",
+      "tri_u_-14_14"
+    ],
+    "tri_u_-14_14": [
+      "tri_d_-14_14",
+      "tri_d_-14_13"
+    ],
+    "tri_d_-14_13": [
+      "tri_u_-14_14",
+      "tri_u_-14_13"
+    ],
+    "tri_u_-14_13": [
+      "tri_d_-14_13",
+      "tri_d_-14_12"
+    ],
+    "tri_d_-14_12": [
+      "tri_u_-14_13",
+      "tri_u_-13_12"
+    ],
+    "tri_u_-13_12": [
+      "tri_d_-14_12",
+      "tri_d_-13_11"
+    ],
+    "tri_d_-13_11": [
+      "tri_u_-13_12",
+      "tri_u_-12_11"
+    ],
+    "tri_u_-12_11": [
+      "tri_d_-13_11",
+      "tri_d_-12_11"
+    ],
+    "tri_d_-12_11": [
+      "tri_u_-11_11",
+      "tri_u_-12_11"
+    ],
+    "tri_u_-9_10": [
+      "tri_d_-10_10",
+      "tri_d_-9_10"
+    ],
+    "tri_d_-9_10": [
+      "tri_u_-9_10",
+      "tri_u_-8_10"
+    ],
+    "tri_u_-8_10": [
+      "tri_d_-9_10",
+      "tri_d_-8_9"
+    ],
+    "tri_d_-8_9": [
+      "tri_u_-8_10",
+      "tri_u_-7_9"
+    ],
+    "tri_u_-7_9": [
+      "tri_d_-8_9",
+      "tri_d_-7_8"
+    ],
+    "tri_d_-7_8": [
+      "tri_u_-7_9",
+      "tri_u_-6_8"
+    ],
+    "tri_u_-6_8": [
+      "tri_d_-7_8",
+      "tri_d_-6_7"
+    ],
+    "tri_d_-6_7": [
+      "tri_u_-6_8",
+      "tri_u_-6_7"
+    ],
+    "tri_u_-6_7": [
+      "tri_d_-6_7",
+      "tri_d_-6_6"
+    ],
+    "tri_d_-6_6": [
+      "tri_u_-6_7",
+      "tri_u_-6_6"
+    ],
+    "tri_u_-6_6": [
+      "tri_d_-6_6",
+      "tri_d_-6_5"
+    ],
+    "tri_d_-6_5": [
+      "tri_u_-6_6",
+      "tri_u_-5_5"
+    ],
+    "tri_u_-5_5": [
+      "tri_d_-6_5",
+      "tri_d_-5_4"
+    ],
+    "tri_d_-5_4": [
+      "tri_u_-5_5",
+      "tri_u_-4_4"
+    ],
+    "tri_u_-4_4": [
+      "tri_d_-5_4",
+      "tri_d_-4_3"
+    ],
+    "tri_d_-4_3": [
+      "tri_u_-3_3",
+      "tri_u_-4_4"
+    ]
+  },
+  "realms": [
+    {
+      "id": "realm_talvaris",
+      "name": "Talvaris",
+      "element": "Earth",
+      "color": "#3E6B24",
+      "accentColor": "#34d399",
+      "description": "The Verdant Realm of Stone, Roots, and Ancient Fortitude."
+    },
+    {
+      "id": "realm_alabarya",
+      "name": "Liyabarya",
+      "element": "Fire",
+      "color": "#A82424",
+      "accentColor": "#f87171",
+      "description": "The Scorched Forge of Ember, Ash, and Blazing Trials."
+    },
+    {
+      "id": "realm_alonawon",
+      "name": "Alonawon",
+      "element": "Water",
+      "color": "#2C3E82",
+      "accentColor": "#38bdf8",
+      "description": "The Abyssal Depths of Currents, Tides, and Silent Mystery."
+    },
+    {
+      "id": "realm_himaraya",
+      "name": "Himaraya",
+      "element": "Air",
+      "color": "#C9D3DC",
+      "accentColor": "#c084fc",
+      "description": "The Celestial Peaks of Tempest Winds and Floating Sanctuaries."
+    },
+    {
+      "id": "realm_aetherya",
+      "name": "Aetherya",
+      "element": "Aether",
+      "color": "#5D3B82",
+      "accentColor": "#fbbf24",
+      "description": "The Final Sanctuary: Seat of the Huling Hamon."
+    }
+  ],
+  "gates": [
+    {
+      "id": "starting_gate_1",
+      "kind": "starting_gate",
+      "name": "Starting Gate (Bungad)",
+      "triangleTileIds": [
+        "tri_u_-9_1",
+        "tri_u_-10_1",
+        "tri_u_-9_0",
+        "tri_d_-9_0",
+        "tri_d_-10_0",
+        "tri_d_-10_1"
+      ],
+      "outlineVertexIds": [
+        "v_-8_1",
+        "v_-9_2",
+        "v_-10_2",
+        "v_-10_1",
+        "v_-9_0",
+        "v_-8_0"
+      ],
+      "centerVertexId": "v_-9_1",
+      "triggerTileId": "tri_u_-9_1",
+      "pahiwatigEnabled": false,
+      "realmToId": "realm_talvaris",
+      "state": "unlocked",
+      "interactionType": "starting-threshold"
+    },
+    {
+      "id": "guardian_gate_1",
+      "kind": "guardian_gate",
+      "name": "Guardian Gate 1: Liyab",
+      "triangleTileIds": [
+        "tri_u_-20_9",
+        "tri_u_-21_9",
+        "tri_u_-20_8",
+        "tri_d_-20_8",
+        "tri_d_-21_8",
+        "tri_d_-21_9"
+      ],
+      "outlineVertexIds": [
+        "v_-19_9",
+        "v_-20_10",
+        "v_-21_10",
+        "v_-21_9",
+        "v_-20_8",
+        "v_-19_8"
+      ],
+      "centerVertexId": "v_-20_9",
+      "triggerTileId": "tri_u_-20_9",
+      "routePosition": 1,
+      "pahiwatigEnabled": true,
+      "realmFromId": "realm_talvaris",
+      "realmToId": "realm_alabarya",
+      "state": "locked",
+      "interactionType": "pahiwatig-gate"
+    },
+    {
+      "id": "guardian_gate_2",
+      "kind": "guardian_gate",
+      "name": "Guardian Gate 2: Agos",
+      "triangleTileIds": [
+        "tri_u_-19_15",
+        "tri_u_-20_15",
+        "tri_u_-19_14",
+        "tri_d_-19_14",
+        "tri_d_-20_14",
+        "tri_d_-20_15"
+      ],
+      "outlineVertexIds": [
+        "v_-18_15",
+        "v_-19_16",
+        "v_-20_16",
+        "v_-20_15",
+        "v_-19_14",
+        "v_-18_14"
+      ],
+      "centerVertexId": "v_-19_15",
+      "triggerTileId": "tri_u_-19_15",
+      "routePosition": 2,
+      "pahiwatigEnabled": true,
+      "realmFromId": "realm_alabarya",
+      "realmToId": "realm_alonawon",
+      "state": "locked",
+      "interactionType": "pahiwatig-gate"
+    },
+    {
+      "id": "guardian_gate_3",
+      "kind": "guardian_gate",
+      "name": "Guardian Gate 3: Amihan",
+      "triangleTileIds": [
+        "tri_u_-10_11",
+        "tri_u_-11_11",
+        "tri_u_-10_10",
+        "tri_d_-10_10",
+        "tri_d_-11_10",
+        "tri_d_-11_11"
+      ],
+      "outlineVertexIds": [
+        "v_-9_11",
+        "v_-10_12",
+        "v_-11_12",
+        "v_-11_11",
+        "v_-10_10",
+        "v_-9_10"
+      ],
+      "centerVertexId": "v_-10_11",
+      "triggerTileId": "tri_u_-10_11",
+      "routePosition": 3,
+      "pahiwatigEnabled": true,
+      "realmFromId": "realm_alonawon",
+      "realmToId": "realm_himaraya",
+      "state": "locked",
+      "interactionType": "pahiwatig-gate"
+    },
+    {
+      "id": "guardian_gate_4",
+      "kind": "guardian_gate",
+      "name": "Guardian Gate 4: Aetherya",
+      "triangleTileIds": [
+        "tri_u_-2_3",
+        "tri_u_-3_3",
+        "tri_u_-2_2",
+        "tri_d_-2_2",
+        "tri_d_-3_2",
+        "tri_d_-3_3"
+      ],
+      "outlineVertexIds": [
+        "v_-1_3",
+        "v_-2_4",
+        "v_-3_4",
+        "v_-3_3",
+        "v_-2_2",
+        "v_-1_2"
+      ],
+      "centerVertexId": "v_-2_3",
+      "triggerTileId": "tri_u_-2_3",
+      "routePosition": 4,
+      "pahiwatigEnabled": true,
+      "realmFromId": "realm_himaraya",
+      "realmToId": "realm_aetherya",
+      "state": "locked",
+      "interactionType": "pahiwatig-gate"
+    }
+  ],
+  "hulingHamonRegions": [
+    {
+      "id": "region_aetherya",
+      "name": "Aetherya (Huling Hamon)",
+      "triangleTileIds": [
+        "tri_u_1_0",
+        "tri_u_2_0",
+        "tri_d_0_0",
+        "tri_d_1_0",
+        "tri_d_2_0",
+        "tri_u_0_1",
+        "tri_u_1_1",
+        "tri_u_2_1",
+        "tri_d_-1_1",
+        "tri_d_0_1",
+        "tri_d_1_1",
+        "tri_d_2_1",
+        "tri_u_-1_2",
+        "tri_u_0_2",
+        "tri_u_1_2",
+        "tri_u_2_2",
+        "tri_d_-1_2",
+        "tri_d_0_2",
+        "tri_d_1_2",
+        "tri_u_-1_3",
+        "tri_u_0_3",
+        "tri_u_1_3",
+        "tri_d_-1_3",
+        "tri_d_0_3"
+      ],
+      "outlineVertexIds": [
+        "v_1_0",
+        "v_2_0",
+        "v_3_0",
+        "v_3_1",
+        "v_3_2",
+        "v_2_3",
+        "v_1_4",
+        "v_0_4",
+        "v_-1_4",
+        "v_-1_3",
+        "v_-1_2",
+        "v_0_1"
+      ],
+      "entryTriggerTileId": "tri_u_-1_2",
+      "isFinalDestination": true,
+      "gmNotes": "The sacred final destination sanctuary of Athanasia. Contains exactly 24 triangular cells forming a regular hexagon.",
+      "isMandatory": true
+    }
+  ],
+  "routes": [
+    {
+      "id": "route_canonical_linear",
+      "name": "Pilgrim's Serpentine Journey",
+      "mode": "simple",
+      "startTileId": "tri_u_-9_1",
+      "endTileId": "tri_u_-1_2",
+      "edges": [
+        {
+          "id": "edge_0_tri_u_-9_1_to_tri_u_-10_2",
+          "fromTileId": "tri_u_-9_1",
+          "toTileId": "tri_u_-10_2",
+          "direction": "forward",
+          "connectionType": "special-object-transition",
+          "specialObjectId": "starting_gate_1"
+        },
+        {
+          "id": "edge_1_tri_u_-10_2_to_tri_d_-10_2",
+          "fromTileId": "tri_u_-10_2",
+          "toTileId": "tri_d_-10_2",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_2_tri_d_-10_2_to_tri_u_-10_3",
+          "fromTileId": "tri_d_-10_2",
+          "toTileId": "tri_u_-10_3",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_3_tri_u_-10_3_to_tri_d_-10_3",
+          "fromTileId": "tri_u_-10_3",
+          "toTileId": "tri_d_-10_3",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_4_tri_d_-10_3_to_tri_u_-10_4",
+          "fromTileId": "tri_d_-10_3",
+          "toTileId": "tri_u_-10_4",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_5_tri_u_-10_4_to_tri_d_-11_4",
+          "fromTileId": "tri_u_-10_4",
+          "toTileId": "tri_d_-11_4",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_6_tri_d_-11_4_to_tri_u_-11_5",
+          "fromTileId": "tri_d_-11_4",
+          "toTileId": "tri_u_-11_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_7_tri_u_-11_5_to_tri_d_-12_5",
+          "fromTileId": "tri_u_-11_5",
+          "toTileId": "tri_d_-12_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_8_tri_d_-12_5_to_tri_u_-12_6",
+          "fromTileId": "tri_d_-12_5",
+          "toTileId": "tri_u_-12_6",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_9_tri_u_-12_6_to_tri_d_-13_6",
+          "fromTileId": "tri_u_-12_6",
+          "toTileId": "tri_d_-13_6",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_10_tri_d_-13_6_to_tri_u_-13_7",
+          "fromTileId": "tri_d_-13_6",
+          "toTileId": "tri_u_-13_7",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_11_tri_u_-13_7_to_tri_d_-14_7",
+          "fromTileId": "tri_u_-13_7",
+          "toTileId": "tri_d_-14_7",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_12_tri_d_-14_7_to_tri_u_-14_7",
+          "fromTileId": "tri_d_-14_7",
+          "toTileId": "tri_u_-14_7",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_13_tri_u_-14_7_to_tri_d_-14_6",
+          "fromTileId": "tri_u_-14_7",
+          "toTileId": "tri_d_-14_6",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_14_tri_d_-14_6_to_tri_u_-14_6",
+          "fromTileId": "tri_d_-14_6",
+          "toTileId": "tri_u_-14_6",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_15_tri_u_-14_6_to_tri_d_-14_5",
+          "fromTileId": "tri_u_-14_6",
+          "toTileId": "tri_d_-14_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_16_tri_d_-14_5_to_tri_u_-14_5",
+          "fromTileId": "tri_d_-14_5",
+          "toTileId": "tri_u_-14_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_17_tri_u_-14_5_to_tri_d_-15_5",
+          "fromTileId": "tri_u_-14_5",
+          "toTileId": "tri_d_-15_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_18_tri_d_-15_5_to_tri_u_-15_5",
+          "fromTileId": "tri_d_-15_5",
+          "toTileId": "tri_u_-15_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_19_tri_u_-15_5_to_tri_d_-16_5",
+          "fromTileId": "tri_u_-15_5",
+          "toTileId": "tri_d_-16_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_20_tri_d_-16_5_to_tri_u_-16_5",
+          "fromTileId": "tri_d_-16_5",
+          "toTileId": "tri_u_-16_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_21_tri_u_-16_5_to_tri_d_-16_4",
+          "fromTileId": "tri_u_-16_5",
+          "toTileId": "tri_d_-16_4",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_22_tri_d_-16_4_to_tri_u_-16_4",
+          "fromTileId": "tri_d_-16_4",
+          "toTileId": "tri_u_-16_4",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_23_tri_u_-16_4_to_tri_d_-16_3",
+          "fromTileId": "tri_u_-16_4",
+          "toTileId": "tri_d_-16_3",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_24_tri_d_-16_3_to_tri_u_-16_3",
+          "fromTileId": "tri_d_-16_3",
+          "toTileId": "tri_u_-16_3",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_25_tri_u_-16_3_to_tri_d_-17_3",
+          "fromTileId": "tri_u_-16_3",
+          "toTileId": "tri_d_-17_3",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_26_tri_d_-17_3_to_tri_u_-17_4",
+          "fromTileId": "tri_d_-17_3",
+          "toTileId": "tri_u_-17_4",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_27_tri_u_-17_4_to_tri_d_-18_4",
+          "fromTileId": "tri_u_-17_4",
+          "toTileId": "tri_d_-18_4",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_28_tri_d_-18_4_to_tri_u_-18_5",
+          "fromTileId": "tri_d_-18_4",
+          "toTileId": "tri_u_-18_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_29_tri_u_-18_5_to_tri_d_-19_5",
+          "fromTileId": "tri_u_-18_5",
+          "toTileId": "tri_d_-19_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_30_tri_d_-19_5_to_tri_u_-19_6",
+          "fromTileId": "tri_d_-19_5",
+          "toTileId": "tri_u_-19_6",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_31_tri_u_-19_6_to_tri_d_-20_6",
+          "fromTileId": "tri_u_-19_6",
+          "toTileId": "tri_d_-20_6",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_32_tri_d_-20_6_to_tri_u_-20_7",
+          "fromTileId": "tri_d_-20_6",
+          "toTileId": "tri_u_-20_7",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_33_tri_u_-20_7_to_tri_d_-20_7",
+          "fromTileId": "tri_u_-20_7",
+          "toTileId": "tri_d_-20_7",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_34_tri_d_-20_7_to_tri_u_-20_9",
+          "fromTileId": "tri_d_-20_7",
+          "toTileId": "tri_u_-20_9",
+          "direction": "forward",
+          "connectionType": "special-object-transition",
+          "specialObjectId": "guardian_gate_1"
+        },
+        {
+          "id": "edge_35_tri_u_-20_9_to_tri_u_-21_10",
+          "fromTileId": "tri_u_-20_9",
+          "toTileId": "tri_u_-21_10",
+          "direction": "forward",
+          "connectionType": "special-object-transition",
+          "specialObjectId": "guardian_gate_1"
+        },
+        {
+          "id": "edge_36_tri_u_-21_10_to_tri_d_-21_10",
+          "fromTileId": "tri_u_-21_10",
+          "toTileId": "tri_d_-21_10",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_37_tri_d_-21_10_to_tri_u_-21_11",
+          "fromTileId": "tri_d_-21_10",
+          "toTileId": "tri_u_-21_11",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_38_tri_u_-21_11_to_tri_d_-22_11",
+          "fromTileId": "tri_u_-21_11",
+          "toTileId": "tri_d_-22_11",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_39_tri_d_-22_11_to_tri_u_-22_12",
+          "fromTileId": "tri_d_-22_11",
+          "toTileId": "tri_u_-22_12",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_40_tri_u_-22_12_to_tri_d_-23_12",
+          "fromTileId": "tri_u_-22_12",
+          "toTileId": "tri_d_-23_12",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_41_tri_d_-23_12_to_tri_u_-23_13",
+          "fromTileId": "tri_d_-23_12",
+          "toTileId": "tri_u_-23_13",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_42_tri_u_-23_13_to_tri_d_-24_13",
+          "fromTileId": "tri_u_-23_13",
+          "toTileId": "tri_d_-24_13",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_43_tri_d_-24_13_to_tri_u_-24_13",
+          "fromTileId": "tri_d_-24_13",
+          "toTileId": "tri_u_-24_13",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_44_tri_u_-24_13_to_tri_d_-25_13",
+          "fromTileId": "tri_u_-24_13",
+          "toTileId": "tri_d_-25_13",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_45_tri_d_-25_13_to_tri_u_-25_14",
+          "fromTileId": "tri_d_-25_13",
+          "toTileId": "tri_u_-25_14",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_46_tri_u_-25_14_to_tri_d_-26_14",
+          "fromTileId": "tri_u_-25_14",
+          "toTileId": "tri_d_-26_14",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_47_tri_d_-26_14_to_tri_u_-26_15",
+          "fromTileId": "tri_d_-26_14",
+          "toTileId": "tri_u_-26_15",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_48_tri_u_-26_15_to_tri_d_-26_15",
+          "fromTileId": "tri_u_-26_15",
+          "toTileId": "tri_d_-26_15",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_49_tri_d_-26_15_to_tri_u_-26_16",
+          "fromTileId": "tri_d_-26_15",
+          "toTileId": "tri_u_-26_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_50_tri_u_-26_16_to_tri_d_-26_16",
+          "fromTileId": "tri_u_-26_16",
+          "toTileId": "tri_d_-26_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_51_tri_d_-26_16_to_tri_u_-25_16",
+          "fromTileId": "tri_d_-26_16",
+          "toTileId": "tri_u_-25_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_52_tri_u_-25_16_to_tri_d_-25_16",
+          "fromTileId": "tri_u_-25_16",
+          "toTileId": "tri_d_-25_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_53_tri_d_-25_16_to_tri_u_-24_16",
+          "fromTileId": "tri_d_-25_16",
+          "toTileId": "tri_u_-24_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_54_tri_u_-24_16_to_tri_d_-24_16",
+          "fromTileId": "tri_u_-24_16",
+          "toTileId": "tri_d_-24_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_55_tri_d_-24_16_to_tri_u_-24_17",
+          "fromTileId": "tri_d_-24_16",
+          "toTileId": "tri_u_-24_17",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_56_tri_u_-24_17_to_tri_d_-24_17",
+          "fromTileId": "tri_u_-24_17",
+          "toTileId": "tri_d_-24_17",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_57_tri_d_-24_17_to_tri_u_-23_17",
+          "fromTileId": "tri_d_-24_17",
+          "toTileId": "tri_u_-23_17",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_58_tri_u_-23_17_to_tri_d_-23_17",
+          "fromTileId": "tri_u_-23_17",
+          "toTileId": "tri_d_-23_17",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_59_tri_d_-23_17_to_tri_u_-22_17",
+          "fromTileId": "tri_d_-23_17",
+          "toTileId": "tri_u_-22_17",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_60_tri_u_-22_17_to_tri_d_-22_16",
+          "fromTileId": "tri_u_-22_17",
+          "toTileId": "tri_d_-22_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_61_tri_d_-22_16_to_tri_u_-21_16",
+          "fromTileId": "tri_d_-22_16",
+          "toTileId": "tri_u_-21_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_62_tri_u_-21_16_to_tri_d_-21_15",
+          "fromTileId": "tri_u_-21_16",
+          "toTileId": "tri_d_-21_15",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_63_tri_d_-21_15_to_tri_u_-19_15",
+          "fromTileId": "tri_d_-21_15",
+          "toTileId": "tri_u_-19_15",
+          "direction": "forward",
+          "connectionType": "special-object-transition",
+          "specialObjectId": "guardian_gate_2"
+        },
+        {
+          "id": "edge_64_tri_u_-19_15_to_tri_u_-18_14",
+          "fromTileId": "tri_u_-19_15",
+          "toTileId": "tri_u_-18_14",
+          "direction": "forward",
+          "connectionType": "special-object-transition",
+          "specialObjectId": "guardian_gate_2"
+        },
+        {
+          "id": "edge_65_tri_u_-18_14_to_tri_d_-18_14",
+          "fromTileId": "tri_u_-18_14",
+          "toTileId": "tri_d_-18_14",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_66_tri_d_-18_14_to_tri_u_-18_15",
+          "fromTileId": "tri_d_-18_14",
+          "toTileId": "tri_u_-18_15",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_67_tri_u_-18_15_to_tri_d_-18_15",
+          "fromTileId": "tri_u_-18_15",
+          "toTileId": "tri_d_-18_15",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_68_tri_d_-18_15_to_tri_u_-18_16",
+          "fromTileId": "tri_d_-18_15",
+          "toTileId": "tri_u_-18_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_69_tri_u_-18_16_to_tri_d_-18_16",
+          "fromTileId": "tri_u_-18_16",
+          "toTileId": "tri_d_-18_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_70_tri_d_-18_16_to_tri_u_-17_16",
+          "fromTileId": "tri_d_-18_16",
+          "toTileId": "tri_u_-17_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_71_tri_u_-17_16_to_tri_d_-17_16",
+          "fromTileId": "tri_u_-17_16",
+          "toTileId": "tri_d_-17_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_72_tri_d_-17_16_to_tri_u_-16_16",
+          "fromTileId": "tri_d_-17_16",
+          "toTileId": "tri_u_-16_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_73_tri_u_-16_16_to_tri_d_-16_16",
+          "fromTileId": "tri_u_-16_16",
+          "toTileId": "tri_d_-16_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_74_tri_d_-16_16_to_tri_u_-15_16",
+          "fromTileId": "tri_d_-16_16",
+          "toTileId": "tri_u_-15_16",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_75_tri_u_-15_16_to_tri_d_-15_15",
+          "fromTileId": "tri_u_-15_16",
+          "toTileId": "tri_d_-15_15",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_76_tri_d_-15_15_to_tri_u_-14_15",
+          "fromTileId": "tri_d_-15_15",
+          "toTileId": "tri_u_-14_15",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_77_tri_u_-14_15_to_tri_d_-14_14",
+          "fromTileId": "tri_u_-14_15",
+          "toTileId": "tri_d_-14_14",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_78_tri_d_-14_14_to_tri_u_-14_14",
+          "fromTileId": "tri_d_-14_14",
+          "toTileId": "tri_u_-14_14",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_79_tri_u_-14_14_to_tri_d_-14_13",
+          "fromTileId": "tri_u_-14_14",
+          "toTileId": "tri_d_-14_13",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_80_tri_d_-14_13_to_tri_u_-14_13",
+          "fromTileId": "tri_d_-14_13",
+          "toTileId": "tri_u_-14_13",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_81_tri_u_-14_13_to_tri_d_-14_12",
+          "fromTileId": "tri_u_-14_13",
+          "toTileId": "tri_d_-14_12",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_82_tri_d_-14_12_to_tri_u_-13_12",
+          "fromTileId": "tri_d_-14_12",
+          "toTileId": "tri_u_-13_12",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_83_tri_u_-13_12_to_tri_d_-13_11",
+          "fromTileId": "tri_u_-13_12",
+          "toTileId": "tri_d_-13_11",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_84_tri_d_-13_11_to_tri_u_-12_11",
+          "fromTileId": "tri_d_-13_11",
+          "toTileId": "tri_u_-12_11",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_85_tri_u_-12_11_to_tri_d_-12_11",
+          "fromTileId": "tri_u_-12_11",
+          "toTileId": "tri_d_-12_11",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_86_tri_d_-12_11_to_tri_u_-10_11",
+          "fromTileId": "tri_d_-12_11",
+          "toTileId": "tri_u_-10_11",
+          "direction": "forward",
+          "connectionType": "special-object-transition",
+          "specialObjectId": "guardian_gate_3"
+        },
+        {
+          "id": "edge_87_tri_u_-10_11_to_tri_u_-9_10",
+          "fromTileId": "tri_u_-10_11",
+          "toTileId": "tri_u_-9_10",
+          "direction": "forward",
+          "connectionType": "special-object-transition",
+          "specialObjectId": "guardian_gate_3"
+        },
+        {
+          "id": "edge_88_tri_u_-9_10_to_tri_d_-9_10",
+          "fromTileId": "tri_u_-9_10",
+          "toTileId": "tri_d_-9_10",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_89_tri_d_-9_10_to_tri_u_-8_10",
+          "fromTileId": "tri_d_-9_10",
+          "toTileId": "tri_u_-8_10",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_90_tri_u_-8_10_to_tri_d_-8_9",
+          "fromTileId": "tri_u_-8_10",
+          "toTileId": "tri_d_-8_9",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_91_tri_d_-8_9_to_tri_u_-7_9",
+          "fromTileId": "tri_d_-8_9",
+          "toTileId": "tri_u_-7_9",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_92_tri_u_-7_9_to_tri_d_-7_8",
+          "fromTileId": "tri_u_-7_9",
+          "toTileId": "tri_d_-7_8",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_93_tri_d_-7_8_to_tri_u_-6_8",
+          "fromTileId": "tri_d_-7_8",
+          "toTileId": "tri_u_-6_8",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_94_tri_u_-6_8_to_tri_d_-6_7",
+          "fromTileId": "tri_u_-6_8",
+          "toTileId": "tri_d_-6_7",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_95_tri_d_-6_7_to_tri_u_-6_7",
+          "fromTileId": "tri_d_-6_7",
+          "toTileId": "tri_u_-6_7",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_96_tri_u_-6_7_to_tri_d_-6_6",
+          "fromTileId": "tri_u_-6_7",
+          "toTileId": "tri_d_-6_6",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_97_tri_d_-6_6_to_tri_u_-6_6",
+          "fromTileId": "tri_d_-6_6",
+          "toTileId": "tri_u_-6_6",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_98_tri_u_-6_6_to_tri_d_-6_5",
+          "fromTileId": "tri_u_-6_6",
+          "toTileId": "tri_d_-6_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_99_tri_d_-6_5_to_tri_u_-5_5",
+          "fromTileId": "tri_d_-6_5",
+          "toTileId": "tri_u_-5_5",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_100_tri_u_-5_5_to_tri_d_-5_4",
+          "fromTileId": "tri_u_-5_5",
+          "toTileId": "tri_d_-5_4",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_101_tri_d_-5_4_to_tri_u_-4_4",
+          "fromTileId": "tri_d_-5_4",
+          "toTileId": "tri_u_-4_4",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_102_tri_u_-4_4_to_tri_d_-4_3",
+          "fromTileId": "tri_u_-4_4",
+          "toTileId": "tri_d_-4_3",
+          "direction": "forward",
+          "connectionType": "triangle-adjacency"
+        },
+        {
+          "id": "edge_103_tri_d_-4_3_to_tri_u_-2_3",
+          "fromTileId": "tri_d_-4_3",
+          "toTileId": "tri_u_-2_3",
+          "direction": "forward",
+          "connectionType": "special-object-transition",
+          "specialObjectId": "guardian_gate_4"
+        },
+        {
+          "id": "edge_104_tri_u_-2_3_to_tri_u_-1_2",
+          "fromTileId": "tri_u_-2_3",
+          "toTileId": "tri_u_-1_2",
+          "direction": "forward",
+          "connectionType": "special-object-transition",
+          "specialObjectId": "guardian_gate_4"
+        }
+      ],
+      "tileIds": [
+        "tri_u_-9_1",
+        "tri_u_-10_2",
+        "tri_d_-10_2",
+        "tri_u_-10_3",
+        "tri_d_-10_3",
+        "tri_u_-10_4",
+        "tri_d_-11_4",
+        "tri_u_-11_5",
+        "tri_d_-12_5",
+        "tri_u_-12_6",
+        "tri_d_-13_6",
+        "tri_u_-13_7",
+        "tri_d_-14_7",
+        "tri_u_-14_7",
+        "tri_d_-14_6",
+        "tri_u_-14_6",
+        "tri_d_-14_5",
+        "tri_u_-14_5",
+        "tri_d_-15_5",
+        "tri_u_-15_5",
+        "tri_d_-16_5",
+        "tri_u_-16_5",
+        "tri_d_-16_4",
+        "tri_u_-16_4",
+        "tri_d_-16_3",
+        "tri_u_-16_3",
+        "tri_d_-17_3",
+        "tri_u_-17_4",
+        "tri_d_-18_4",
+        "tri_u_-18_5",
+        "tri_d_-19_5",
+        "tri_u_-19_6",
+        "tri_d_-20_6",
+        "tri_u_-20_7",
+        "tri_d_-20_7",
+        "tri_u_-20_9",
+        "tri_u_-21_10",
+        "tri_d_-21_10",
+        "tri_u_-21_11",
+        "tri_d_-22_11",
+        "tri_u_-22_12",
+        "tri_d_-23_12",
+        "tri_u_-23_13",
+        "tri_d_-24_13",
+        "tri_u_-24_13",
+        "tri_d_-25_13",
+        "tri_u_-25_14",
+        "tri_d_-26_14",
+        "tri_u_-26_15",
+        "tri_d_-26_15",
+        "tri_u_-26_16",
+        "tri_d_-26_16",
+        "tri_u_-25_16",
+        "tri_d_-25_16",
+        "tri_u_-24_16",
+        "tri_d_-24_16",
+        "tri_u_-24_17",
+        "tri_d_-24_17",
+        "tri_u_-23_17",
+        "tri_d_-23_17",
+        "tri_u_-22_17",
+        "tri_d_-22_16",
+        "tri_u_-21_16",
+        "tri_d_-21_15",
+        "tri_u_-19_15",
+        "tri_u_-18_14",
+        "tri_d_-18_14",
+        "tri_u_-18_15",
+        "tri_d_-18_15",
+        "tri_u_-18_16",
+        "tri_d_-18_16",
+        "tri_u_-17_16",
+        "tri_d_-17_16",
+        "tri_u_-16_16",
+        "tri_d_-16_16",
+        "tri_u_-15_16",
+        "tri_d_-15_15",
+        "tri_u_-14_15",
+        "tri_d_-14_14",
+        "tri_u_-14_14",
+        "tri_d_-14_13",
+        "tri_u_-14_13",
+        "tri_d_-14_12",
+        "tri_u_-13_12",
+        "tri_d_-13_11",
+        "tri_u_-12_11",
+        "tri_d_-12_11",
+        "tri_u_-10_11",
+        "tri_u_-9_10",
+        "tri_d_-9_10",
+        "tri_u_-8_10",
+        "tri_d_-8_9",
+        "tri_u_-7_9",
+        "tri_d_-7_8",
+        "tri_u_-6_8",
+        "tri_d_-6_7",
+        "tri_u_-6_7",
+        "tri_d_-6_6",
+        "tri_u_-6_6",
+        "tri_d_-6_5",
+        "tri_u_-5_5",
+        "tri_d_-5_4",
+        "tri_u_-4_4",
+        "tri_d_-4_3",
+        "tri_u_-2_3",
+        "tri_u_-1_2"
+      ],
+      "allowLoops": false,
+      "status": "valid"
+    }
+  ],
+  "activeRouteId": "route_canonical_linear",
+  "version": 1,
+  "isPublished": true,
+  "createdAt": "2026-12-09T05:53:14.6440262Z",
+  "updatedAt": "2026-12-09T05:53:14.6440296Z"
+}

@@ -1,0 +1,890 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Net.WebSockets;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using Athanasia.Core.Data;
+using Athanasia.Core.Engine;
+using Athanasia.Core.Map;
+using Athanasia.Core.Models;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+
+namespace Athanasia.Networking
+{
+    using Board = Athanasia.Core.Models.Board;
+    /// <summary>
+    /// Pure .NET System.Net.WebSockets.ClientWebSocket + HttpClient transport speaking
+    /// the exact REST + /ws JSON protocol of athanasia-demo-app-v2/server.ts.
+    /// Marshals all socket callbacks onto Unity's main thread inside Tick(float deltaTime).
+    /// </summary>
+    public sealed class WebSocketRoomTransport : IRoomTransport
+    {
+        private static readonly string[] SeatColors =
+        {
+            "#10b981", "#ef4444", "#3b82f6", "#a855f7", "#f59e0b", "#ec4899", "#06b6d4"
+        };
+
+        private static readonly string[] BotNames =
+        {
+            "Babaylan Amihan",
+            "Mandirigma Tala",
+            "Guro Bayani",
+            "Datu Dumagit",
+            "Katalonan Mayari",
+            "Mandaragat Sinag"
+        };
+
+        private readonly string _httpBaseUrl;
+        private readonly string _wsUrl;
+        private readonly HttpClient _httpClient;
+        private readonly ConcurrentQueue<Action> _mainThreadQueue = new ConcurrentQueue<Action>();
+        private readonly Random _rng = new Random();
+
+        private ClientWebSocket _socket;
+        private CancellationTokenSource _socketCts;
+        private Task _receiveTask;
+        private string _sessionToken;
+        private float _heartbeatAccumulator;
+        private float _clockAccumulator;
+        private float _botThinkTimer;
+        private DeterministicRng _botRng;
+        private bool _disposed;
+
+        public float HeartbeatIntervalSeconds { get; set; } = 15f;
+        public float BotActionDelaySeconds { get; set; } = 0.55f;
+        public bool HostDrivesBotsAndClock { get; set; } = true;
+
+        public RoomMetadata CurrentRoom { get; private set; }
+        public string LocalPlayerId { get; private set; }
+        public TransportConnectionState ConnectionState { get; private set; } = TransportConnectionState.Disconnected;
+        public bool IsHost => CurrentRoom != null && CurrentRoom.HostPlayerId == LocalPlayerId;
+
+        public event Action<RoomMetadata> OnRoomUpdated;
+        public event Action<RuntimeChatMessage> OnChatMessage;
+        public event Action<TransportConnectionState> OnConnectionStateChanged;
+        public event Action<string> OnError;
+        public event Action<IReadOnlyList<GamePresentationEvent>> OnPresentationEvents;
+
+        public WebSocketRoomTransport(string serverBaseUrl = "http://localhost:3000")
+        {
+            if (string.IsNullOrWhiteSpace(serverBaseUrl))
+            {
+                serverBaseUrl = "http://localhost:3000";
+            }
+
+            string trimmed = serverBaseUrl.Trim().TrimEnd('/');
+            if (trimmed.StartsWith("ws://", StringComparison.OrdinalIgnoreCase))
+            {
+                _wsUrl = trimmed.EndsWith("/ws", StringComparison.OrdinalIgnoreCase) ? trimmed : trimmed + "/ws";
+                _httpBaseUrl = "http://" + trimmed.Substring(5).Replace("/ws", "");
+            }
+            else if (trimmed.StartsWith("wss://", StringComparison.OrdinalIgnoreCase))
+            {
+                _wsUrl = trimmed.EndsWith("/ws", StringComparison.OrdinalIgnoreCase) ? trimmed : trimmed + "/ws";
+                _httpBaseUrl = "https://" + trimmed.Substring(6).Replace("/ws", "");
+            }
+            else if (trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            {
+                _httpBaseUrl = trimmed;
+                _wsUrl = "wss://" + trimmed.Substring(8) + "/ws";
+            }
+            else if (trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+            {
+                _httpBaseUrl = trimmed;
+                _wsUrl = "ws://" + trimmed.Substring(7) + "/ws";
+            }
+            else
+            {
+                _httpBaseUrl = "http://" + trimmed;
+                _wsUrl = "ws://" + trimmed + "/ws";
+            }
+
+            _httpClient = new HttpClient
+            {
+                Timeout = TimeSpan.FromSeconds(15)
+            };
+        }
+
+        public async Task<RoomMetadata> CreateRoom(
+            UserProfile hostUser,
+            string roomName,
+            MapDefinition map = null,
+            string mapSource = "canonical",
+            string gmMode = "player",
+            HostOptions options = null)
+        {
+            if (hostUser == null || string.IsNullOrWhiteSpace(hostUser.Id))
+            {
+                throw new ArgumentException("Missing host user profile.", nameof(hostUser));
+            }
+
+            EnqueueStateChange(TransportConnectionState.Connecting);
+
+            string roomCode = GenerateRoomCode();
+            MapDefinition resolvedMap = map ?? CanonicalMapFactory.CreateCanonicalJourneyMap();
+            HostOptions resolvedOptions = options ?? CardsDatabase.CreateDefaultHostOptions();
+            bool isDedicatedGm = string.Equals(gmMode, "dedicated_gm", StringComparison.OrdinalIgnoreCase);
+            long nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+            _sessionToken = $"tok_{hostUser.Id}_{nowMs}";
+
+            var roomPayload = new RoomMetadata
+            {
+                RoomCode = roomCode,
+                Name = string.IsNullOrWhiteSpace(roomName) ? $"Diwa Match {roomCode}" : roomName.Trim(),
+                HostPlayerId = hostUser.Id,
+                GmPlayerId = isDedicatedGm ? hostUser.Id : null,
+                GmMode = isDedicatedGm ? "dedicated_gm" : "player",
+                Map = resolvedMap,
+                MapSource = string.IsNullOrWhiteSpace(mapSource) ? "canonical" : mapSource,
+                MapName = string.IsNullOrWhiteSpace(resolvedMap?.Name) ? "Canonical Serpentine Journey" : resolvedMap.Name,
+                HostOptions = resolvedOptions,
+                Players = new List<RoomPlayer>
+                {
+                    new RoomPlayer
+                    {
+                        Id = hostUser.Id,
+                        Name = string.IsNullOrWhiteSpace(hostUser.Name) ? "Host" : hostUser.Name,
+                        Avatar = string.IsNullOrWhiteSpace(hostUser.Avatar) ? "datu" : hostUser.Avatar,
+                        CustomAvatarUrl = hostUser.CustomAvatarUrl,
+                        Color = string.IsNullOrWhiteSpace(hostUser.Color) ? SeatColors[0] : hostUser.Color,
+                        IsHost = true,
+                        IsGM = isDedicatedGm,
+                        IsReady = true,
+                        IsBot = false,
+                        ConnectionStatus = PlayerConnectionStatus.connected
+                    }
+                },
+                Status = "lobby",
+                GameState = null,
+                RejoinQueue = new List<RejoinRequest>(),
+                PlayerSessions = new Dictionary<string, PlayerSessionRecord>
+                {
+                    [hostUser.Id] = new PlayerSessionRecord
+                    {
+                        PlayerId = hostUser.Id,
+                        SessionToken = _sessionToken,
+                        LastHeartbeat = nowMs,
+                        ConnectionStatus = PlayerConnectionStatus.connected
+                    }
+                },
+                Revision = 1,
+                UpdatedAt = nowMs,
+                CreatedAt = DateTime.UtcNow.ToString("o")
+            };
+
+            RoomMetadata created = await PostJsonAsync<RoomMetadata>("/api/rooms/create", roomPayload);
+            LocalPlayerId = hostUser.Id;
+            CurrentRoom = created;
+            await ConnectAndSubscribeSocketAsync(created.RoomCode, LocalPlayerId, _sessionToken);
+            EnqueueRoomUpdate(created);
+            return created;
+        }
+
+        public async Task<RoomMetadata> JoinRoom(string roomCode, UserProfile user)
+        {
+            if (string.IsNullOrWhiteSpace(roomCode) || user == null || string.IsNullOrWhiteSpace(user.Id))
+            {
+                throw new ArgumentException("Room code and user profile are required.");
+            }
+
+            EnqueueStateChange(TransportConnectionState.Connecting);
+            string code = roomCode.Trim().ToUpperInvariant();
+            _sessionToken = $"tok_{user.Id}_{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
+
+            var body = new
+            {
+                user,
+                playerId = user.Id
+            };
+
+            RoomMetadata joined = await PostJsonAsync<RoomMetadata>($"/api/rooms/{code}/join", body);
+            LocalPlayerId = user.Id;
+            CurrentRoom = joined;
+            await ConnectAndSubscribeSocketAsync(joined.RoomCode, LocalPlayerId, _sessionToken);
+            EnqueueRoomUpdate(joined);
+            return joined;
+        }
+
+        public async Task LeaveRoom()
+        {
+            string code = CurrentRoom?.RoomCode;
+            string pid = LocalPlayerId;
+
+            await CloseSocketAsync();
+
+            if (!string.IsNullOrEmpty(code) && !string.IsNullOrEmpty(pid))
+            {
+                try
+                {
+                    await PostJsonAsync<JObject>($"/api/rooms/{code}/exit", new { playerId = pid });
+                }
+                catch (Exception ex)
+                {
+                    EnqueueError($"LeaveRoom HTTP notice: {ex.Message}");
+                }
+            }
+
+            CurrentRoom = null;
+            LocalPlayerId = null;
+            EnqueueStateChange(TransportConnectionState.Disconnected);
+        }
+
+        public void DispatchCommand(GameCommand command)
+        {
+            if (CurrentRoom == null || CurrentRoom.GameState == null || command == null)
+            {
+                return;
+            }
+
+            GameReduceResult result = GameEngine.Reduce(CurrentRoom.GameState, command);
+            if (!string.IsNullOrEmpty(result.Error))
+            {
+                EnqueueError(result.Error);
+            }
+
+            CurrentRoom.GameState = result.State;
+            if (result.State.Status == "ended" || result.State.Phase == GamePhase.GAME_OVER)
+            {
+                CurrentRoom.Status = "ended";
+            }
+            else if (result.State.Status == "playing")
+            {
+                CurrentRoom.Status = "playing";
+            }
+
+            CurrentRoom.Revision = (CurrentRoom.Revision ?? 0) + 1;
+            CurrentRoom.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+            OnRoomUpdated?.Invoke(CurrentRoom);
+            if (result.Events != null && result.Events.Count > 0)
+            {
+                OnPresentationEvents?.Invoke(result.Events);
+            }
+
+            string code = CurrentRoom.RoomCode;
+            GameState stateSnapshot = CurrentRoom.GameState;
+            _ = SyncCommandToServerAsync(code, stateSnapshot);
+        }
+
+        public void SendChat(RuntimeChatMessage message)
+        {
+            if (message == null || CurrentRoom == null) return;
+            if (string.IsNullOrEmpty(message.Id))
+            {
+                message.Id = $"chat_{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}_{_rng.Next(1000, 9999)}";
+            }
+            if (string.IsNullOrEmpty(message.RoomCode))
+            {
+                message.RoomCode = CurrentRoom.RoomCode;
+            }
+            if (string.IsNullOrEmpty(message.Timestamp))
+            {
+                message.Timestamp = DateTime.Now.ToShortTimeString();
+            }
+
+            OnChatMessage?.Invoke(message);
+
+            if (_socket != null && _socket.State == WebSocketState.Open)
+            {
+                var frame = new
+                {
+                    type = "CHAT_MESSAGE",
+                    roomCode = CurrentRoom.RoomCode,
+                    message
+                };
+                _ = SendSocketJsonAsync(frame);
+            }
+        }
+
+        public void SendHeartbeat()
+        {
+            if (CurrentRoom == null || string.IsNullOrEmpty(LocalPlayerId)) return;
+
+            string code = CurrentRoom.RoomCode;
+            string pid = LocalPlayerId;
+            string token = _sessionToken ?? $"tok_{pid}";
+
+            if (_socket != null && _socket.State == WebSocketState.Open)
+            {
+                var frame = new
+                {
+                    type = "HEARTBEAT",
+                    roomCode = code,
+                    playerId = pid,
+                    sessionToken = token
+                };
+                _ = SendSocketJsonAsync(frame);
+            }
+            else
+            {
+                _ = PostJsonAsync<JObject>($"/api/rooms/{code}/heartbeat", new
+                {
+                    playerId = pid,
+                    sessionToken = token
+                });
+            }
+        }
+
+        public async Task<RejoinRequest> RequestRejoin(string roomCode, string rejoinCode, UserProfile user)
+        {
+            if (string.IsNullOrWhiteSpace(roomCode) || string.IsNullOrWhiteSpace(rejoinCode) || user == null)
+            {
+                throw new ArgumentException("Room code, rejoin code, and user profile are required.");
+            }
+
+            string code = roomCode.Trim().ToUpperInvariant();
+            JObject response = await PostJsonAsync<JObject>($"/api/rooms/{code}/rejoin-request", new
+            {
+                rejoinCode = rejoinCode.Trim().ToUpperInvariant(),
+                user
+            });
+
+            RoomMetadata updatedRoom = response["room"]?.ToObject<RoomMetadata>();
+            RejoinRequest req = response["request"]?.ToObject<RejoinRequest>();
+
+            if (updatedRoom != null)
+            {
+                CurrentRoom = updatedRoom;
+                if (req != null && req.Status == "approved")
+                {
+                    LocalPlayerId = req.TargetPlayerId;
+                    _sessionToken = $"tok_{LocalPlayerId}_{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
+                    await ConnectAndSubscribeSocketAsync(code, LocalPlayerId, _sessionToken);
+                }
+                EnqueueRoomUpdate(updatedRoom);
+            }
+
+            return req;
+        }
+
+        public async Task VoteRejoin(string requestId, string voterId, bool approve)
+        {
+            if (CurrentRoom == null || string.IsNullOrEmpty(requestId) || string.IsNullOrEmpty(voterId))
+            {
+                return;
+            }
+
+            string code = CurrentRoom.RoomCode;
+            JObject response = await PostJsonAsync<JObject>($"/api/rooms/{code}/rejoin-vote", new
+            {
+                requestId,
+                voterId,
+                approve
+            });
+
+            RoomMetadata updatedRoom = response["room"]?.ToObject<RoomMetadata>();
+            if (updatedRoom != null)
+            {
+                CurrentRoom = updatedRoom;
+                EnqueueRoomUpdate(updatedRoom);
+            }
+        }
+
+        public void AddBot()
+        {
+            if (CurrentRoom == null || CurrentRoom.Status != "lobby" || CurrentRoom.Players.Count >= 7) return;
+
+            int botIdx = CurrentRoom.Players.Count(p => p.IsBot == true);
+            string name = BotNames[botIdx % BotNames.Length] + " (Bot)";
+            string avatar = AvatarCatalog.DefaultAvatars[(botIdx + 1) % AvatarCatalog.DefaultAvatars.Count].Id;
+            string botId = $"bot_{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}_{botIdx}";
+
+            CurrentRoom.Players.Add(new RoomPlayer
+            {
+                Id = botId,
+                Name = name,
+                Avatar = avatar,
+                Color = SeatColors[CurrentRoom.Players.Count % SeatColors.Length],
+                IsHost = false,
+                IsGM = false,
+                IsReady = true,
+                IsBot = true,
+                ConnectionStatus = PlayerConnectionStatus.connected
+            });
+
+            SyncFullRoomToServer();
+        }
+
+        public void KickPlayer(string playerId)
+        {
+            if (CurrentRoom == null || string.IsNullOrEmpty(playerId)) return;
+            if (CurrentRoom.Status == "lobby")
+            {
+                CurrentRoom.Players.RemoveAll(p => p.Id == playerId && !p.IsHost);
+                SyncFullRoomToServer();
+            }
+            else if (CurrentRoom.GameState != null)
+            {
+                DispatchCommand(new GameCommand { Type = GameCommandType.KICK_PLAYER, PlayerId = playerId });
+            }
+        }
+
+        public void ToggleReady(string playerId)
+        {
+            if (CurrentRoom == null || CurrentRoom.Status != "lobby") return;
+            RoomPlayer target = CurrentRoom.Players.FirstOrDefault(p => p.Id == playerId);
+            if (target == null) return;
+            target.IsReady = !target.IsReady;
+            SyncFullRoomToServer();
+        }
+
+        public void AssignGM(string targetPlayerId)
+        {
+            if (CurrentRoom == null) return;
+            CurrentRoom.GmPlayerId = string.IsNullOrEmpty(targetPlayerId) ? null : targetPlayerId;
+            CurrentRoom.GmMode = string.IsNullOrEmpty(targetPlayerId) ? "player" : "dedicated_gm";
+            foreach (RoomPlayer p in CurrentRoom.Players)
+            {
+                p.IsGM = p.Id == CurrentRoom.GmPlayerId;
+            }
+            SyncFullRoomToServer();
+        }
+
+        public void ReorderSeats(IList<string> newOrder)
+        {
+            if (CurrentRoom == null || newOrder == null || newOrder.Count == 0) return;
+            var map = CurrentRoom.Players.ToDictionary(p => p.Id, p => p);
+            var reordered = new List<RoomPlayer>(CurrentRoom.Players.Count);
+            foreach (string pid in newOrder)
+            {
+                if (map.TryGetValue(pid, out RoomPlayer p)) reordered.Add(p);
+            }
+            foreach (RoomPlayer p in CurrentRoom.Players)
+            {
+                if (!reordered.Contains(p)) reordered.Add(p);
+            }
+            CurrentRoom.Players = reordered;
+
+            if (CurrentRoom.GameState != null)
+            {
+                DispatchCommand(new GameCommand { Type = GameCommandType.REORDER_SEATS, NewSeatOrder = new List<string>(newOrder) });
+            }
+            else
+            {
+                SyncFullRoomToServer();
+            }
+        }
+
+        public void StartMatch()
+        {
+            if (CurrentRoom == null) return;
+
+            Board board = BoardAdapter.BuildBoard(CurrentRoom.Map);
+            List<RoomPlayer> boardPlayers = CurrentRoom.Players.Where(p => !p.IsGM).ToList();
+
+            while (boardPlayers.Count < 4)
+            {
+                int botIdx = boardPlayers.Count;
+                string botId = $"bot_{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}_{botIdx}";
+                var botPlayer = new RoomPlayer
+                {
+                    Id = botId,
+                    Name = $"{BotNames[botIdx % BotNames.Length]} (Bot)",
+                    Avatar = AvatarCatalog.DefaultAvatars[(botIdx + 1) % AvatarCatalog.DefaultAvatars.Count].Id,
+                    Color = SeatColors[CurrentRoom.Players.Count % SeatColors.Length],
+                    IsHost = false,
+                    IsGM = false,
+                    IsReady = true,
+                    IsBot = true,
+                    ConnectionStatus = PlayerConnectionStatus.connected
+                };
+                CurrentRoom.Players.Add(botPlayer);
+                boardPlayers.Add(botPlayer);
+            }
+
+            if (boardPlayers.Count > 7)
+            {
+                boardPlayers = boardPlayers.Take(7).ToList();
+            }
+
+            var initialPlayers = new List<PlayerState>(boardPlayers.Count);
+            for (int i = 0; i < boardPlayers.Count; i++)
+            {
+                RoomPlayer rp = boardPlayers[i];
+                initialPlayers.Add(new PlayerState
+                {
+                    Id = rp.Id,
+                    Name = rp.Name,
+                    IsBot = rp.IsBot ?? false,
+                    Color = rp.Color,
+                    SeatIndex = i,
+                    Avatar = rp.Avatar,
+                    ControlledByUserId = rp.Id,
+                    ConnectionStatus = PlayerConnectionStatus.connected
+                });
+            }
+
+            GameState gameState = GameEngine.CreateInitialGameState($"athanasia_{CurrentRoom.RoomCode}", board, initialPlayers);
+            gameState.HostOptions = CurrentRoom.HostOptions ?? CardsDatabase.CreateDefaultHostOptions();
+            GameReduceResult result = GameEngine.Reduce(gameState, new GameCommand { Type = GameCommandType.START_GAME });
+            gameState = result.State;
+
+            foreach (RoomPlayer rp in CurrentRoom.Players)
+            {
+                if (gameState.Players.TryGetValue(rp.Id, out PlayerState gp))
+                {
+                    rp.RejoinCode = gp.RejoinCode;
+                }
+            }
+
+            CurrentRoom.Status = "playing";
+            CurrentRoom.GameState = gameState;
+            CurrentRoom.RejoinQueue = new List<RejoinRequest>();
+            _botRng = new DeterministicRng(unchecked((int)gameState.RngSeed ^ 0x5F3759DF));
+
+            SyncFullRoomToServer();
+            if (result.Events != null && result.Events.Count > 0)
+            {
+                OnPresentationEvents?.Invoke(result.Events);
+            }
+        }
+
+        public void Tick(float deltaTime)
+        {
+            while (_mainThreadQueue.TryDequeue(out Action work))
+            {
+                try
+                {
+                    work?.Invoke();
+                }
+                catch (Exception ex)
+                {
+                    OnError?.Invoke($"Main-thread transport callback failed: {ex.Message}");
+                }
+            }
+
+            if (CurrentRoom == null) return;
+
+            if (ConnectionState == TransportConnectionState.Connected)
+            {
+                _heartbeatAccumulator += deltaTime;
+                if (_heartbeatAccumulator >= HeartbeatIntervalSeconds)
+                {
+                    _heartbeatAccumulator = 0f;
+                    SendHeartbeat();
+                }
+            }
+
+            if (HostDrivesBotsAndClock && IsHost && CurrentRoom.Status == "playing" && CurrentRoom.GameState != null)
+            {
+                GameState state = CurrentRoom.GameState;
+                if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER || state.Phase == GamePhase.PAUSED)
+                {
+                    return;
+                }
+
+                if (state.Clock != null && state.Clock.IsRunning)
+                {
+                    _clockAccumulator += deltaTime;
+                    if (_clockAccumulator >= 1.0f)
+                    {
+                        _clockAccumulator -= 1.0f;
+                        DispatchCommand(new GameCommand { Type = GameCommandType.CLOCK_TICK });
+                        state = CurrentRoom.GameState;
+                        if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER) return;
+                    }
+                }
+
+                if (ShouldBotActNow(state))
+                {
+                    _botThinkTimer += deltaTime;
+                    if (_botThinkTimer >= BotActionDelaySeconds)
+                    {
+                        _botThinkTimer = 0f;
+                        _botRng ??= new DeterministicRng(unchecked((int)state.RngSeed ^ 0x5F3759DF));
+                        GameCommand cmd = BotPolicy.DecideNextCommand(state, _botRng);
+                        if (cmd != null)
+                        {
+                            DispatchCommand(cmd);
+                        }
+                    }
+                }
+                else
+                {
+                    _botThinkTimer = 0f;
+                }
+            }
+        }
+
+        public void Dispose()
+        {
+            if (_disposed) return;
+            _disposed = true;
+            _ = CloseSocketAsync();
+            _httpClient.Dispose();
+        }
+
+        private async Task ConnectAndSubscribeSocketAsync(string roomCode, string playerId, string sessionToken)
+        {
+            await CloseSocketAsync();
+
+            _socketCts = new CancellationTokenSource();
+            _socket = new ClientWebSocket();
+
+            try
+            {
+                await _socket.ConnectAsync(new Uri(_wsUrl), _socketCts.Token);
+                EnqueueStateChange(TransportConnectionState.Connected);
+
+                await SendSocketJsonAsync(new
+                {
+                    type = "SUBSCRIBE_ROOM",
+                    roomCode = roomCode.ToUpperInvariant(),
+                    playerId,
+                    sessionToken
+                });
+
+                _receiveTask = Task.Run(() => ReceiveLoopAsync(_socket, _socketCts.Token));
+            }
+            catch (Exception ex)
+            {
+                EnqueueStateChange(TransportConnectionState.Error);
+                EnqueueError($"WebSocket connection failed: {ex.Message}");
+            }
+        }
+
+        private async Task ReceiveLoopAsync(ClientWebSocket socket, CancellationToken ct)
+        {
+            byte[] buffer = new byte[16 * 1024];
+            try
+            {
+                while (!ct.IsCancellationRequested && socket.State == WebSocketState.Open)
+                {
+                    using (var ms = new MemoryStream())
+                    {
+                        WebSocketReceiveResult result;
+                        do
+                        {
+                            result = await socket.ReceiveAsync(new ArraySegment<byte>(buffer), ct);
+                            if (result.MessageType == WebSocketMessageType.Close)
+                            {
+                                EnqueueStateChange(TransportConnectionState.Disconnected);
+                                return;
+                            }
+                            if (result.Count > 0)
+                            {
+                                ms.Write(buffer, 0, result.Count);
+                            }
+                        }
+                        while (!result.EndOfMessage);
+
+                        if (result.MessageType == WebSocketMessageType.Text)
+                        {
+                            string json = Encoding.UTF8.GetString(ms.ToArray());
+                            HandleIncomingSocketJson(json);
+                        }
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Normal shutdown
+            }
+            catch (Exception ex)
+            {
+                EnqueueStateChange(TransportConnectionState.Disconnected);
+                EnqueueError($"WebSocket receive error: {ex.Message}");
+            }
+        }
+
+        private void HandleIncomingSocketJson(string json)
+        {
+            if (string.IsNullOrWhiteSpace(json)) return;
+
+            try
+            {
+                JObject msg = JObject.Parse(json);
+                string type = msg["type"]?.Value<string>();
+                if (string.IsNullOrEmpty(type)) return;
+
+                if (type == "ROOM_UPDATED")
+                {
+                    RoomMetadata room = msg["room"]?.ToObject<RoomMetadata>();
+                    if (room != null)
+                    {
+                        EnqueueRoomUpdate(room);
+                    }
+                }
+                else if (type == "CHAT_MESSAGE")
+                {
+                    RuntimeChatMessage chat = msg["message"]?.ToObject<RuntimeChatMessage>();
+                    if (chat != null)
+                    {
+                        _mainThreadQueue.Enqueue(() => OnChatMessage?.Invoke(chat));
+                    }
+                }
+            }
+            catch
+            {
+                // Ignore malformed socket frames (matches server.ts)
+            }
+        }
+
+        private async Task SendSocketJsonAsync(object payload)
+        {
+            ClientWebSocket socket = _socket;
+            if (socket == null || socket.State != WebSocketState.Open) return;
+
+            try
+            {
+                string json = JsonConvert.SerializeObject(payload);
+                byte[] bytes = Encoding.UTF8.GetBytes(json);
+                CancellationToken ct = _socketCts?.Token ?? CancellationToken.None;
+                await socket.SendAsync(new ArraySegment<byte>(bytes), WebSocketMessageType.Text, true, ct);
+            }
+            catch (Exception ex)
+            {
+                EnqueueError($"WebSocket send failed: {ex.Message}");
+            }
+        }
+
+        private async Task CloseSocketAsync()
+        {
+            CancellationTokenSource cts = _socketCts;
+            ClientWebSocket socket = _socket;
+            _socketCts = null;
+            _socket = null;
+
+            if (cts != null)
+            {
+                try { cts.Cancel(); } catch { }
+            }
+
+            if (socket != null)
+            {
+                try
+                {
+                    if (socket.State == WebSocketState.Open || socket.State == WebSocketState.CloseReceived)
+                    {
+                        await socket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Client closing", CancellationToken.None);
+                    }
+                }
+                catch { }
+                finally
+                {
+                    socket.Dispose();
+                }
+            }
+
+            cts?.Dispose();
+        }
+
+        private async Task<T> PostJsonAsync<T>(string relativePath, object body)
+        {
+            string url = _httpBaseUrl + relativePath;
+            string json = JsonConvert.SerializeObject(body);
+            using (var content = new StringContent(json, Encoding.UTF8, "application/json"))
+            {
+                HttpResponseMessage response = await _httpClient.PostAsync(url, content);
+                string responseText = await response.Content.ReadAsStringAsync();
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    string errMsg = $"HTTP {(int)response.StatusCode}";
+                    try
+                    {
+                        JObject errObj = JObject.Parse(responseText);
+                        string serverErr = errObj["error"]?.Value<string>() ?? errObj["reason"]?.Value<string>();
+                        if (!string.IsNullOrEmpty(serverErr)) errMsg = serverErr;
+                    }
+                    catch { }
+
+                    EnqueueError(errMsg);
+                    throw new HttpRequestException(errMsg);
+                }
+
+                return JsonConvert.DeserializeObject<T>(responseText);
+            }
+        }
+
+        private void SyncFullRoomToServer()
+        {
+            if (CurrentRoom == null) return;
+            CurrentRoom.Revision = (CurrentRoom.Revision ?? 0) + 1;
+            CurrentRoom.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            OnRoomUpdated?.Invoke(CurrentRoom);
+
+            string code = CurrentRoom.RoomCode;
+            RoomMetadata snapshot = CurrentRoom;
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await PostJsonAsync<RoomMetadata>($"/api/rooms/{code}/command", new { room = snapshot });
+                }
+                catch (Exception ex)
+                {
+                    EnqueueError($"Failed to sync room to server: {ex.Message}");
+                }
+            });
+        }
+
+        private async Task SyncCommandToServerAsync(string roomCode, GameState gameState)
+        {
+            try
+            {
+                await PostJsonAsync<RoomMetadata>($"/api/rooms/{roomCode}/command", new { gameState });
+            }
+            catch (Exception ex)
+            {
+                EnqueueError($"Failed to sync command state to server: {ex.Message}");
+            }
+        }
+
+        private void EnqueueRoomUpdate(RoomMetadata room)
+        {
+            _mainThreadQueue.Enqueue(() =>
+            {
+                CurrentRoom = room;
+                OnRoomUpdated?.Invoke(room);
+            });
+        }
+
+        private void EnqueueStateChange(TransportConnectionState state)
+        {
+            _mainThreadQueue.Enqueue(() =>
+            {
+                if (ConnectionState == state) return;
+                ConnectionState = state;
+                OnConnectionStateChanged?.Invoke(state);
+            });
+        }
+
+        private void EnqueueError(string message)
+        {
+            if (string.IsNullOrEmpty(message)) return;
+            _mainThreadQueue.Enqueue(() => OnError?.Invoke(message));
+        }
+
+        private static bool ShouldBotActNow(GameState state)
+        {
+            if (state.Players == null || state.Phase == GamePhase.LOBBY) return false;
+
+            if (state.SanggaWindow != null)
+            {
+                return !string.IsNullOrEmpty(state.SanggaWindow.TargetPlayerId) &&
+                       state.Players.TryGetValue(state.SanggaWindow.TargetPlayerId, out PlayerState target) &&
+                       target.IsBot == true;
+            }
+
+            if (string.IsNullOrEmpty(state.ActivePlayerId)) return false;
+            return state.Players.TryGetValue(state.ActivePlayerId, out PlayerState active) && active.IsBot == true;
+        }
+
+        private string GenerateRoomCode()
+        {
+            const string letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+            const string digits = "23456789";
+            return "DIWA" +
+                   letters[_rng.Next(letters.Length)] +
+                   digits[_rng.Next(digits.Length)];
+        }
+    }
+}
