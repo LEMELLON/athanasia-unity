@@ -105,7 +105,7 @@
 
         <ui:VisualElement name="inspector-body" class="me-inspector-body">
           <ui:Label text="MAP NAME" class="me-section-label font-mono" />
-          <ui:TextField name="field-map-name" value="Canonical Journey" class="me-text-field" />
+          <ui:TextField name="field-map-name" value="Canonical Journey" class="athanasia-input me-text-field" />
 
           <ui:ScrollView name="inspector-content" class="me-inspector-scroll" />
         </ui:VisualElement>
@@ -153,7 +153,7 @@
         </ui:VisualElement>
 
         <ui:VisualElement class="me-modal-save-row">
-          <ui:TextField name="field-save-name" value="custom_map" class="me-text-field me-save-input" />
+          <ui:TextField name="field-save-name" value="custom_map" class="athanasia-input me-text-field me-save-input" />
           <ui:Button name="btn-confirm-save" text="Save JSON" class="btn-brass me-save-confirm-btn" />
         </ui:VisualElement>
 

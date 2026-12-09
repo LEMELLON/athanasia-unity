@@ -303,50 +303,105 @@
   display: none;
 }
 
-/* Global Dark Basalt Hairline Scrollbars (1:1 with index.css) */
+/* Global Dark Basalt Hairline Scrollbars (1:1 with index.css; high specificity over unity-theme://default) */
+.unity-scroll-view__vertical-scroller,
 .unity-scroller--vertical {
   width: 6px;
+  min-width: 6px;
+  max-width: 6px;
+  background-color: #141210;
+  border-width: 0px;
+  margin: 0px;
+  padding: 0px;
 }
 
+.unity-scroll-view__horizontal-scroller,
 .unity-scroller--horizontal {
   height: 6px;
+  min-height: 6px;
+  max-height: 6px;
+  background-color: #141210;
+  border-width: 0px;
+  margin: 0px;
+  padding: 0px;
 }
 
+.unity-scroller--vertical > .unity-scroller__low-button,
+.unity-scroller--vertical > .unity-scroller__high-button,
+.unity-scroller--horizontal > .unity-scroller__low-button,
+.unity-scroller--horizontal > .unity-scroller__high-button,
 .unity-scroller__low-button,
 .unity-scroller__high-button {
   display: none;
+  width: 0px;
+  height: 0px;
 }
 
+.unity-scroller--vertical > .unity-scroller__slider,
+.unity-scroller--vertical .unity-scroller__slider {
+  margin: 0px;
+  padding: 0px;
+  min-width: 6px;
+  width: 6px;
+  top: 0px;
+  bottom: 0px;
+}
+
+.unity-scroller--horizontal > .unity-scroller__slider,
+.unity-scroller--horizontal .unity-scroller__slider {
+  margin: 0px;
+  padding: 0px;
+  min-height: 6px;
+  height: 6px;
+  left: 0px;
+  right: 0px;
+}
+
+.unity-scroller--vertical .unity-scroller__slider .unity-base-slider__tracker,
+.unity-scroller--horizontal .unity-scroller__slider .unity-base-slider__tracker,
 .unity-scroller--vertical .unity-base-slider__tracker,
 .unity-scroller--horizontal .unity-base-slider__tracker {
   background-color: #141210;
   border-width: 0px;
+  margin: 0px;
 }
 
+.unity-scroller--vertical .unity-scroller__slider .unity-base-slider__dragger,
+.unity-scroller--horizontal .unity-scroller__slider .unity-base-slider__dragger,
 .unity-scroller--vertical .unity-base-slider__dragger,
 .unity-scroller--horizontal .unity-base-slider__dragger {
-  background-color: rgba(168, 159, 145, 0.30);
+  background-color: rgba(168, 159, 145, 0.32);
   border-radius: 999px;
   border-width: 1px;
   border-color: #2E2924;
   min-width: 6px;
   width: 6px;
   left: 0px;
+  margin: 0px;
 }
 
+.unity-scroller--vertical .unity-scroller__slider .unity-base-slider__dragger:hover,
+.unity-scroller--horizontal .unity-scroller__slider .unity-base-slider__dragger:hover,
 .unity-scroller--vertical .unity-base-slider__dragger:hover,
 .unity-scroller--horizontal .unity-base-slider__dragger:hover {
   background-color: rgba(200, 146, 58, 0.65);
   border-color: rgba(200, 146, 58, 0.45);
 }
 
-/* Global Dark Basalt TextField Overrides (prevents default white Unity inputs) */
+/* Global Dark Basalt TextField Overrides (beats unity-theme://default 2-class selectors) */
+.unity-base-text-field .unity-base-text-field__input,
+.unity-text-field .unity-text-field__input,
+.unity-base-text-field__input--single-line,
+.me-text-field .unity-base-text-field__input,
+.me-text-field .unity-text-field__input,
 .unity-base-text-field__input {
   background-color: #141210;
   border-width: 1px;
   border-color: #2E2924;
-  border-radius: 10px;
+  border-radius: 8px;
   color: #F4EDE1;
+  --unity-cursor-color: #C8923A;
+  --unity-selection-color: rgba(200, 146, 58, 0.35);
   padding-left: 10px;
   padding-right: 10px;
   padding-top: 6px;
@@ -354,8 +409,14 @@
   -unity-font-definition: var(--font-sans);
 }
 
+.unity-base-text-field .unity-base-text-field__input:focus,
+.unity-text-field .unity-text-field__input:focus,
+.unity-base-text-field__input--single-line:focus,
+.me-text-field .unity-base-text-field__input:focus,
+.me-text-field .unity-text-field__input:focus,
 .unity-base-text-field__input:focus {
   border-color: #C8923A;
+  background-color: #1C1917;
 }
 
 .unity-base-text-field__label {

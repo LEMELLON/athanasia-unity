@@ -430,12 +430,18 @@
 
 .me-text-field {
   min-height: 32px;
-  background-color: var(--color-surface);
+  background-color: #141210;
   border-width: 1px;
-  border-color: var(--color-stone);
+  border-color: #2E2924;
   border-radius: 6px;
-  color: var(--color-parchment);
+  color: #F4EDE1;
   font-size: 12px;
+}
+
+.me-text-field > .unity-base-text-field__input {
+  background-color: transparent;
+  border-width: 0px;
+  color: #F4EDE1;
 }
 
 .me-insp-card {
