@@ -36,7 +36,9 @@ namespace Athanasia.Networking
         private DeterministicRng _botRng;
 
         private float _botThinkTimer;
-        private float _clockAccumulator;
+        private int _clockAnchorRemainingSeconds;
+        private long _clockAnchorUtcMs;
+        private bool _clockAnchorIsRunning;
 
         public float BotActionDelaySeconds { get; set; } = 0.45f;
         public bool AutoRunBots { get; set; } = true;
@@ -124,7 +126,7 @@ namespace Athanasia.Networking
             LocalPlayerId = hostUser.Id;
             _botRng = new DeterministicRng(Environment.TickCount ^ roomCode.GetHashCode());
             _botThinkTimer = 0f;
-            _clockAccumulator = 0f;
+            ResetClockAnchor(null);
 
             SetConnectionState(TransportConnectionState.Connected);
             OnRoomUpdated?.Invoke(room);
@@ -214,7 +216,7 @@ namespace Athanasia.Networking
             CurrentRoom = null;
             LocalPlayerId = null;
             _botThinkTimer = 0f;
-            _clockAccumulator = 0f;
+            ResetClockAnchor(null);
             SetConnectionState(TransportConnectionState.Disconnected);
             return Task.CompletedTask;
         }
@@ -245,6 +247,7 @@ namespace Athanasia.Networking
             });
 
             BumpRevision(CurrentRoom);
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
             OnRoomUpdated?.Invoke(CurrentRoom);
         }
 
@@ -274,6 +277,7 @@ namespace Athanasia.Networking
             if (target == null) return;
             target.IsReady = !target.IsReady;
             BumpRevision(CurrentRoom);
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
             OnRoomUpdated?.Invoke(CurrentRoom);
         }
 
@@ -287,6 +291,7 @@ namespace Athanasia.Networking
                 p.IsGM = p.Id == CurrentRoom.GmPlayerId;
             }
             BumpRevision(CurrentRoom);
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
             OnRoomUpdated?.Invoke(CurrentRoom);
         }
 
@@ -401,9 +406,10 @@ namespace Athanasia.Networking
             CurrentRoom.RejoinQueue = new List<RejoinRequest>();
             _botRng = new DeterministicRng(unchecked((int)gameState.RngSeed ^ 0x5F3759DF));
             _botThinkTimer = 0f;
-            _clockAccumulator = 0f;
+            ResetClockAnchor(gameState.Clock);
 
             BumpRevision(CurrentRoom);
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
             OnRoomUpdated?.Invoke(CurrentRoom);
             if (result.Events != null && result.Events.Count > 0)
             {
@@ -435,6 +441,7 @@ namespace Athanasia.Networking
             }
 
             BumpRevision(CurrentRoom);
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
             OnRoomUpdated?.Invoke(CurrentRoom);
 
             if (result.Events != null && result.Events.Count > 0)
@@ -523,6 +530,7 @@ namespace Athanasia.Networking
             }
 
             BumpRevision(CurrentRoom);
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
             OnRoomUpdated?.Invoke(CurrentRoom);
             return Task.FromResult(req);
         }
@@ -558,6 +566,7 @@ namespace Athanasia.Networking
             }
 
             BumpRevision(CurrentRoom);
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
             OnRoomUpdated?.Invoke(CurrentRoom);
             return Task.CompletedTask;
         }
@@ -568,20 +577,38 @@ namespace Athanasia.Networking
             GameState state = CurrentRoom.GameState;
             if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER || state.Phase == GamePhase.PAUSED)
             {
+                _clockAnchorIsRunning = false;
                 return;
             }
 
-            // 1. 1-second game & challenge clock tick
+            // 1. Local clock interpolation from RemainingSeconds + anchor timestamp
             if (state.Clock != null && state.Clock.IsRunning)
             {
-                _clockAccumulator += deltaTime;
-                if (_clockAccumulator >= 1.0f)
+                if (!_clockAnchorIsRunning)
                 {
-                    _clockAccumulator -= 1.0f;
-                    DispatchCommand(new GameCommand { Type = GameCommandType.CLOCK_TICK });
-                    state = CurrentRoom.GameState;
-                    if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER) return;
+                    ResetClockAnchor(state.Clock);
                 }
+
+                long elapsedSec = Math.Max(0L, (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - _clockAnchorUtcMs) / 1000L);
+                int interpolated = Math.Max(0, _clockAnchorRemainingSeconds - (int)elapsedSec);
+                if (interpolated != state.Clock.RemainingSeconds)
+                {
+                    state.Clock.RemainingSeconds = interpolated;
+                    if (interpolated <= 0)
+                    {
+                        DispatchCommand(new GameCommand { Type = GameCommandType.CLOCK_TICK });
+                        state = CurrentRoom.GameState;
+                        if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER) return;
+                    }
+                    else
+                    {
+                        OnRoomUpdated?.Invoke(CurrentRoom);
+                    }
+                }
+            }
+            else
+            {
+                _clockAnchorIsRunning = false;
             }
 
             // 2. Automatic bot decision execution
@@ -672,6 +699,21 @@ namespace Athanasia.Networking
                 }
             }
             return "DIWA" + _codeRng.Next(10, 99);
+        }
+
+        private void ResetClockAnchor(GameClockState clock)
+        {
+            if (clock == null)
+            {
+                _clockAnchorIsRunning = false;
+                _clockAnchorRemainingSeconds = 0;
+                _clockAnchorUtcMs = 0;
+                return;
+            }
+
+            _clockAnchorRemainingSeconds = clock.RemainingSeconds;
+            _clockAnchorUtcMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            _clockAnchorIsRunning = clock.IsRunning;
         }
 
         private static void BumpRevision(RoomMetadata room)

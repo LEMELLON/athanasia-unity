@@ -1,0 +1,323 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../AthanasiaTheme.tss" />
+  <ui:Style src="../Cards/PhysicalCards.uss" />
+  <ui:Style src="GameTabletop.uss" />
+
+  <ui:VisualElement name="gt-root" class="gt-root tabletop-surface">
+    <!-- 1. TOP NAVIGATION BAR -->
+    <ui:VisualElement name="gt-topnav" class="gt-topnav">
+      <!-- Left: Brand, Role Badge, Room Code, Round/Active Player/Realm, Phase, Direction -->
+      <ui:VisualElement class="gt-topnav-left">
+        <ui:VisualElement class="gt-brand-crest">
+          <ui:Label text="A" class="gt-brand-crest-text font-serif" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="gt-brand-meta">
+          <ui:VisualElement class="gt-brand-title-row">
+            <ui:Label text="ATHANASIA" class="gt-brand-title font-serif" />
+            <ui:Label name="gt-room-code" text="ROOM" class="gt-pill-code font-mono" />
+            <ui:Label name="gt-role-badge" text="HOST" class="gt-pill-role font-mono" />
+            <ui:Label name="gt-paused-pill" text="PAUSED" class="gt-pill-paused font-mono" />
+          </ui:VisualElement>
+
+          <ui:VisualElement class="gt-brand-sub-row">
+            <ui:Label name="gt-round-label" text="R1 • Waiting • Talvaris" class="gt-round-label font-mono" />
+            <ui:Label name="gt-phase-pill" text="MOVEMENT" class="gt-phase-pill font-mono" />
+            <ui:VisualElement name="gt-dir-pill" class="gt-dir-pill" tooltip="Turn Order Direction">
+              <ui:VisualElement name="gt-dir-icon" class="icon-16" picking-mode="Ignore" />
+              <ui:Label name="gt-dir-label" text="CW" class="gt-dir-label font-mono" picking-mode="Ignore" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <!-- Center: Desktop Turn Order Strip -->
+      <ui:ScrollView name="gt-turn-strip" mode="Horizontal" class="gt-turn-strip desktop-only" />
+
+      <!-- Right: Rejoin Count, Clock, Board Skin, Sound, Rules, Host Settings, Exit -->
+      <ui:VisualElement class="gt-topnav-right">
+        <ui:VisualElement name="gt-rejoin-badge" class="gt-rejoin-badge">
+          <ui:VisualElement name="gt-rejoin-icon" class="icon-16" picking-mode="Ignore" />
+          <ui:Label name="gt-rejoin-count" text="0" class="gt-rejoin-count font-mono" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="gt-clock-pill" class="gt-clock-pill" tooltip="Match Clock (Anino wins at 00:00)">
+          <ui:VisualElement name="gt-clock-icon" class="icon-16" picking-mode="Ignore" />
+          <ui:Label name="gt-clock-label" text="30:00" class="gt-clock-label font-mono" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:Button name="gt-btn-skin" class="gt-nav-btn desktop-only" tooltip="Toggle Board Skin (Editorial / Parchment)">
+          <ui:VisualElement name="gt-skin-icon" class="icon-16" picking-mode="Ignore" />
+          <ui:Label name="gt-skin-label" text="Vector" class="gt-nav-btn-text font-mono" picking-mode="Ignore" />
+        </ui:Button>
+
+        <ui:Button name="gt-btn-sfx" class="gt-nav-icon-btn desktop-only" tooltip="Toggle Sound Effects">
+          <ui:VisualElement name="gt-sfx-icon" class="icon-16" picking-mode="Ignore" />
+        </ui:Button>
+
+        <ui:Button name="gt-btn-rules" class="gt-nav-icon-btn desktop-only" tooltip="Game Rules Reference">
+          <ui:VisualElement name="gt-rules-icon" class="icon-16" picking-mode="Ignore" />
+        </ui:Button>
+
+        <ui:Button name="gt-btn-host-settings" class="gt-nav-icon-btn desktop-only" tooltip="Host Settings">
+          <ui:VisualElement name="gt-host-settings-icon" class="icon-16" picking-mode="Ignore" />
+        </ui:Button>
+
+        <ui:Button name="gt-btn-exit" class="gt-exit-btn" tooltip="Exit Match">
+          <ui:VisualElement name="gt-exit-icon" class="icon-16" picking-mode="Ignore" />
+          <ui:Label text="Exit" class="gt-exit-btn-text desktop-only" picking-mode="Ignore" />
+        </ui:Button>
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <!-- 1b. LIVE REJOIN QUEUE BANNER (40% human vote threshold) -->
+    <ui:VisualElement name="gt-rejoin-banner" class="gt-rejoin-banner" />
+
+    <!-- 1c. HOST / GM DISCONNECTED SEAT ALERT BANNER -->
+    <ui:VisualElement name="gt-disconnect-banner" class="gt-disconnect-banner" />
+
+    <!-- 2. MAIN GAME VIEWPORT (Board Stage + Collapsible Desktop Right Rail) -->
+    <ui:VisualElement name="gt-viewport" class="gt-viewport" picking-mode="Ignore">
+      <!-- Board Stage Overlay (picking-mode="Ignore" so board clicks & panning pass through) -->
+      <ui:VisualElement name="gt-board-stage" class="gt-board-stage" picking-mode="Ignore">
+        <!-- Top-Left Collapsible Realm Legend ("Lupain ng Diwa") -->
+        <ui:VisualElement name="gt-legend-container" class="gt-legend-container" picking-mode="Ignore">
+          <ui:Button name="gt-btn-legend" class="gt-legend-toggle">
+            <ui:VisualElement name="gt-legend-compass-icon" class="icon-16" picking-mode="Ignore" />
+            <ui:Label text="Realms" class="gt-legend-toggle-text" picking-mode="Ignore" />
+            <ui:VisualElement name="gt-legend-chevron-icon" class="icon-16" picking-mode="Ignore" />
+          </ui:Button>
+
+          <ui:VisualElement name="gt-legend-panel" class="gt-legend-panel">
+            <ui:Label text="LUPAIN NG DIWA" class="gt-legend-header font-mono" />
+            <ui:VisualElement class="gt-legend-divider" />
+            <ui:VisualElement class="gt-legend-row">
+              <ui:VisualElement class="gt-dot gt-dot-earth" />
+              <ui:Label text="Talvaris (Earth)" class="gt-legend-item-text" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gt-legend-row">
+              <ui:VisualElement class="gt-dot gt-dot-fire" />
+              <ui:Label text="Liyabarya (Fire)" class="gt-legend-item-text" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gt-legend-row">
+              <ui:VisualElement class="gt-dot gt-dot-water" />
+              <ui:Label text="Alonawon (Water)" class="gt-legend-item-text" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gt-legend-row">
+              <ui:VisualElement class="gt-dot gt-dot-air" />
+              <ui:Label text="Himaraya (Air)" class="gt-legend-item-text" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gt-legend-divider" />
+            <ui:VisualElement class="gt-legend-row">
+              <ui:VisualElement name="gt-legend-crown-icon" class="icon-16" picking-mode="Ignore" />
+              <ui:Label text="Aetherya" class="gt-legend-aetherya" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Top-Center Non-blocking Turn Transition Banner -->
+        <ui:VisualElement name="gt-turn-banner" class="gt-turn-banner" picking-mode="Ignore">
+          <ui:VisualElement name="gt-turn-banner-crest" class="gt-turn-banner-crest" picking-mode="Ignore" />
+          <ui:VisualElement class="gt-turn-banner-text-col" picking-mode="Ignore">
+            <ui:Label name="gt-turn-banner-name" text="Player's Turn" class="gt-turn-banner-name font-serif" picking-mode="Ignore" />
+            <ui:Label name="gt-turn-banner-round" text="ROUND 1" class="gt-turn-banner-round font-mono" picking-mode="Ignore" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Top-Right Re-open Rail Pill (Desktop when collapsed) -->
+        <ui:Button name="gt-btn-open-rail" class="gt-open-rail-btn desktop-only">
+          <ui:VisualElement name="gt-open-rail-icon" class="icon-16" picking-mode="Ignore" />
+          <ui:Label name="gt-open-rail-label" text="Turn &amp; Chronicle" class="gt-open-rail-text" picking-mode="Ignore" />
+        </ui:Button>
+
+        <!-- Bottom-Left Viewport Zoom & Fit Controls -->
+        <ui:VisualElement name="gt-zoom-bar" class="gt-zoom-bar">
+          <ui:Button name="gt-btn-zoom-out" class="gt-zoom-btn" tooltip="Zoom Out">
+            <ui:VisualElement name="gt-zoom-out-icon" class="icon-16" picking-mode="Ignore" />
+          </ui:Button>
+          <ui:Slider name="gt-zoom-slider" low-value="0.24" high-value="2.5" value="1" class="gt-zoom-slider desktop-only" />
+          <ui:Label name="gt-zoom-pct" text="100%" class="gt-zoom-pct font-mono" />
+          <ui:Button name="gt-btn-zoom-in" class="gt-zoom-btn" tooltip="Zoom In">
+            <ui:VisualElement name="gt-zoom-in-icon" class="icon-16" picking-mode="Ignore" />
+          </ui:Button>
+          <ui:Button name="gt-btn-zoom-fit" class="gt-zoom-fit-btn" tooltip="Fit Entire Map">
+            <ui:VisualElement name="gt-zoom-fit-icon" class="icon-16" picking-mode="Ignore" />
+            <ui:Label text="Fit" class="gt-zoom-fit-text" picking-mode="Ignore" />
+          </ui:Button>
+        </ui:VisualElement>
+
+        <!-- Floating Chat Pill & Panel Host (Bottom-Left above Zoom Bar) -->
+        <ui:VisualElement name="gt-chat-host" class="gt-chat-host" picking-mode="Ignore" />
+
+        <!-- Tabletop Cards & Die Layer (picking-mode="Ignore" on empty space) -->
+        <ui:VisualElement name="gt-tabletop-cards-layer" class="gt-tabletop-cards-layer" picking-mode="Ignore">
+          <ui:VisualElement name="gt-hand-arc-host" class="gt-hand-arc-host" picking-mode="Ignore" />
+          <ui:VisualElement name="gt-die-host" class="gt-die-host" picking-mode="Ignore" />
+          <ui:VisualElement name="gt-sumpa-peek-host" class="gt-sumpa-peek-host" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Mobile Quick Roll / End Turn Pill -->
+        <ui:Button name="gt-mobile-quick-action" class="gt-mobile-quick-action mobile-only">
+          <ui:VisualElement name="gt-mobile-quick-icon" class="icon-16" picking-mode="Ignore" />
+          <ui:Label name="gt-mobile-quick-label" text="Roll 1d6" class="gt-mobile-quick-label" picking-mode="Ignore" />
+        </ui:Button>
+      </ui:VisualElement>
+
+      <!-- Desktop Docked Right Rail (.desktop-only) -->
+      <ui:VisualElement name="gt-right-rail" class="gt-right-rail desktop-only">
+        <!-- Rail Tab Header -->
+        <ui:VisualElement class="gt-rail-header">
+          <ui:VisualElement class="gt-rail-tabs">
+            <ui:Button name="gt-tab-play" class="gt-rail-tab gt-rail-tab--active">
+              <ui:VisualElement name="gt-tab-play-icon" class="icon-16" picking-mode="Ignore" />
+              <ui:Label text="Play" class="gt-rail-tab-text" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="gt-tab-players" class="gt-rail-tab">
+              <ui:VisualElement name="gt-tab-players-icon" class="icon-16" picking-mode="Ignore" />
+              <ui:Label text="Players" class="gt-rail-tab-text" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="gt-tab-gm" class="gt-rail-tab">
+              <ui:VisualElement name="gt-tab-gm-icon" class="icon-16" picking-mode="Ignore" />
+              <ui:Label name="gt-tab-gm-label" text="GM" class="gt-rail-tab-text" picking-mode="Ignore" />
+              <ui:Label name="gt-gm-badge" text="0" class="gt-gm-badge font-mono" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="gt-tab-chronicle" class="gt-rail-tab">
+              <ui:VisualElement name="gt-tab-chronicle-icon" class="icon-16" picking-mode="Ignore" />
+              <ui:Label text="Chronicle" class="gt-rail-tab-text" picking-mode="Ignore" />
+            </ui:Button>
+          </ui:VisualElement>
+
+          <ui:Button name="gt-btn-collapse-rail" class="gt-rail-collapse-btn" tooltip="Collapse side panel">
+            <ui:VisualElement name="gt-collapse-rail-icon" class="icon-16" picking-mode="Ignore" />
+          </ui:Button>
+        </ui:VisualElement>
+
+        <!-- Rail Body -->
+        <ui:VisualElement name="gt-rail-body" class="gt-rail-body">
+          <!-- Play Tab -->
+          <ui:ScrollView name="gt-play-view" mode="Vertical" class="gt-rail-scroll">
+            <ui:VisualElement class="gt-turn-card tabletop-card">
+              <ui:VisualElement class="gt-turn-card-header">
+                <ui:VisualElement name="gt-active-crest" class="gt-active-crest" />
+                <ui:Label name="gt-active-turn-title" text="Player's Turn" class="gt-active-turn-title font-serif" />
+                <ui:Label name="gt-active-phase-badge" text="Movement" class="gt-active-phase-badge font-mono" />
+              </ui:VisualElement>
+
+              <ui:Label name="gt-turn-status-desc" text="Roll 1d6 to advance along the path." class="gt-turn-status-desc" />
+
+              <!-- Turn Actions -->
+              <ui:VisualElement name="gt-turn-actions" class="gt-turn-actions">
+                <ui:Button name="gt-btn-consume-skip" text="Consume Skip &amp; End Turn" class="btn-terracotta gt-full-btn" />
+                <ui:Button name="gt-btn-retry-gate" text="Retry Gate" class="btn-jade gt-full-btn" />
+                <ui:Button name="gt-btn-roll-die" text="Roll 1d6" class="btn-brass gt-full-btn" />
+              </ui:VisualElement>
+
+              <!-- Card Window Controls -->
+              <ui:VisualElement name="gt-card-window-box" class="gt-card-window-box">
+                <ui:VisualElement name="gt-target-picker-box" class="gt-target-picker-box">
+                  <ui:Label text="SELECT TARGET" class="gt-field-label font-mono" />
+                  <ui:DropdownField name="gt-target-dropdown" class="gt-dropdown" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="gt-hand-header-row">
+                  <ui:Label name="gt-hand-count-label" text="BIYAYA HAND (0)" class="gt-field-label font-mono" />
+                  <ui:Label name="gt-cards-played-label" text="0 / 1 Played" class="gt-field-label font-mono" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="gt-hand-list-container" class="gt-hand-list-container" />
+
+                <ui:VisualElement class="gt-card-window-footer">
+                  <ui:Button name="gt-btn-use-huli" text="Use HULI" class="btn-terracotta gt-full-btn" />
+                  <ui:Label name="gt-huli-used-label" text="HULI already used" class="gt-huli-used-label font-mono" />
+                  <ui:Button name="gt-btn-end-turn" text="End Turn" class="btn-ghost gt-full-btn" />
+                </ui:VisualElement>
+              </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Inline Chronicle inside Play tab -->
+            <ui:VisualElement class="gt-chronicle-section">
+              <ui:VisualElement class="gt-chronicle-header">
+                <ui:VisualElement name="gt-chronicle-icon" class="icon-16" picking-mode="Ignore" />
+                <ui:Label text="CHRONICLE" class="gt-chronicle-title font-serif" />
+              </ui:VisualElement>
+              <ui:ListView name="gt-chronicle-list-play" class="gt-chronicle-listview-inline" fixed-item-height="56" />
+            </ui:VisualElement>
+          </ui:ScrollView>
+
+          <!-- Players Tab (Virtualized ListView) -->
+          <ui:VisualElement name="gt-players-view" class="gt-rail-pane">
+            <ui:Label name="gt-players-header" text="TABLE ROSTER &amp; REJOIN IDS" class="gt-field-label font-mono" />
+            <ui:ListView name="gt-players-list" class="gt-players-listview" fixed-item-height="84" />
+          </ui:VisualElement>
+
+          <!-- GM Tab (Hosts GMDashboardController) -->
+          <ui:ScrollView name="gt-gm-view" mode="Vertical" class="gt-rail-scroll">
+            <ui:VisualElement name="gt-gm-host" class="gt-gm-host" />
+          </ui:ScrollView>
+
+          <!-- Chronicle Tab (Virtualized ListView) -->
+          <ui:VisualElement name="gt-chronicle-view" class="gt-rail-pane">
+            <ui:ListView name="gt-chronicle-list-full" class="gt-chronicle-listview-full" fixed-item-height="56" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Sticky Rail Footer: Secret Identity Peek & Cast Haunt -->
+        <ui:VisualElement name="gt-rail-footer" class="gt-rail-footer">
+          <ui:Button name="gt-btn-cast-haunt" class="btn-terracotta gt-footer-btn">
+            <ui:VisualElement name="gt-haunt-icon" class="icon-16" picking-mode="Ignore" />
+            <ui:Label name="gt-haunt-label" text="Cast Haunt (1)" class="gt-footer-btn-text" picking-mode="Ignore" />
+          </ui:Button>
+          <ui:Button name="gt-btn-peek-sumpa" class="gt-peek-btn">
+            <ui:VisualElement name="gt-peek-icon" class="icon-16" picking-mode="Ignore" />
+            <ui:Label text="Peek Role &amp; Sumpa" class="gt-footer-btn-text" picking-mode="Ignore" />
+          </ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <!-- 3. MOBILE SLIDE-UP DRAWER & BOTTOM BAR (.mobile-only) -->
+    <ui:VisualElement name="gt-mobile-drawer-backdrop" class="gt-mobile-drawer-backdrop mobile-only" />
+    <ui:VisualElement name="gt-mobile-drawer" class="gt-mobile-drawer mobile-only">
+      <ui:VisualElement class="gt-mobile-drawer-header">
+        <ui:Label name="gt-mobile-drawer-title" text="Turn &amp; Biyaya Hand" class="gt-mobile-drawer-title font-serif" />
+        <ui:Button name="gt-btn-close-mobile-drawer" class="btn-icon">
+          <ui:VisualElement name="gt-close-mobile-drawer-icon" class="icon-16" picking-mode="Ignore" />
+        </ui:Button>
+      </ui:VisualElement>
+      <ui:VisualElement name="gt-mobile-drawer-body" class="gt-mobile-drawer-body" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="gt-mobile-nav" class="gt-mobile-nav mobile-only">
+      <ui:Button name="gt-mob-tab-turn" class="gt-mob-tab">
+        <ui:VisualElement name="gt-mob-turn-icon" class="icon-16" picking-mode="Ignore" />
+        <ui:Label text="Turn" class="gt-mob-tab-label" picking-mode="Ignore" />
+      </ui:Button>
+      <ui:Button name="gt-mob-tab-players" class="gt-mob-tab">
+        <ui:VisualElement name="gt-mob-players-icon" class="icon-16" picking-mode="Ignore" />
+        <ui:Label text="Players" class="gt-mob-tab-label" picking-mode="Ignore" />
+      </ui:Button>
+      <ui:Button name="gt-mob-tab-chronicle" class="gt-mob-tab">
+        <ui:VisualElement name="gt-mob-chronicle-icon" class="icon-16" picking-mode="Ignore" />
+        <ui:Label text="Chronicle" class="gt-mob-tab-label" picking-mode="Ignore" />
+      </ui:Button>
+      <ui:Button name="gt-mob-tab-gm" class="gt-mob-tab">
+        <ui:VisualElement name="gt-mob-gm-icon" class="icon-16" picking-mode="Ignore" />
+        <ui:Label name="gt-mob-gm-label" text="GM" class="gt-mob-tab-label" picking-mode="Ignore" />
+      </ui:Button>
+    </ui:VisualElement>
+
+    <!-- 4. PASS-AND-PLAY PRIVACY CURTAIN -->
+    <ui:VisualElement name="gt-privacy-curtain" class="gt-privacy-curtain">
+      <ui:VisualElement class="gt-privacy-card tabletop-card">
+        <ui:Label text="PASS DEVICE TO" class="gt-privacy-kicker font-mono" />
+        <ui:VisualElement name="gt-privacy-crest" class="gt-privacy-crest" />
+        <ui:Label name="gt-privacy-player-name" text="Adventurer" class="gt-privacy-player-name font-serif" />
+        <ui:Label text="Keep your secret Role, Sumpa, and Biyaya hand hidden from other players." class="gt-privacy-hint text-ash" />
+        <ui:Button name="gt-btn-reveal-turn" text="Ready — Reveal My Turn" class="btn-brass gt-full-btn" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <!-- 5. MODALS & URGENT BANNERS HOST -->
+    <ui:VisualElement name="gt-modals-host" class="gt-modals-host" picking-mode="Ignore" />
+  </ui:VisualElement>
+</ui:UXML>

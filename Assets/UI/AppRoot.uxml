@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="AthanasiaTheme.tss" />
+  <ui:VisualElement name="app-root" class="app-root tabletop-surface">
+    <ui:VisualElement name="screen-host" style="flex-grow: 1; width: 100%; height: 100%;" />
+  </ui:VisualElement>
+</ui:UXML>

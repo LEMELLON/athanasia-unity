@@ -3,7 +3,6 @@
   "rootNamespace": "Athanasia",
   "references": [
     "Athanasia.Core",
-    "Unity.TextMeshPro",
     "Unity.InputSystem",
     "Unity.RenderPipelines.Universal.Runtime"
   ],

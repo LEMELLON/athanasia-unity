@@ -1,193 +1,281 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using Athanasia.Audio;
+using Athanasia.Board;
 using Athanasia.Cards;
+using Athanasia.Core.Data;
 using Athanasia.Core.Models;
 using Athanasia.Networking;
 using Athanasia.Theme;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace Athanasia.UI
 {
     /// <summary>
-    /// Landscape parchment HUD controller for ATHANASIA:
-    /// - Top bar (30-min clock, realm & turn, GamePhase pill, CW/CCW direction, Pause/GM/Chat/Chronicle toggles)
-    /// - Left/Right collapsible rails (Player Status cards with OpponentCardFan + Anino Haunt target, Chronicle log)
-    /// - Bottom contextual action bar beside HandArcLayout and SumpaPeekCard
-    /// - Huli/Haunt target selector modal, Pass-and-Play privacy curtain, and Game Over overlay.
+    /// 1:1 UI Toolkit Tabletop HUD controller managing TopNav, Board floating controls (Legend & Zoom),
+    /// Collapsible Desktop Right Rail, Mobile Bottom Bar + Slide-up Drawer, Virtualized ListViews,
+    /// HandArcController / SumpaPeekController / TabletopDieElement integration, Turn Transition Banner,
+    /// Pass-and-Play Privacy Curtain, and local timestamp-interpolated 30:00 Match Clock.
     /// </summary>
+    [DisallowMultipleComponent]
     public class GameHudController : MonoBehaviour
     {
-        [Header("Theme & Sibling Views")]
-        [SerializeField] private AthanasiaThemeSO theme;
-        [SerializeField] private HandArcLayout handArcLayout;
-        [SerializeField] private SumpaPeekCard sumpaPeekCard;
-        [SerializeField] private GMDashboardView gmDashboardView;
-        [SerializeField] private FloatingChatView floatingChatView;
-        [SerializeField] private RejoinVoteDialogView rejoinVoteDialogView;
+        private enum DesktopTab { Play, Players, GM, Chronicle }
+        private enum MobileTab { None, Turn, Players, Chronicle, GM }
+
+        [Header("UI Toolkit Assets")]
+        [SerializeField] private UIDocument uiDocument;
+        [SerializeField] private VisualTreeAsset gameTabletopUxml;
+        [SerializeField] private CardCatalogSO cardCatalog;
+
+        [Header("Scene References")]
+        [SerializeField] private AthanasiaBoardView boardView;
+        [SerializeField] private BoardCameraController boardCameraController;
+        [SerializeField] private CardAnimationDirector cardAnimationDirector;
+        [SerializeField] private TabletopAudioController audioController;
+
+        private readonly ResponsiveBreakpointController _breakpoints = new ResponsiveBreakpointController();
+        private readonly List<GameLogEntry> _chronicleItems = new List<GameLogEntry>();
+        private readonly List<PlayerState> _playerItems = new List<PlayerState>();
 
         private IRoomTransport _transport;
-        private RoomMetadata _room;
-        private GameState _state;
-        private string _localPlayerId;
-        private bool _passAndPlayMode;
-        private string _revealedPassPlayPlayerId;
-        private bool _isBuilt;
+        private RoomMetadata _currentRoom;
+        private GameState _currentState;
+        private bool _isPassAndPlay;
+        private bool _initialized;
 
-        private bool _leftRailOpen = true;
-        private bool _chronicleOpen;
+        private VisualElement _root;
+        private VisualElement _boardStage;
 
-        // Top Bar
-        private RectTransform _rootRect;
-        private TMP_Text _clockText;
-        private TMP_Text _turnRealmText;
-        private TMP_Text _phasePillText;
-        private TMP_Text _directionText;
-        private Button _playersToggleBtn;
-        private Button _pauseBtn;
-        private TMP_Text _pauseBtnLabel;
-        private Button _gmToggleBtn;
-        private Button _chatToggleBtn;
-        private Button _chronicleToggleBtn;
+        // TopNav
+        private Label _roomCodeLabel;
+        private Label _roleBadge;
+        private Label _pausedPill;
+        private Label _roundLabel;
+        private Label _phasePill;
+        private VisualElement _dirIcon;
+        private Label _dirLabel;
+        private ScrollView _turnStrip;
+        private VisualElement _rejoinBadge;
+        private Label _rejoinCountLabel;
+        private VisualElement _clockPill;
+        private Label _clockLabel;
+        private Button _skinBtn;
+        private Label _skinLabel;
+        private Button _sfxBtn;
+        private VisualElement _sfxIcon;
+        private Button _rulesBtn;
+        private Button _hostSettingsBtn;
+        private Button _exitBtn;
 
-        // Left Rail (Players)
-        private GameObject _leftRailRoot;
-        private RectTransform _playerListContent;
-        private readonly Dictionary<string, PlayerRowRefs> _playerRows = new Dictionary<string, PlayerRowRefs>();
+        // Banners
+        private VisualElement _disconnectBanner;
 
-        // Right Rail (Chronicle)
-        private GameObject _rightRailRoot;
-        private RectTransform _chronicleContent;
-        private readonly List<GameObject> _chronicleItems = new List<GameObject>();
-        private int _lastChronicleCount = -1;
+        // Board Floating Controls
+        private Button _legendToggleBtn;
+        private VisualElement _legendPanel;
+        private VisualElement _legendChevron;
+        private bool _isLegendOpen;
 
-        // Bottom Action Bar
-        private GameObject _bottomBarRoot;
-        private Button _rollDieBtn;
-        private Button _retryGateBtn;
+        private VisualElement _turnBanner;
+        private VisualElement _turnBannerCrest;
+        private Label _turnBannerName;
+        private Label _turnBannerRound;
+        private IVisualElementScheduledItem _turnBannerHideSchedule;
+        private string _lastBannerTurnKey = string.Empty;
+
+        private Button _openRailBtn;
+        private Label _openRailLabel;
+        private Button _zoomOutBtn;
+        private Slider _zoomSlider;
+        private Label _zoomPctLabel;
+        private Button _zoomInBtn;
+        private Button _zoomFitBtn;
+        private bool _suppressZoomSliderCallback;
+
+        // Tabletop Physical Cards & Die
+        private HandArcController _handArc;
+        private SumpaPeekController _sumpaPeek;
+        private TabletopDieElement _tabletopDie;
+
+        // Desktop Right Rail
+        private VisualElement _rightRail;
+        private VisualElement _railBody;
+        private Button _tabPlayBtn;
+        private Button _tabPlayersBtn;
+        private Button _tabGmBtn;
+        private Label _tabGmLabel;
+        private Label _gmBadge;
+        private Button _tabChronicleBtn;
+        private Button _collapseRailBtn;
+
+        private VisualElement _playView;
+        private VisualElement _playersView;
+        private VisualElement _gmView;
+        private VisualElement _chronicleView;
+
+        private VisualElement _activeCrest;
+        private Label _activeTurnTitle;
+        private Label _activePhaseBadge;
+        private Label _turnStatusDesc;
         private Button _consumeSkipBtn;
+        private Button _retryGateBtn;
+        private Button _rollDieBtn;
+        private VisualElement _cardWindowBox;
+        private VisualElement _targetPickerBox;
+        private DropdownField _targetDropdown;
+        private readonly List<string> _targetPlayerIds = new List<string>();
+        private Label _handCountLabel;
+        private Label _cardsPlayedLabel;
+        private VisualElement _handListContainer;
         private Button _useHuliBtn;
-        private Button _useHauntBtn;
+        private Label _huliUsedLabel;
         private Button _endTurnBtn;
 
-        // Target Selector Modal (Huli / Haunt)
-        private GameObject _targetModalRoot;
-        private TMP_Text _targetModalTitle;
-        private TMP_Text _targetModalSubtitle;
-        private RectTransform _targetListContent;
-        private readonly List<GameObject> _targetButtons = new List<GameObject>();
-        private bool _targetModalIsHuli;
+        private ListView _chronicleListPlay;
+        private ListView _chronicleListFull;
+        private ListView _playersList;
+        private Label _playersHeader;
+
+        private VisualElement _railFooter;
+        private Button _castHauntBtn;
+        private Label _hauntLabel;
+        private Button _peekSumpaBtn;
+
+        // Mobile Drawer & Bottom Nav
+        private VisualElement _mobileDrawerBackdrop;
+        private VisualElement _mobileDrawer;
+        private Label _mobileDrawerTitle;
+        private VisualElement _mobileDrawerBody;
+        private Button _closeMobileDrawerBtn;
+        private Button _mobTabTurn;
+        private Button _mobTabPlayers;
+        private Button _mobTabChronicle;
+        private Button _mobTabGm;
+        private Label _mobTabGmLabel;
+        private Button _mobileQuickBtn;
+        private Label _mobileQuickLabel;
 
         // Pass-and-Play Privacy Curtain
-        private GameObject _privacyCurtainRoot;
-        private TMP_Text _privacyCurtainTitle;
-        private Button _privacyRevealBtn;
+        private VisualElement _privacyCurtain;
+        private VisualElement _privacyCrest;
+        private Label _privacyPlayerName;
+        private Button _revealTurnBtn;
+        private string _revealedTurnKey = string.Empty;
 
-        // Game Over Overlay
-        private GameObject _gameOverRoot;
-        private TMP_Text _gameOverHeadline;
-        private TMP_Text _gameOverWinnerText;
-        private TMP_Text _gameOverReasonText;
-        private Button _playAgainBtn;
-        private Button _returnToHubBtn;
+        // Sub-controllers
+        private FloatingChatController _chatController;
+        private RejoinVoteDialogController _rejoinController;
+        private GMDashboardController _gmDashboard;
+        private GameModalsController _modalsController;
+        private RuntimeChatMessage _latestChallengeAnswer;
 
-        public event Action<GameCommand> OnCommandRequested;
-        public event Action OnPlayAgainRequested;
+        // State tracking
+        private DesktopTab _desktopTab = DesktopTab.Play;
+        private MobileTab _mobileTab = MobileTab.None;
+        private bool _isDesktopRailOpen = true;
+        private int? _lastRollTracked;
+
+        // Local Clock Interpolation
+        private int _clockAnchorRemaining = 1800;
+        private float _clockAnchorTime;
+        private bool _clockIsRunning;
+        private int _lastDisplayedClockSec = -1;
+
         public event Action OnReturnToHubRequested;
-
-        private sealed class PlayerRowRefs
-        {
-            public GameObject Root;
-            public Image Background;
-            public Image SeatSwatch;
-            public TMP_Text NameText;
-            public TMP_Text DetailText;
-            public OpponentCardFan CardFan;
-            public Button HauntBtn;
-        }
+        public event Action OnPlayAgainRequested;
 
         private void Awake()
         {
-            EnsureBuilt(theme);
+            ResolveSceneReferences();
+        }
+
+        private void Update()
+        {
+            if (!_initialized) return;
+            _breakpoints.Tick();
+            TickInterpolatedClock();
         }
 
         private void OnDestroy()
         {
-            if (_transport != null)
-            {
-                _transport.OnRoomUpdated -= HandleRoomUpdated;
-            }
-            if (handArcLayout != null)
-            {
-                handArcLayout.OnPlayCardRequested -= HandleHandPlayCardRequested;
-            }
+            UnbindTransportEvents();
+            if (boardView != null) boardView.OnVisualModeChanged -= HandleBoardVisualModeChanged;
+            if (boardCameraController != null) boardCameraController.OnZoomChanged -= HandleCameraZoomChanged;
+            if (audioController != null) audioController.OnMuteChanged -= HandleAudioMuteChanged;
+            _breakpoints.Detach();
         }
 
         public void EnsureBuilt(AthanasiaThemeSO themeAsset = null)
         {
-            if (themeAsset != null)
+            if (_initialized) return;
+
+            ResolveSceneReferences();
+            if (uiDocument == null) uiDocument = GetComponent<UIDocument>();
+            if (uiDocument == null) uiDocument = gameObject.AddComponent<UIDocument>();
+
+#if UNITY_EDITOR
+            if (gameTabletopUxml == null)
             {
-                theme = themeAsset;
+                gameTabletopUxml = UnityEditor.AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/Screens/GameTabletop.uxml");
+            }
+#endif
+            if (gameTabletopUxml != null && uiDocument.visualTreeAsset != gameTabletopUxml)
+            {
+                uiDocument.visualTreeAsset = gameTabletopUxml;
             }
 
-            if (_isBuilt)
+            _root = uiDocument.rootVisualElement;
+            if (_root == null) return;
+
+            _breakpoints.Attach(_root);
+            _breakpoints.OnBreakpointChanged += HandleBreakpointChanged;
+
+            if (boardCameraController != null)
             {
-                return;
+                BoardCameraController.RegisterUiDocument(uiDocument);
+                boardCameraController.OnZoomChanged += HandleCameraZoomChanged;
             }
 
-            _rootRect = GetComponent<RectTransform>();
-            if (_rootRect == null)
+            if (boardView != null)
             {
-                _rootRect = gameObject.AddComponent<RectTransform>();
-            }
-            StretchFull(_rootRect);
-
-            if (handArcLayout == null) handArcLayout = GetComponentInChildren<HandArcLayout>(true);
-            if (sumpaPeekCard == null) sumpaPeekCard = GetComponentInChildren<SumpaPeekCard>(true);
-            if (gmDashboardView == null) gmDashboardView = GetComponentInChildren<GMDashboardView>(true);
-            if (floatingChatView == null) floatingChatView = GetComponentInChildren<FloatingChatView>(true);
-            if (rejoinVoteDialogView == null) rejoinVoteDialogView = GetComponentInChildren<RejoinVoteDialogView>(true);
-
-            if (gmDashboardView != null) gmDashboardView.EnsureBuilt(theme);
-            if (floatingChatView != null) floatingChatView.EnsureBuilt(theme);
-            if (rejoinVoteDialogView != null) rejoinVoteDialogView.EnsureBuilt(theme);
-            if (sumpaPeekCard != null) sumpaPeekCard.EnsureBuilt(theme);
-            if (handArcLayout != null)
-            {
-                handArcLayout.OnPlayCardRequested -= HandleHandPlayCardRequested;
-                handArcLayout.OnPlayCardRequested += HandleHandPlayCardRequested;
+                boardView.OnVisualModeChanged += HandleBoardVisualModeChanged;
             }
 
-            BuildTopBar();
-            BuildLeftPlayerRail();
-            BuildRightChronicleRail();
-            BuildBottomActionBar();
-            BuildTargetSelectorModal();
-            BuildPrivacyCurtain();
-            BuildGameOverOverlay();
+            if (audioController != null)
+            {
+                audioController.OnMuteChanged += HandleAudioMuteChanged;
+            }
 
-            _isBuilt = true;
+            QueryElements();
+            SetupVirtualListViews();
+            MountSubControllers();
+            WireCallbacks();
+            ApplyInitialIcons();
+            RefreshClockDisplay(_clockAnchorRemaining);
+
+            _initialized = true;
         }
 
-        public void BindTransport(IRoomTransport transport, bool passAndPlayMode = false)
+        public void BindTransport(IRoomTransport transport, bool isPassAndPlay)
         {
-            if (_transport != null)
-            {
-                _transport.OnRoomUpdated -= HandleRoomUpdated;
-            }
+            EnsureBuilt();
+            UnbindTransportEvents();
 
             _transport = transport;
-            _passAndPlayMode = passAndPlayMode;
-            _revealedPassPlayPlayerId = null;
-
-            if (gmDashboardView != null) gmDashboardView.BindTransport(transport);
-            if (floatingChatView != null) floatingChatView.BindTransport(transport);
-            if (rejoinVoteDialogView != null) rejoinVoteDialogView.BindTransport(transport);
+            _isPassAndPlay = isPassAndPlay;
+            _latestChallengeAnswer = null;
+            _revealedTurnKey = string.Empty;
+            _lastBannerTurnKey = string.Empty;
+            _chatController?.ClearMessages();
 
             if (_transport != null)
             {
                 _transport.OnRoomUpdated += HandleRoomUpdated;
+                _transport.OnChatMessage += HandleChatMessage;
+                _transport.OnPresentationEvents += HandlePresentationEvents;
+
                 if (_transport.CurrentRoom != null)
                 {
                     HandleRoomUpdated(_transport.CurrentRoom);
@@ -195,1058 +283,1318 @@ namespace Athanasia.UI
             }
         }
 
-        public void SetPassAndPlayMode(bool enabled)
+        private void UnbindTransportEvents()
         {
-            _passAndPlayMode = enabled;
-            if (!enabled)
-            {
-                _revealedPassPlayPlayerId = null;
-            }
-            RefreshPrivacyCurtain();
+            if (_transport == null) return;
+            _transport.OnRoomUpdated -= HandleRoomUpdated;
+            _transport.OnChatMessage -= HandleChatMessage;
+            _transport.OnPresentationEvents -= HandlePresentationEvents;
         }
 
-        public void RenderState(RoomMetadata room, GameState state, string localPlayerId)
+        private void ResolveSceneReferences()
         {
-            EnsureBuilt(theme);
-            _room = room;
-            _state = state;
-            _localPlayerId = localPlayerId;
+            if (boardView == null) boardView = FindFirstObjectByType<AthanasiaBoardView>(FindObjectsInactive.Include);
+            if (boardCameraController == null) boardCameraController = FindFirstObjectByType<BoardCameraController>(FindObjectsInactive.Include);
+            if (cardAnimationDirector == null) cardAnimationDirector = FindFirstObjectByType<CardAnimationDirector>(FindObjectsInactive.Include);
+            if (audioController == null) audioController = FindFirstObjectByType<TabletopAudioController>(FindObjectsInactive.Include);
+        }
 
-            if (gmDashboardView != null) gmDashboardView.RenderState(room, state, localPlayerId);
-            if (rejoinVoteDialogView != null) rejoinVoteDialogView.SetRoom(room, localPlayerId);
+        private void QueryElements()
+        {
+            _boardStage = _root.Q<VisualElement>("gt-board-stage");
+            _roomCodeLabel = _root.Q<Label>("gt-room-code");
+            _roleBadge = _root.Q<Label>("gt-role-badge");
+            _pausedPill = _root.Q<Label>("gt-paused-pill");
+            _roundLabel = _root.Q<Label>("gt-round-label");
+            _phasePill = _root.Q<Label>("gt-phase-pill");
+            _dirIcon = _root.Q<VisualElement>("gt-dir-icon");
+            _dirLabel = _root.Q<Label>("gt-dir-label");
+            _turnStrip = _root.Q<ScrollView>("gt-turn-strip");
+            _rejoinBadge = _root.Q<VisualElement>("gt-rejoin-badge");
+            _rejoinCountLabel = _root.Q<Label>("gt-rejoin-count");
+            _clockPill = _root.Q<VisualElement>("gt-clock-pill");
+            _clockLabel = _root.Q<Label>("gt-clock-label");
+            _skinBtn = _root.Q<Button>("gt-btn-skin");
+            _skinLabel = _root.Q<Label>("gt-skin-label");
+            _sfxBtn = _root.Q<Button>("gt-btn-sfx");
+            _sfxIcon = _root.Q<VisualElement>("gt-sfx-icon");
+            _rulesBtn = _root.Q<Button>("gt-btn-rules");
+            _hostSettingsBtn = _root.Q<Button>("gt-btn-host-settings");
+            _exitBtn = _root.Q<Button>("gt-btn-exit");
 
-            if (_state == null)
+            _disconnectBanner = _root.Q<VisualElement>("gt-disconnect-banner");
+
+            _legendToggleBtn = _root.Q<Button>("gt-btn-legend");
+            _legendPanel = _root.Q<VisualElement>("gt-legend-panel");
+            _legendChevron = _root.Q<VisualElement>("gt-legend-chevron-icon");
+
+            _turnBanner = _root.Q<VisualElement>("gt-turn-banner");
+            _turnBannerCrest = _root.Q<VisualElement>("gt-turn-banner-crest");
+            _turnBannerName = _root.Q<Label>("gt-turn-banner-name");
+            _turnBannerRound = _root.Q<Label>("gt-turn-banner-round");
+
+            _openRailBtn = _root.Q<Button>("gt-btn-open-rail");
+            _openRailLabel = _root.Q<Label>("gt-open-rail-label");
+            _zoomOutBtn = _root.Q<Button>("gt-btn-zoom-out");
+            _zoomSlider = _root.Q<Slider>("gt-zoom-slider");
+            _zoomPctLabel = _root.Q<Label>("gt-zoom-pct");
+            _zoomInBtn = _root.Q<Button>("gt-btn-zoom-in");
+            _zoomFitBtn = _root.Q<Button>("gt-btn-zoom-fit");
+
+            _rightRail = _root.Q<VisualElement>("gt-right-rail");
+            _railBody = _root.Q<VisualElement>("gt-rail-body");
+            _tabPlayBtn = _root.Q<Button>("gt-tab-play");
+            _tabPlayersBtn = _root.Q<Button>("gt-tab-players");
+            _tabGmBtn = _root.Q<Button>("gt-tab-gm");
+            _tabGmLabel = _root.Q<Label>("gt-tab-gm-label");
+            _gmBadge = _root.Q<Label>("gt-gm-badge");
+            _tabChronicleBtn = _root.Q<Button>("gt-tab-chronicle");
+            _collapseRailBtn = _root.Q<Button>("gt-btn-collapse-rail");
+
+            _playView = _root.Q<VisualElement>("gt-play-view");
+            _playersView = _root.Q<VisualElement>("gt-players-view");
+            _gmView = _root.Q<VisualElement>("gt-gm-view");
+            _chronicleView = _root.Q<VisualElement>("gt-chronicle-view");
+
+            _activeCrest = _root.Q<VisualElement>("gt-active-crest");
+            _activeTurnTitle = _root.Q<Label>("gt-active-turn-title");
+            _activePhaseBadge = _root.Q<Label>("gt-active-phase-badge");
+            _turnStatusDesc = _root.Q<Label>("gt-turn-status-desc");
+            _consumeSkipBtn = _root.Q<Button>("gt-btn-consume-skip");
+            _retryGateBtn = _root.Q<Button>("gt-btn-retry-gate");
+            _rollDieBtn = _root.Q<Button>("gt-btn-roll-die");
+            _cardWindowBox = _root.Q<VisualElement>("gt-card-window-box");
+            _targetPickerBox = _root.Q<VisualElement>("gt-target-picker-box");
+            _targetDropdown = _root.Q<DropdownField>("gt-target-dropdown");
+            _handCountLabel = _root.Q<Label>("gt-hand-count-label");
+            _cardsPlayedLabel = _root.Q<Label>("gt-cards-played-label");
+            _handListContainer = _root.Q<VisualElement>("gt-hand-list-container");
+            _useHuliBtn = _root.Q<Button>("gt-btn-use-huli");
+            _huliUsedLabel = _root.Q<Label>("gt-huli-used-label");
+            _endTurnBtn = _root.Q<Button>("gt-btn-end-turn");
+
+            _chronicleListPlay = _root.Q<ListView>("gt-chronicle-list-play");
+            _chronicleListFull = _root.Q<ListView>("gt-chronicle-list-full");
+            _playersList = _root.Q<ListView>("gt-players-list");
+            _playersHeader = _root.Q<Label>("gt-players-header");
+
+            _railFooter = _root.Q<VisualElement>("gt-rail-footer");
+            _castHauntBtn = _root.Q<Button>("gt-btn-cast-haunt");
+            _hauntLabel = _root.Q<Label>("gt-haunt-label");
+            _peekSumpaBtn = _root.Q<Button>("gt-btn-peek-sumpa");
+
+            _mobileDrawerBackdrop = _root.Q<VisualElement>("gt-mobile-drawer-backdrop");
+            _mobileDrawer = _root.Q<VisualElement>("gt-mobile-drawer");
+            _mobileDrawerTitle = _root.Q<Label>("gt-mobile-drawer-title");
+            _mobileDrawerBody = _root.Q<VisualElement>("gt-mobile-drawer-body");
+            _closeMobileDrawerBtn = _root.Q<Button>("gt-btn-close-mobile-drawer");
+            _mobTabTurn = _root.Q<Button>("gt-mob-tab-turn");
+            _mobTabPlayers = _root.Q<Button>("gt-mob-tab-players");
+            _mobTabChronicle = _root.Q<Button>("gt-mob-tab-chronicle");
+            _mobTabGm = _root.Q<Button>("gt-mob-tab-gm");
+            _mobTabGmLabel = _root.Q<Label>("gt-mob-gm-label");
+            _mobileQuickBtn = _root.Q<Button>("gt-mobile-quick-action");
+            _mobileQuickLabel = _root.Q<Label>("gt-mobile-quick-label");
+
+            _privacyCurtain = _root.Q<VisualElement>("gt-privacy-curtain");
+            _privacyCrest = _root.Q<VisualElement>("gt-privacy-crest");
+            _privacyPlayerName = _root.Q<Label>("gt-privacy-player-name");
+            _revealTurnBtn = _root.Q<Button>("gt-btn-reveal-turn");
+        }
+
+        private void SetupVirtualListViews()
+        {
+            ConfigureChronicleList(_chronicleListPlay);
+            ConfigureChronicleList(_chronicleListFull);
+
+            if (_playersList != null)
             {
-                return;
+                _playersList.itemsSource = _playerItems;
+                _playersList.selectionType = SelectionType.None;
+                _playersList.virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight;
+                _playersList.makeItem = MakePlayerRow;
+                _playersList.bindItem = BindPlayerRow;
+            }
+        }
+
+        private void ConfigureChronicleList(ListView lv)
+        {
+            if (lv == null) return;
+            lv.itemsSource = _chronicleItems;
+            lv.selectionType = SelectionType.None;
+            lv.virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight;
+            lv.makeItem = MakeChronicleRow;
+            lv.bindItem = BindChronicleRow;
+        }
+
+        private void MountSubControllers()
+        {
+            // HandArcController
+            var handHost = _root.Q<VisualElement>("gt-hand-arc-host");
+            _handArc = new HandArcController();
+            if (cardCatalog != null) _handArc.SetCatalog(cardCatalog);
+            _handArc.OnCardPlayRequested += cardId =>
+            {
+                string target = ResolveSelectedTargetId();
+                DispatchCommand(new GameCommand { Type = GameCommandType.PLAY_BIYAYA, CardId = cardId, TargetPlayerId = target });
+            };
+            handHost?.Add(_handArc);
+
+            // SumpaPeekController
+            var sumpaHost = _root.Q<VisualElement>("gt-sumpa-peek-host");
+            _sumpaPeek = new SumpaPeekController();
+            sumpaHost?.Add(_sumpaPeek);
+
+            // TabletopDieElement
+            var dieHost = _root.Q<VisualElement>("gt-die-host");
+            _tabletopDie = new TabletopDieElement();
+            _tabletopDie.OnRollRequested += () =>
+            {
+                audioController?.PlayDiceClatter();
+                DispatchCommand(new GameCommand { Type = GameCommandType.ROLL_DIE });
+            };
+            dieHost?.Add(_tabletopDie);
+
+            if (cardAnimationDirector != null && _boardStage != null)
+            {
+                cardAnimationDirector.AttachUiRoot(_boardStage, cardCatalog, _tabletopDie);
             }
 
-            RefreshTopBar();
-            RefreshPlayerRail();
-            RefreshChronicleRail();
-            RefreshBottomActionBar();
-            RefreshCardsAndSumpa();
-            RefreshPrivacyCurtain();
-            RefreshGameOverOverlay();
+            // FloatingChatController
+            var chatHost = _root.Q<VisualElement>("gt-chat-host");
+            if (chatHost != null)
+            {
+                _chatController = new FloatingChatController(chatHost);
+                _chatController.OnSendMessage += HandleChatSend;
+            }
+
+            // RejoinVoteDialogController
+            var rejoinHost = _root.Q<VisualElement>("gt-rejoin-banner");
+            if (rejoinHost != null)
+            {
+                _rejoinController = new RejoinVoteDialogController(rejoinHost);
+                _rejoinController.OnVoteRejoin += HandleVoteRejoin;
+            }
+
+            // GMDashboardController
+            var gmHost = _root.Q<VisualElement>("gt-gm-host");
+            if (gmHost != null)
+            {
+                _gmDashboard = new GMDashboardController(gmHost);
+                _gmDashboard.OnDispatchCommand += DispatchCommand;
+                _gmDashboard.OnOpenHostSettings += () =>
+                {
+                    _modalsController?.OpenHostModal();
+                    RefreshModals();
+                };
+            }
+
+            // GameModalsController
+            var modalsHost = _root.Q<VisualElement>("gt-modals-host");
+            if (modalsHost != null)
+            {
+                _modalsController = new GameModalsController(modalsHost);
+                _modalsController.OnSubmitChallengeAnswer += (txt, lbl) => HandleChatSend(txt, "answer", lbl);
+                _modalsController.OnSubmitGateAnswer += (nomId, ans, reqGm) =>
+                    DispatchCommand(new GameCommand
+                    {
+                        Type = GameCommandType.SUBMIT_GATE_ANSWER,
+                        NominatedPlayerId = nomId,
+                        AnswerText = ans,
+                        RequireGMConfirmation = reqGm
+                    });
+                _modalsController.OnConfirmHostGateAnswer += ok =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.CONFIRM_HOST_GATE_ANSWER, IsCorrect = ok });
+                _modalsController.OnConfirmPagsubokAnswer += ok =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.CONFIRM_PAGSUBOK_ANSWER, IsCorrect = ok });
+                _modalsController.OnSubmitHulingHamonAnswer += ok =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.SUBMIT_HULING_HAMON_ANSWER, IsCorrect = ok });
+                _modalsController.OnAcknowledgeGateTimeout += () =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.ACKNOWLEDGE_GATE_TIMEOUT });
+                _modalsController.OnConfirmHuli += accusedId =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.USE_HULI, AccusedPlayerId = accusedId });
+                _modalsController.OnConfirmHaunt += targetId =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.USE_HAUNT, TargetPlayerId = targetId });
+                _modalsController.OnPlaySangga += pid =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.PLAY_SANGGA, PlayerId = pid });
+                _modalsController.OnDeclineSangga += pid =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.DECLINE_SANGGA, PlayerId = pid });
+                _modalsController.OnUpdateHostOptions += opts =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.SET_HOST_OPTION, Options = opts });
+                _modalsController.OnSetPlayerAsBot += pid =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.SET_PLAYER_AS_BOT, PlayerId = pid });
+                _modalsController.OnRemovePlayerFromBoard += pid =>
+                    DispatchCommand(new GameCommand { Type = GameCommandType.REMOVE_PLAYER_FROM_BOARD, PlayerId = pid });
+                _modalsController.OnRestartGame += () =>
+                {
+                    if (_transport != null)
+                        DispatchCommand(new GameCommand { Type = GameCommandType.RESTART_GAME });
+                    else
+                        OnPlayAgainRequested?.Invoke();
+                };
+                _modalsController.OnConfirmExitMatch += () => OnReturnToHubRequested?.Invoke();
+            }
+        }
+
+        private void WireCallbacks()
+        {
+            _skinBtn?.RegisterCallback<ClickEvent>(_ => boardView?.ToggleVisualMode());
+            _sfxBtn?.RegisterCallback<ClickEvent>(_ => audioController?.ToggleMute());
+            _rulesBtn?.RegisterCallback<ClickEvent>(_ => { _modalsController?.OpenRulesModal(); RefreshModals(); });
+            _hostSettingsBtn?.RegisterCallback<ClickEvent>(_ => { _modalsController?.OpenHostModal(); RefreshModals(); });
+            _exitBtn?.RegisterCallback<ClickEvent>(_ => { _modalsController?.OpenExitModal(); RefreshModals(); });
+
+            _legendToggleBtn?.RegisterCallback<ClickEvent>(_ =>
+            {
+                _isLegendOpen = !_isLegendOpen;
+                if (_legendPanel != null) _legendPanel.style.display = _isLegendOpen ? DisplayStyle.Flex : DisplayStyle.None;
+                UiIconHelper.SetIcon(_legendChevron, _isLegendOpen ? "chevron-up" : "chevron-down", new Color(0.659f, 0.624f, 0.569f));
+            });
+
+            _zoomOutBtn?.RegisterCallback<ClickEvent>(_ => boardCameraController?.StepZoom(-15f));
+            _zoomInBtn?.RegisterCallback<ClickEvent>(_ => boardCameraController?.StepZoom(15f));
+            _zoomFitBtn?.RegisterCallback<ClickEvent>(_ => boardCameraController?.FitToBounds());
+            _zoomSlider?.RegisterValueChangedCallback(evt =>
+            {
+                if (_suppressZoomSliderCallback || boardCameraController == null) return;
+                boardCameraController.SetZoomPercent(evt.newValue * 100f);
+            });
+
+            _tabPlayBtn?.RegisterCallback<ClickEvent>(_ => SetDesktopTab(DesktopTab.Play));
+            _tabPlayersBtn?.RegisterCallback<ClickEvent>(_ => SetDesktopTab(DesktopTab.Players));
+            _tabGmBtn?.RegisterCallback<ClickEvent>(_ => SetDesktopTab(DesktopTab.GM));
+            _tabChronicleBtn?.RegisterCallback<ClickEvent>(_ => SetDesktopTab(DesktopTab.Chronicle));
+
+            _collapseRailBtn?.RegisterCallback<ClickEvent>(_ => SetDesktopRailOpen(false));
+            _openRailBtn?.RegisterCallback<ClickEvent>(_ => SetDesktopRailOpen(true));
+
+            _consumeSkipBtn?.RegisterCallback<ClickEvent>(_ => DispatchCommand(new GameCommand { Type = GameCommandType.SKIP_TURN_CONSUME }));
+            _retryGateBtn?.RegisterCallback<ClickEvent>(_ => DispatchCommand(new GameCommand { Type = GameCommandType.RETRY_GATE_AT_START }));
+            _rollDieBtn?.RegisterCallback<ClickEvent>(_ =>
+            {
+                audioController?.PlayDiceClatter();
+                DispatchCommand(new GameCommand { Type = GameCommandType.ROLL_DIE });
+            });
+            _useHuliBtn?.RegisterCallback<ClickEvent>(_ => { _modalsController?.OpenHuliModal(); RefreshModals(); });
+            _endTurnBtn?.RegisterCallback<ClickEvent>(_ =>
+            {
+                DispatchCommand(new GameCommand { Type = GameCommandType.END_TURN });
+                if (_breakpoints.IsMobile) SetMobileTab(MobileTab.None);
+            });
+            _castHauntBtn?.RegisterCallback<ClickEvent>(_ => { _modalsController?.OpenHauntModal(); RefreshModals(); });
+            _peekSumpaBtn?.RegisterCallback<ClickEvent>(_ => { _modalsController?.OpenSecretPeekModal(); RefreshModals(); });
+
+            _mobileDrawerBackdrop?.RegisterCallback<ClickEvent>(_ => SetMobileTab(MobileTab.None));
+            _closeMobileDrawerBtn?.RegisterCallback<ClickEvent>(_ => SetMobileTab(MobileTab.None));
+            _mobTabTurn?.RegisterCallback<ClickEvent>(_ => ToggleMobileTab(MobileTab.Turn));
+            _mobTabPlayers?.RegisterCallback<ClickEvent>(_ => ToggleMobileTab(MobileTab.Players));
+            _mobTabChronicle?.RegisterCallback<ClickEvent>(_ => ToggleMobileTab(MobileTab.Chronicle));
+            _mobTabGm?.RegisterCallback<ClickEvent>(_ => ToggleMobileTab(MobileTab.GM));
+
+            _mobileQuickBtn?.RegisterCallback<ClickEvent>(_ =>
+            {
+                if (_currentState == null) return;
+                if (_currentState.Phase == GamePhase.CARD_WINDOW)
+                    SetMobileTab(MobileTab.Turn);
+                else
+                {
+                    audioController?.PlayDiceClatter();
+                    DispatchCommand(new GameCommand { Type = GameCommandType.ROLL_DIE });
+                }
+            });
+
+            _revealTurnBtn?.RegisterCallback<ClickEvent>(_ =>
+            {
+                if (_currentState != null)
+                {
+                    _revealedTurnKey = $"{_currentState.RoundNumber}:{_currentState.ActivePlayerId}";
+                }
+                if (_privacyCurtain != null) _privacyCurtain.style.display = DisplayStyle.None;
+            });
+        }
+
+        private void ApplyInitialIcons()
+        {
+            Color brass = new Color(0.784f, 0.573f, 0.227f);
+            Color ash = new Color(0.659f, 0.624f, 0.569f);
+            Color crimson = new Color(0.722f, 0.290f, 0.196f);
+
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-rejoin-icon"), "users", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-clock-icon"), "clock", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-skin-icon"), "map", brass);
+            UiIconHelper.SetIcon(_sfxIcon, audioController != null && audioController.IsMuted ? "volume-x" : "volume-2", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-rules-icon"), "help-circle", ash);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-host-settings-icon"), "settings", ash);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-exit-icon"), "log-out", crimson);
+
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-legend-compass-icon"), "compass", brass);
+            UiIconHelper.SetIcon(_legendChevron, "chevron-down", ash);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-legend-crown-icon"), "crown", brass);
+
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-open-rail-icon"), "chevron-left", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-zoom-out-icon"), "minus", ash);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-zoom-in-icon"), "plus", ash);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-zoom-fit-icon"), "maximize", brass);
+
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-tab-play-icon"), "dices", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-tab-players-icon"), "users", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-tab-gm-icon"), "crown", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-tab-chronicle-icon"), "scroll-text", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-collapse-rail-icon"), "chevron-right", ash);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-chronicle-icon"), "scroll-text", brass);
+
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-haunt-icon"), "ghost", new Color(0.957f, 0.929f, 0.882f));
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-peek-icon"), "eye", brass);
+
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-close-mobile-drawer-icon"), "x", ash);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-mob-turn-icon"), "dices", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-mob-players-icon"), "users", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-mob-chronicle-icon"), "scroll-text", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-mob-gm-icon"), "shield", brass);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("gt-mobile-quick-icon"), "dices", new Color(0.078f, 0.071f, 0.063f));
         }
 
         private void HandleRoomUpdated(RoomMetadata room)
         {
-            string localId = _transport != null ? _transport.LocalPlayerId : _localPlayerId;
-            if (_passAndPlayMode && room?.GameState != null)
+            _currentRoom = room;
+            _currentState = room?.GameState;
+            if (_currentState == null) return;
+
+            SyncClockAnchor(_currentState);
+
+            bool isDedicatedGM = IsDedicatedGM(room);
+            bool isHost = IsHost(room);
+            bool canManageMatch = isHost || isDedicatedGM;
+            string effectivePid = ResolveEffectivePlayerId(room, _currentState, isDedicatedGM);
+            bool isMyTurn = !isDedicatedGM && !string.IsNullOrEmpty(effectivePid) && effectivePid == _currentState.ActivePlayerId;
+
+            if (isDedicatedGM && _desktopTab == DesktopTab.Play)
             {
-                string activeId = room.GameState.ActivePlayerId;
-                if (!string.IsNullOrEmpty(activeId) &&
-                    room.GameState.Players.TryGetValue(activeId, out PlayerState ap) &&
-                    !(ap.IsBot ?? false))
+                _desktopTab = DesktopTab.GM;
+            }
+
+            UpdateTopNav(room, _currentState, isDedicatedGM, isHost);
+            UpdateRejoinAndDisconnectBanners(room, _currentState, canManageMatch, effectivePid);
+            UpdateTurnBanner(_currentState);
+            UpdatePrivacyCurtain(_currentState, isDedicatedGM);
+            UpdateRailAndControls(_currentState, isDedicatedGM, isHost, canManageMatch, effectivePid, isMyTurn);
+            UpdatePhysicalCardsAndDie(_currentState, isDedicatedGM, effectivePid, isMyTurn);
+            UpdateChronicleAndPlayers(_currentState, isDedicatedGM);
+
+            _gmDashboard?.Render(_currentState, isDedicatedGM, _latestChallengeAnswer);
+            RefreshModals();
+        }
+
+        private void HandleChatMessage(RuntimeChatMessage msg)
+        {
+            if (msg == null) return;
+            _chatController?.AddMessage(msg);
+            if (string.Equals(msg.Kind, "answer", StringComparison.OrdinalIgnoreCase))
+            {
+                _latestChallengeAnswer = msg;
+                if (_currentRoom != null && _currentState != null)
                 {
-                    localId = activeId;
+                    _gmDashboard?.Render(_currentState, IsDedicatedGM(_currentRoom), _latestChallengeAnswer);
+                    RefreshModals();
+                }
+            }
+        }
+
+        private void HandlePresentationEvents(IReadOnlyList<GamePresentationEvent> events)
+        {
+            if (events == null || _tabletopDie == null) return;
+            for (int i = 0; i < events.Count; i++)
+            {
+                if (events[i]?.Type == PresentationEventType.DieRolled && events[i].DieValue.HasValue)
+                {
+                    _tabletopDie.RollTo(events[i].DieValue.Value);
+                }
+            }
+        }
+
+        private void UpdateTopNav(RoomMetadata room, GameState state, bool isDedicatedGM, bool isHost)
+        {
+            if (_roomCodeLabel != null)
+            {
+                _roomCodeLabel.text = !string.IsNullOrEmpty(room?.RoomCode) ? room.RoomCode : "SOLO";
+            }
+
+            if (_roleBadge != null)
+            {
+                _roleBadge.style.display = (isDedicatedGM || isHost) ? DisplayStyle.Flex : DisplayStyle.None;
+                _roleBadge.text = isDedicatedGM ? "GM" : "HOST";
+                _roleBadge.EnableInClassList("gt-pill-role--gm", isDedicatedGM);
+            }
+
+            if (_pausedPill != null)
+            {
+                bool isPaused = string.Equals(state.Status, "paused", StringComparison.OrdinalIgnoreCase);
+                _pausedPill.style.display = isPaused ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+
+            PlayerState active = state.ActivePlayerId != null && state.Players != null && state.Players.TryGetValue(state.ActivePlayerId, out PlayerState ap)
+                ? ap
+                : null;
+            string realm = active != null && state.Board?.Spaces != null && active.Position >= 0 && active.Position < state.Board.Spaces.Count
+                ? state.Board.Spaces[active.Position]?.RealmName ?? "Talvaris"
+                : "Talvaris";
+
+            if (_roundLabel != null)
+            {
+                _roundLabel.text = $"R{state.RoundNumber} • {StripBot(active?.Name)} • {realm}";
+            }
+
+            if (_phasePill != null)
+            {
+                _phasePill.text = FormatPhase(state.Phase);
+            }
+
+            if (_dirLabel != null)
+            {
+                bool cw = state.TurnDirection >= 0;
+                _dirLabel.text = cw ? "CW" : "CCW";
+                _dirLabel.EnableInClassList("gt-dir-label--ccw", !cw);
+                UiIconHelper.SetIcon(_dirIcon, cw ? "rotate-ccw" : "redo", cw ? new Color(0.184f, 0.478f, 0.357f) : new Color(0.722f, 0.290f, 0.196f));
+            }
+
+            if (_hostSettingsBtn != null)
+            {
+                _hostSettingsBtn.style.display = (isHost || isDedicatedGM) ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+
+            // Turn Order Strip
+            if (_turnStrip != null && state.TurnOrder != null && state.Players != null)
+            {
+                _turnStrip.Clear();
+                for (int i = 0; i < state.TurnOrder.Count; i++)
+                {
+                    string pid = state.TurnOrder[i];
+                    if (!state.Players.TryGetValue(pid, out PlayerState p) || p == null) continue;
+                    bool isActive = pid == state.ActivePlayerId;
+                    bool isOffline = p.ConnectionStatus == PlayerConnectionStatus.disconnected || p.ConnectionStatus == PlayerConnectionStatus.left;
+
+                    var chip = new VisualElement();
+                    chip.AddToClassList("gt-turn-chip");
+                    if (isActive) chip.AddToClassList("gt-turn-chip--active");
+                    if (isOffline) chip.AddToClassList("gt-turn-chip--offline");
+
+                    var dot = new VisualElement();
+                    dot.AddToClassList("gt-turn-chip-dot");
+                    if (ColorUtility.TryParseHtmlString(p.Color, out Color c)) dot.style.backgroundColor = c;
+                    chip.Add(dot);
+
+                    var name = new Label(StripBot(p.Name));
+                    name.AddToClassList("gt-turn-chip-name");
+                    chip.Add(name);
+
+                    if (p.SkipCounter > 0)
+                    {
+                        var skip = new Label($"x{p.SkipCounter}");
+                        skip.AddToClassList("gt-turn-chip-skip");
+                        skip.AddToClassList("font-mono");
+                        chip.Add(skip);
+                    }
+
+                    _turnStrip.Add(chip);
+                }
+            }
+        }
+
+        private void UpdateRejoinAndDisconnectBanners(RoomMetadata room, GameState state, bool canManageMatch, string effectivePid)
+        {
+            List<RejoinRequest> pending = new List<RejoinRequest>();
+            if (room?.RejoinQueue != null)
+            {
+                for (int i = 0; i < room.RejoinQueue.Count; i++)
+                {
+                    if (string.Equals(room.RejoinQueue[i]?.Status, "pending", StringComparison.OrdinalIgnoreCase))
+                        pending.Add(room.RejoinQueue[i]);
                 }
             }
 
-            RenderState(room, room?.GameState, localId);
-        }
-
-        private void HandleHandPlayCardRequested(BiyayaCardId cardId, string targetPlayerId)
-        {
-            string pid = ResolveLocalHumanPlayer()?.Id ?? _localPlayerId;
-            if (string.IsNullOrEmpty(pid))
+            if (_rejoinBadge != null)
             {
+                _rejoinBadge.style.display = pending.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+                if (_rejoinCountLabel != null) _rejoinCountLabel.text = pending.Count.ToString();
+            }
+
+            _rejoinController?.Render(pending, _transport?.LocalPlayerId ?? effectivePid);
+
+            if (_disconnectBanner == null) return;
+            _disconnectBanner.Clear();
+            if (!canManageMatch || state.SeatOrder == null || state.Players == null)
+            {
+                _disconnectBanner.style.display = DisplayStyle.None;
                 return;
             }
 
-            if (_state != null && _state.SanggaWindow != null && cardId == BiyayaCardId.SANGGA)
+            int total = state.Players.Count;
+            int shown = 0;
+            for (int i = 0; i < state.SeatOrder.Count; i++)
             {
-                Dispatch(new GameCommand
+                if (!state.Players.TryGetValue(state.SeatOrder[i], out PlayerState p) || p == null) continue;
+                if (p.IsBot == true) continue;
+                if (p.ConnectionStatus != PlayerConnectionStatus.disconnected && p.ConnectionStatus != PlayerConnectionStatus.left) continue;
+
+                shown++;
+                var row = new VisualElement();
+                row.AddToClassList("gt-banner-row");
+                string statusStr = p.ConnectionStatus == PlayerConnectionStatus.left ? "exited the match." : "disconnected.";
+                var lbl = new Label($"{StripBot(p.Name)} [{p.RejoinCode}] {statusStr}");
+                lbl.AddToClassList("gt-banner-text");
+                row.Add(lbl);
+
+                var actions = new VisualElement();
+                actions.AddToClassList("gt-banner-actions");
+                string pid = p.Id;
+                var botBtn = new Button(() => DispatchCommand(new GameCommand { Type = GameCommandType.SET_PLAYER_AS_BOT, PlayerId = pid })) { text = "Set Bot" };
+                botBtn.AddToClassList("btn-brass");
+                botBtn.AddToClassList("gt-banner-btn");
+                actions.Add(botBtn);
+
+                if (total > 2)
                 {
-                    Type = GameCommandType.PLAY_SANGGA,
-                    PlayerId = pid
-                });
+                    var kickBtn = new Button(() => DispatchCommand(new GameCommand { Type = GameCommandType.REMOVE_PLAYER_FROM_BOARD, PlayerId = pid })) { text = "Kick" };
+                    kickBtn.AddToClassList("btn-terracotta");
+                    kickBtn.AddToClassList("gt-banner-btn");
+                    actions.Add(kickBtn);
+                }
+
+                row.Add(actions);
+                _disconnectBanner.Add(row);
+            }
+
+            _disconnectBanner.style.display = shown > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void UpdateTurnBanner(GameState state)
+        {
+            if (_turnBanner == null || state.ActivePlayerId == null || state.Players == null) return;
+            if (!state.Players.TryGetValue(state.ActivePlayerId, out PlayerState active) || active == null) return;
+
+            string key = $"{state.RoundNumber}:{state.ActivePlayerId}";
+            if (key == _lastBannerTurnKey) return;
+            _lastBannerTurnKey = key;
+
+            if (_turnBannerName != null) _turnBannerName.text = $"{StripBot(active.Name)}'s Turn";
+            if (_turnBannerRound != null) _turnBannerRound.text = $"ROUND {state.RoundNumber}";
+            if (_turnBannerCrest != null)
+            {
+                UiIconHelper.SetIcon(_turnBannerCrest, UiIconHelper.NormalizeHeroKey(active.Avatar));
+            }
+
+            _turnBanner.style.display = DisplayStyle.Flex;
+            _turnBannerHideSchedule?.Pause();
+            _turnBannerHideSchedule = _turnBanner.schedule.Execute(() =>
+            {
+                if (_turnBanner != null) _turnBanner.style.display = DisplayStyle.None;
+            }).StartingIn(2200);
+        }
+
+        private void UpdatePrivacyCurtain(GameState state, bool isDedicatedGM)
+        {
+            if (_privacyCurtain == null) return;
+            if (!_isPassAndPlay || isDedicatedGM || state.Players == null || string.IsNullOrEmpty(state.ActivePlayerId))
+            {
+                _privacyCurtain.style.display = DisplayStyle.None;
                 return;
             }
 
-            Dispatch(new GameCommand
+            if (!state.Players.TryGetValue(state.ActivePlayerId, out PlayerState active) || active == null || active.IsBot == true)
             {
-                Type = GameCommandType.PLAY_BIYAYA,
-                PlayerId = pid,
-                CardId = cardId,
-                TargetPlayerId = targetPlayerId
-            });
+                _privacyCurtain.style.display = DisplayStyle.None;
+                return;
+            }
+
+            string key = $"{state.RoundNumber}:{active.Id}";
+            if (_revealedTurnKey == key)
+            {
+                _privacyCurtain.style.display = DisplayStyle.None;
+                return;
+            }
+
+            if (_privacyPlayerName != null) _privacyPlayerName.text = StripBot(active.Name);
+            if (_privacyCrest != null) UiIconHelper.SetIcon(_privacyCrest, UiIconHelper.NormalizeHeroKey(active.Avatar));
+            _privacyCurtain.style.display = DisplayStyle.Flex;
         }
 
-        private PlayerState ResolveLocalHumanPlayer()
+        private void UpdateRailAndControls(
+            GameState state,
+            bool isDedicatedGM,
+            bool isHost,
+            bool canManageMatch,
+            string effectivePid,
+            bool isMyTurn)
         {
-            if (_state == null || _state.Players == null)
+            // Tab visibility
+            if (_tabPlayBtn != null) _tabPlayBtn.style.display = isDedicatedGM ? DisplayStyle.None : DisplayStyle.Flex;
+            if (_tabPlayersBtn != null) _tabPlayersBtn.style.display = isDedicatedGM ? DisplayStyle.None : DisplayStyle.Flex;
+            if (_tabGmBtn != null) _tabGmBtn.style.display = canManageMatch ? DisplayStyle.Flex : DisplayStyle.None;
+            if (_tabGmLabel != null) _tabGmLabel.text = isDedicatedGM ? "GM" : "Admin";
+            if (_tabChronicleBtn != null) _tabChronicleBtn.style.display = isDedicatedGM ? DisplayStyle.Flex : DisplayStyle.None;
+            if (_railFooter != null) _railFooter.style.display = isDedicatedGM ? DisplayStyle.None : DisplayStyle.Flex;
+            if (_openRailLabel != null) _openRailLabel.text = isDedicatedGM ? "GM Console" : "Turn & Chronicle";
+
+            if (_mobTabTurn != null) _mobTabTurn.style.display = isDedicatedGM ? DisplayStyle.None : DisplayStyle.Flex;
+            if (_mobTabPlayers != null) _mobTabPlayers.style.display = isDedicatedGM ? DisplayStyle.None : DisplayStyle.Flex;
+            if (_mobTabGm != null) _mobTabGm.style.display = canManageMatch ? DisplayStyle.Flex : DisplayStyle.None;
+            if (_mobTabGmLabel != null) _mobTabGmLabel.text = isDedicatedGM ? "GM" : "Admin";
+
+            SetDesktopTab(_desktopTab);
+
+            PlayerState active = state.ActivePlayerId != null && state.Players != null && state.Players.TryGetValue(state.ActivePlayerId, out PlayerState ap)
+                ? ap
+                : null;
+            PlayerState local = !string.IsNullOrEmpty(effectivePid) && state.Players != null && state.Players.TryGetValue(effectivePid, out PlayerState lp)
+                ? lp
+                : null;
+
+            if (_activeTurnTitle != null) _activeTurnTitle.text = $"{StripBot(active?.Name)}'s Turn";
+            if (_activePhaseBadge != null) _activePhaseBadge.text = FormatPhase(state.Phase);
+            if (_activeCrest != null && active != null)
             {
-                return null;
+                UiIconHelper.SetIcon(_activeCrest, UiIconHelper.NormalizeHeroKey(active.Avatar));
             }
 
-            if (_passAndPlayMode && !string.IsNullOrEmpty(_state.ActivePlayerId) &&
-                _state.Players.TryGetValue(_state.ActivePlayerId, out PlayerState active) &&
-                !(active.IsBot ?? false))
-            {
-                return active;
-            }
+            // Challenge context for FloatingChat
+            if (state.Phase == GamePhase.GATE_DEDUCTION && state.ActiveGateAttempt != null)
+                _chatController?.SetActiveChallengeContext($"Gate {state.ActiveGateAttempt.GateOrder} Pahiwatig");
+            else if (state.Phase == GamePhase.SPACE_RESOLUTION && state.ActivePagsubok != null)
+                _chatController?.SetActiveChallengeContext("Pagsubok");
+            else if (state.Phase == GamePhase.FINAL_CHALLENGE && state.ActiveHulingHamon != null)
+                _chatController?.SetActiveChallengeContext("Huling Hamon");
+            else
+                _chatController?.SetActiveChallengeContext(null);
 
-            if (!string.IsNullOrEmpty(_localPlayerId) && _state.Players.TryGetValue(_localPlayerId, out PlayerState direct))
-            {
-                return direct;
-            }
+            bool isRollPhase = state.Phase == GamePhase.TURN_START || state.Phase == GamePhase.ROLLING;
+            bool isCardWindow = state.Phase == GamePhase.CARD_WINDOW;
 
-            if (!string.IsNullOrEmpty(_localPlayerId))
+            if (_turnStatusDesc != null)
             {
-                foreach (PlayerState p in _state.Players.Values)
+                if (!isMyTurn)
                 {
-                    if (p != null && p.ControlledByUserId == _localPlayerId)
+                    _turnStatusDesc.text = state.Phase switch
                     {
-                        return p;
+                        GamePhase.CARD_WINDOW => "Choosing Biyaya cards or ending turn.",
+                        GamePhase.GATE_DEDUCTION => "Resolving Guardian Gate Pahiwatig deduction.",
+                        GamePhase.SPACE_RESOLUTION => "Answering a Pagsubok challenge.",
+                        GamePhase.FINAL_CHALLENGE => "Facing Huling Hamon at Aetherya.",
+                        _ => "Preparing to roll 1d6."
+                    };
+                }
+                else
+                {
+                    _turnStatusDesc.text = isCardWindow
+                        ? "Play a Biyaya card, use HULI, or end your turn."
+                        : "Roll 1d6 to advance along the path.";
+                }
+            }
+
+            if (_consumeSkipBtn != null)
+                _consumeSkipBtn.style.display = (isMyTurn && isRollPhase && active != null && active.SkipCounter > 0)
+                    ? DisplayStyle.Flex
+                    : DisplayStyle.None;
+
+            bool standingAtLockedGate = false;
+            if (active != null && state.Board?.Spaces != null && active.Position + 1 < state.Board.Spaces.Count)
+            {
+                BoardSpace next = state.Board.Spaces[active.Position + 1];
+                standingAtLockedGate = next.Kind == SpaceKind.aetherya ||
+                    (next.Kind == SpaceKind.guardian_gate && !string.IsNullOrEmpty(next.GateId) &&
+                     state.GateUnlockedState != null && state.GateUnlockedState.TryGetValue(next.GateId, out bool unlocked) && !unlocked);
+            }
+
+            if (_retryGateBtn != null)
+                _retryGateBtn.style.display = (isMyTurn && isRollPhase && active?.SkipCounter == 0 && standingAtLockedGate)
+                    ? DisplayStyle.Flex
+                    : DisplayStyle.None;
+
+            if (_rollDieBtn != null)
+                _rollDieBtn.style.display = (isMyTurn && isRollPhase && active?.SkipCounter == 0)
+                    ? DisplayStyle.Flex
+                    : DisplayStyle.None;
+
+            // Card Window
+            if (_cardWindowBox != null)
+                _cardWindowBox.style.display = (isMyTurn && isCardWindow) ? DisplayStyle.Flex : DisplayStyle.None;
+
+            if (isMyTurn && isCardWindow && active != null)
+            {
+                PopulateCardWindow(state, active);
+            }
+
+            // Sticky Footer (Haunt + Peek)
+            if (_castHauntBtn != null)
+            {
+                bool showHaunt = local != null && local.Id == state.ActivePlayerId && local.Role == PlayerRole.anino && local.HauntUses > 0;
+                _castHauntBtn.style.display = showHaunt ? DisplayStyle.Flex : DisplayStyle.None;
+                if (_hauntLabel != null && local != null) _hauntLabel.text = $"Cast Haunt ({local.HauntUses})";
+            }
+
+            if (_peekSumpaBtn != null)
+            {
+                _peekSumpaBtn.style.display = local != null ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+
+            // Mobile quick pill
+            if (_mobileQuickBtn != null)
+            {
+                bool showQuick = !isDedicatedGM && _mobileTab == MobileTab.None && isMyTurn && active != null && active.IsBot != true &&
+                                 ((isRollPhase && active.SkipCounter == 0) || isCardWindow);
+                _mobileQuickBtn.style.display = showQuick ? DisplayStyle.Flex : DisplayStyle.None;
+                if (_mobileQuickLabel != null)
+                    _mobileQuickLabel.text = isCardWindow ? "End Turn" : "Roll 1d6";
+            }
+        }
+
+        private void PopulateCardWindow(GameState state, PlayerState active)
+        {
+            int limit = state.HostOptions?.CardsPerTurnLimit ?? 1;
+            bool canPlay = active.CardsPlayedThisTurn < limit;
+            int handCount = active.BiyayaHand?.Count ?? 0;
+
+            if (_handCountLabel != null) _handCountLabel.text = $"BIYAYA HAND ({handCount})";
+            if (_cardsPlayedLabel != null) _cardsPlayedLabel.text = $"{active.CardsPlayedThisTurn} / {limit} Played";
+
+            bool hasTargeted = active.BiyayaHand != null &&
+                               (active.BiyayaHand.Contains(BiyayaCardId.HATAK) || active.BiyayaHand.Contains(BiyayaCardId.PALIT_ANYO));
+            if (_targetPickerBox != null) _targetPickerBox.style.display = hasTargeted ? DisplayStyle.Flex : DisplayStyle.None;
+
+            if (hasTargeted && _targetDropdown != null && state.Players != null)
+            {
+                var choices = new List<string> { "-- Choose Target --" };
+                _targetPlayerIds.Clear();
+                _targetPlayerIds.Add(string.Empty);
+                foreach (PlayerState p in state.Players.Values)
+                {
+                    if (p.Id == active.Id) continue;
+                    choices.Add($"{StripBot(p.Name)} (Sp {p.Position})");
+                    _targetPlayerIds.Add(p.Id);
+                }
+                _targetDropdown.choices = choices;
+                if (_targetDropdown.index < 0 || _targetDropdown.index >= choices.Count) _targetDropdown.index = 0;
+            }
+
+            if (_handListContainer != null)
+            {
+                _handListContainer.Clear();
+                if (active.BiyayaHand != null)
+                {
+                    for (int i = 0; i < active.BiyayaHand.Count; i++)
+                    {
+                        BiyayaCardId cid = active.BiyayaHand[i];
+                        BiyayaCard card = CardsDatabase.GetBiyaya(cid);
+                        if (card == null) continue;
+
+                        var row = new VisualElement();
+                        row.AddToClassList("gt-hand-card-row");
+
+                        var top = new VisualElement();
+                        top.AddToClassList("gt-hand-card-top");
+                        var title = new Label(card.Name);
+                        title.AddToClassList("gt-hand-card-title");
+                        title.AddToClassList("font-serif");
+                        top.Add(title);
+
+                        var tag = new Label(card.IsReaction ? "REACTION" : "BIYAYA");
+                        tag.AddToClassList("pill");
+                        if (card.IsReaction) tag.AddToClassList("pill--jade");
+                        top.Add(tag);
+                        row.Add(top);
+
+                        var desc = new Label(card.PrintedText);
+                        desc.AddToClassList("gt-hand-card-desc");
+                        row.Add(desc);
+
+                        if (!card.IsReaction)
+                        {
+                            var playBtn = new Button(() =>
+                            {
+                                string target = card.TargetRequired ? ResolveSelectedTargetId() : null;
+                                if (card.TargetRequired && string.IsNullOrEmpty(target)) return;
+                                DispatchCommand(new GameCommand { Type = GameCommandType.PLAY_BIYAYA, CardId = cid, TargetPlayerId = target });
+                            })
+                            {
+                                text = "Play Biyaya"
+                            };
+                            playBtn.SetEnabled(canPlay);
+                            playBtn.AddToClassList("btn-brass");
+                            row.Add(playBtn);
+                        }
+
+                        _handListContainer.Add(row);
                     }
                 }
             }
 
+            if (_useHuliBtn != null && _huliUsedLabel != null)
+            {
+                bool canHuli = active.HasHuli && !active.HuliUsed;
+                _useHuliBtn.style.display = canHuli ? DisplayStyle.Flex : DisplayStyle.None;
+                _huliUsedLabel.style.display = canHuli ? DisplayStyle.None : DisplayStyle.Flex;
+            }
+        }
+
+        private void UpdatePhysicalCardsAndDie(GameState state, bool isDedicatedGM, string effectivePid, bool isMyTurn)
+        {
+            PlayerState local = !string.IsNullOrEmpty(effectivePid) && state.Players != null && state.Players.TryGetValue(effectivePid, out PlayerState lp)
+                ? lp
+                : null;
+
+            if (_handArc != null)
+            {
+                if (isDedicatedGM || local == null)
+                {
+                    _handArc.style.display = DisplayStyle.None;
+                }
+                else
+                {
+                    _handArc.style.display = DisplayStyle.Flex;
+                    bool canPlay = isMyTurn && state.Phase == GamePhase.CARD_WINDOW &&
+                                   local.CardsPlayedThisTurn < (state.HostOptions?.CardsPerTurnLimit ?? 1);
+                    bool sanggaActive = state.SanggaWindow != null && state.SanggaWindow.TargetPlayerId == local.Id;
+                    _handArc.SetHand(local.BiyayaHand, canPlay || sanggaActive, null, sanggaActive);
+                }
+            }
+
+            if (_sumpaPeek != null)
+            {
+                if (isDedicatedGM || local == null)
+                {
+                    _sumpaPeek.style.display = DisplayStyle.None;
+                }
+                else
+                {
+                    _sumpaPeek.style.display = DisplayStyle.Flex;
+                    _sumpaPeek.SetIdentity(local.Role, local.Sumpa, cardCatalog);
+                }
+            }
+
+            if (_tabletopDie != null)
+            {
+                bool canRoll = isMyTurn && (state.Phase == GamePhase.TURN_START || state.Phase == GamePhase.ROLLING) &&
+                               local != null && local.SkipCounter == 0;
+                _tabletopDie.SetInteractive(canRoll);
+                if (state.LastRoll.HasValue && state.LastRoll != _lastRollTracked)
+                {
+                    _lastRollTracked = state.LastRoll;
+                    _tabletopDie.RollTo(state.LastRoll.Value);
+                }
+            }
+        }
+
+        private void UpdateChronicleAndPlayers(GameState state, bool isDedicatedGM)
+        {
+            _chronicleItems.Clear();
+            if (state.ActionLog != null)
+            {
+                for (int i = state.ActionLog.Count - 1; i >= 0; i--)
+                {
+                    GameLogEntry entry = state.ActionLog[i];
+                    if (entry.IsSecret == true && !isDedicatedGM) continue;
+                    _chronicleItems.Add(entry);
+                }
+            }
+            _chronicleListPlay?.RefreshItems();
+            _chronicleListFull?.RefreshItems();
+
+            _playerItems.Clear();
+            if (state.SeatOrder != null && state.Players != null)
+            {
+                for (int i = 0; i < state.SeatOrder.Count; i++)
+                {
+                    if (state.Players.TryGetValue(state.SeatOrder[i], out PlayerState p) && p != null)
+                    {
+                        _playerItems.Add(p);
+                    }
+                }
+            }
+            if (_playersHeader != null) _playersHeader.text = $"TABLE ROSTER & REJOIN IDS ({_playerItems.Count})";
+            _playersList?.RefreshItems();
+        }
+
+        private VisualElement MakeChronicleRow()
+        {
+            var row = new VisualElement();
+            row.AddToClassList("gt-chronicle-row");
+            var meta = new Label { name = "meta" };
+            meta.AddToClassList("gt-chronicle-row-meta");
+            meta.AddToClassList("font-mono");
+            row.Add(meta);
+            var text = new Label { name = "text" };
+            text.AddToClassList("gt-chronicle-row-text");
+            row.Add(text);
+            return row;
+        }
+
+        private void BindChronicleRow(VisualElement el, int index)
+        {
+            if (index < 0 || index >= _chronicleItems.Count) return;
+            GameLogEntry entry = _chronicleItems[index];
+            el.EnableInClassList("gt-chronicle-row--secret", entry.IsSecret == true);
+            var meta = el.Q<Label>("meta");
+            if (meta != null) meta.text = $"{entry.Category.ToString().ToUpperInvariant()} • {entry.Timestamp}";
+            var text = el.Q<Label>("text");
+            if (text != null) text.text = entry.Text ?? string.Empty;
+        }
+
+        private VisualElement MakePlayerRow()
+        {
+            var row = new VisualElement();
+            row.AddToClassList("gt-player-row");
+
+            var left = new VisualElement();
+            left.AddToClassList("gt-player-row-left");
+            var crest = new VisualElement { name = "crest" };
+            crest.AddToClassList("gt-player-crest");
+            left.Add(crest);
+
+            var info = new VisualElement();
+            info.AddToClassList("gt-player-info");
+            var name = new Label { name = "name" };
+            name.AddToClassList("gt-player-name");
+            info.Add(name);
+            var sub = new Label { name = "sub" };
+            sub.AddToClassList("gt-player-sub");
+            sub.AddToClassList("font-mono");
+            info.Add(sub);
+            left.Add(info);
+            row.Add(left);
+
+            var actions = new VisualElement();
+            actions.AddToClassList("gt-player-row-actions");
+            var copyBtn = new Button { name = "copy", text = "Copy ID" };
+            copyBtn.AddToClassList("btn-ghost");
+            copyBtn.AddToClassList("gt-banner-btn");
+            actions.Add(copyBtn);
+            row.Add(actions);
+
+            return row;
+        }
+
+        private void BindPlayerRow(VisualElement el, int index)
+        {
+            if (index < 0 || index >= _playerItems.Count || _currentState == null) return;
+            PlayerState p = _playerItems[index];
+            bool isActive = p.Id == _currentState.ActivePlayerId;
+            bool isOffline = p.ConnectionStatus == PlayerConnectionStatus.disconnected || p.ConnectionStatus == PlayerConnectionStatus.left;
+
+            el.EnableInClassList("gt-player-row--active", isActive);
+            el.EnableInClassList("gt-player-row--offline", isOffline);
+
+            var crest = el.Q<VisualElement>("crest");
+            if (crest != null) UiIconHelper.SetIcon(crest, UiIconHelper.NormalizeHeroKey(p.Avatar));
+
+            var name = el.Q<Label>("name");
+            if (name != null)
+            {
+                string tag = p.IsBot == true ? " (Bot)" : (isActive ? " • Turn" : string.Empty);
+                name.text = $"{StripBot(p.Name)}{tag}";
+            }
+
+            var sub = el.Q<Label>("sub");
+            if (sub != null)
+            {
+                string huliStr = p.HasHuli ? "HULI" : "Spent";
+                sub.text = $"{p.RejoinCode} • Sp {p.Position} • {p.BiyayaHand?.Count ?? 0}B • {huliStr}";
+            }
+
+            var copyBtn = el.Q<Button>("copy");
+            if (copyBtn != null)
+            {
+                string code = p.RejoinCode;
+                copyBtn.clickable = new Clickable(() => GUIUtility.systemCopyBuffer = code ?? string.Empty);
+            }
+        }
+
+        private void SetDesktopTab(DesktopTab tab)
+        {
+            _desktopTab = tab;
+            _tabPlayBtn?.EnableInClassList("gt-rail-tab--active", tab == DesktopTab.Play);
+            _tabPlayersBtn?.EnableInClassList("gt-rail-tab--active", tab == DesktopTab.Players);
+            _tabGmBtn?.EnableInClassList("gt-rail-tab--active", tab == DesktopTab.GM);
+            _tabChronicleBtn?.EnableInClassList("gt-rail-tab--active", tab == DesktopTab.Chronicle);
+
+            if (!_breakpoints.IsMobile)
+            {
+                RestoreViewsToDesktopRail();
+                if (_playView != null) _playView.style.display = tab == DesktopTab.Play ? DisplayStyle.Flex : DisplayStyle.None;
+                if (_playersView != null) _playersView.style.display = tab == DesktopTab.Players ? DisplayStyle.Flex : DisplayStyle.None;
+                if (_gmView != null) _gmView.style.display = tab == DesktopTab.GM ? DisplayStyle.Flex : DisplayStyle.None;
+                if (_chronicleView != null) _chronicleView.style.display = tab == DesktopTab.Chronicle ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+        }
+
+        private void SetDesktopRailOpen(bool open)
+        {
+            _isDesktopRailOpen = open;
+            if (_rightRail != null) _rightRail.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+            if (_openRailBtn != null) _openRailBtn.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        private void ToggleMobileTab(MobileTab tab)
+        {
+            SetMobileTab(_mobileTab == tab ? MobileTab.None : tab);
+        }
+
+        private void SetMobileTab(MobileTab tab)
+        {
+            _mobileTab = tab;
+            _mobTabTurn?.EnableInClassList("gt-mob-tab--active", tab == MobileTab.Turn);
+            _mobTabPlayers?.EnableInClassList("gt-mob-tab--active", tab == MobileTab.Players);
+            _mobTabChronicle?.EnableInClassList("gt-mob-tab--active", tab == MobileTab.Chronicle);
+            _mobTabGm?.EnableInClassList("gt-mob-tab--active", tab == MobileTab.GM);
+
+            bool open = tab != MobileTab.None;
+            if (_mobileDrawerBackdrop != null) _mobileDrawerBackdrop.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+            if (_mobileDrawer != null) _mobileDrawer.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+
+            if (!open)
+            {
+                RestoreViewsToDesktopRail();
+                return;
+            }
+
+            if (_mobileDrawerTitle != null)
+            {
+                _mobileDrawerTitle.text = tab switch
+                {
+                    MobileTab.Turn => "Turn & Biyaya Hand",
+                    MobileTab.Players => "Players & Rejoin IDs",
+                    MobileTab.Chronicle => "Chronicle",
+                    MobileTab.GM => (_currentRoom != null && IsDedicatedGM(_currentRoom)) ? "GM Console" : "Host Admin",
+                    _ => string.Empty
+                };
+            }
+
+            if (_mobileDrawerBody != null)
+            {
+                RestoreViewsToDesktopRail();
+                VisualElement target = tab switch
+                {
+                    MobileTab.Turn => _playView,
+                    MobileTab.Players => _playersView,
+                    MobileTab.Chronicle => _chronicleView,
+                    MobileTab.GM => _gmView,
+                    _ => null
+                };
+                if (target != null)
+                {
+                    target.style.display = DisplayStyle.Flex;
+                    _mobileDrawerBody.Add(target);
+                }
+            }
+        }
+
+        private void RestoreViewsToDesktopRail()
+        {
+            if (_railBody == null) return;
+            EnsureParent(_playView, _railBody);
+            EnsureParent(_playersView, _railBody);
+            EnsureParent(_gmView, _railBody);
+            EnsureParent(_chronicleView, _railBody);
+        }
+
+        private static void EnsureParent(VisualElement child, VisualElement parent)
+        {
+            if (child != null && parent != null && child.parent != parent)
+            {
+                parent.Add(child);
+            }
+        }
+
+        private void HandleBreakpointChanged(bool isMobile)
+        {
+            if (!isMobile)
+            {
+                SetMobileTab(MobileTab.None);
+                SetDesktopTab(_desktopTab);
+            }
+        }
+
+        private void HandleBoardVisualModeChanged(BoardVisualMode mode)
+        {
+            if (_skinLabel != null)
+            {
+                _skinLabel.text = mode == BoardVisualMode.PaintedParchment ? "Parchment" : "Vector";
+            }
+        }
+
+        private void HandleCameraZoomChanged(float zoomPct)
+        {
+            if (_zoomPctLabel != null) _zoomPctLabel.text = $"{Mathf.RoundToInt(zoomPct)}%";
+            if (_zoomSlider != null)
+            {
+                _suppressZoomSliderCallback = true;
+                _zoomSlider.value = zoomPct / 100f;
+                _suppressZoomSliderCallback = false;
+            }
+        }
+
+        private void HandleAudioMuteChanged(bool muted)
+        {
+            UiIconHelper.SetIcon(_sfxIcon, muted ? "volume-x" : "volume-2",
+                muted ? new Color(0.722f, 0.290f, 0.196f) : new Color(0.784f, 0.573f, 0.227f));
+        }
+
+        private void SyncClockAnchor(GameState state)
+        {
+            if (state?.Clock == null) return;
+            _clockAnchorRemaining = Mathf.Max(0, state.Clock.RemainingSeconds);
+            _clockAnchorTime = Time.realtimeSinceStartup;
+            _clockIsRunning = state.Clock.IsRunning && string.Equals(state.Status, "playing", StringComparison.OrdinalIgnoreCase);
+            RefreshClockDisplay(_clockAnchorRemaining);
+        }
+
+        private void TickInterpolatedClock()
+        {
+            int sec = _clockAnchorRemaining;
+            if (_clockIsRunning)
+            {
+                int elapsed = Mathf.FloorToInt(Time.realtimeSinceStartup - _clockAnchorTime);
+                sec = Mathf.Max(0, _clockAnchorRemaining - elapsed);
+            }
+            if (sec != _lastDisplayedClockSec)
+            {
+                RefreshClockDisplay(sec);
+            }
+        }
+
+        private void RefreshClockDisplay(int totalSeconds)
+        {
+            _lastDisplayedClockSec = totalSeconds;
+            int mins = totalSeconds / 60;
+            int secs = totalSeconds % 60;
+            if (_clockLabel != null) _clockLabel.text = $"{mins:00}:{secs:00}";
+            _clockPill?.EnableInClassList("gt-clock-pill--low", totalSeconds < 300);
+        }
+
+        private void RefreshModals()
+        {
+            if (_modalsController == null || _currentState == null) return;
+            bool isDedicatedGM = IsDedicatedGM(_currentRoom);
+            bool isHost = IsHost(_currentRoom);
+            string gmMode = _currentRoom?.GmMode ?? "player";
+            string effectivePid = ResolveEffectivePlayerId(_currentRoom, _currentState, isDedicatedGM);
+            bool isMyTurn = !isDedicatedGM && !string.IsNullOrEmpty(effectivePid) && effectivePid == _currentState.ActivePlayerId;
+
+            _modalsController.Render(
+                _currentState,
+                isHost,
+                isDedicatedGM,
+                gmMode,
+                _currentRoom != null,
+                _currentRoom?.RoomCode,
+                _currentRoom?.HostPlayerId,
+                effectivePid,
+                isMyTurn,
+                _latestChallengeAnswer);
+        }
+
+        private void DispatchCommand(GameCommand cmd)
+        {
+            if (cmd == null || _transport == null) return;
+            _transport.DispatchCommand(cmd);
+        }
+
+        private void HandleChatSend(string text, string kind, string challengeLabel)
+        {
+            if (_transport == null || string.IsNullOrWhiteSpace(text)) return;
+            bool isDedicatedGM = IsDedicatedGM(_currentRoom);
+            string pid = _transport.LocalPlayerId ?? "local";
+            PlayerState senderP = _currentState?.Players != null && _currentState.Players.TryGetValue(pid, out PlayerState found) ? found : null;
+
+            var msg = new RuntimeChatMessage
+            {
+                Id = Guid.NewGuid().ToString("N"),
+                RoomCode = _currentRoom?.RoomCode ?? "SOLO",
+                SenderId = pid,
+                SenderName = senderP != null ? StripBot(senderP.Name) : (isDedicatedGM ? "GM" : "Adventurer"),
+                SenderColor = senderP?.Color ?? "#C8923A",
+                IsGM = isDedicatedGM,
+                Text = text,
+                Kind = kind ?? "chat",
+                ChallengeLabel = challengeLabel,
+                Timestamp = DateTime.Now.ToString("HH:mm")
+            };
+            _transport.SendChat(msg);
+        }
+
+        private async void HandleVoteRejoin(string requestId, bool approve)
+        {
+            if (_transport == null) return;
+            try
+            {
+                string voterId = _transport.LocalPlayerId ?? ResolveEffectivePlayerId(_currentRoom, _currentState, IsDedicatedGM(_currentRoom)) ?? string.Empty;
+                await _transport.VoteRejoin(requestId, voterId, approve);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[GameHudController] VoteRejoin failed: {ex.Message}");
+            }
+        }
+
+        private string ResolveSelectedTargetId()
+        {
+            if (_targetDropdown == null || _targetDropdown.index <= 0 || _targetDropdown.index >= _targetPlayerIds.Count)
+                return null;
+            return _targetPlayerIds[_targetDropdown.index];
+        }
+
+        private bool IsDedicatedGM(RoomMetadata room)
+        {
+            if (room == null || _transport == null) return false;
+            return string.Equals(room.GmMode, "dedicated_gm", StringComparison.OrdinalIgnoreCase) &&
+                   string.Equals(room.GmPlayerId, _transport.LocalPlayerId, StringComparison.Ordinal);
+        }
+
+        private bool IsHost(RoomMetadata room)
+        {
+            if (room == null) return true;
+            if (_transport != null && _transport.IsHost) return true;
+            return _transport != null && string.Equals(room.HostPlayerId, _transport.LocalPlayerId, StringComparison.Ordinal);
+        }
+
+        private string ResolveEffectivePlayerId(RoomMetadata room, GameState state, bool isDedicatedGM)
+        {
+            if (isDedicatedGM || state?.Players == null) return null;
+            if (_isPassAndPlay) return state.ActivePlayerId;
+
+            string localId = _transport?.LocalPlayerId;
+            if (!string.IsNullOrEmpty(localId))
+            {
+                if (state.Players.ContainsKey(localId)) return localId;
+                foreach (PlayerState p in state.Players.Values)
+                {
+                    if (string.Equals(p.ControlledByUserId, localId, StringComparison.Ordinal)) return p.Id;
+                }
+            }
+
+            if (room == null)
+            {
+                foreach (PlayerState p in state.Players.Values)
+                {
+                    if (p.IsBot != true) return p.Id;
+                }
+            }
             return null;
         }
 
-        private bool IsDedicatedGm()
+        private static string FormatPhase(GamePhase phase)
         {
-            return _room != null &&
-                   string.Equals(_room.GmMode, "dedicated_gm", StringComparison.OrdinalIgnoreCase) &&
-                   !string.IsNullOrEmpty(_localPlayerId) &&
-                   _room.GmPlayerId == _localPlayerId;
-        }
-
-        private void RefreshTopBar()
-        {
-            int rem = _state.Clock != null ? Mathf.Max(0, _state.Clock.RemainingSeconds) : 0;
-            int mins = rem / 60;
-            int secs = rem % 60;
-            _clockText.text = $"{mins:00}:{secs:00}";
-            Color normalClock = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-            Color lowClock = theme != null ? theme.Liyabarya : new Color32(0xA8, 0x24, 0x24, 0xFF);
-            _clockText.color = rem < 300 ? lowClock : normalClock;
-
-            _state.Players.TryGetValue(_state.ActivePlayerId ?? string.Empty, out PlayerState active);
-            string activeName = active != null ? active.Name : "Waiting";
-            string realmName = "Talvaris";
-            if (active != null && _state.Board?.Spaces != null &&
-                active.Position >= 0 && active.Position < _state.Board.Spaces.Count)
+            return phase switch
             {
-                string spaceRealm = _state.Board.Spaces[active.Position].RealmName;
-                if (!string.IsNullOrWhiteSpace(spaceRealm))
-                {
-                    realmName = spaceRealm;
-                }
-            }
-
-            _turnRealmText.text = $"R{_state.RoundNumber}  â€¢  {activeName}  â€¢  {realmName}";
-            _phasePillText.text = _state.Phase.ToString().Replace("_", " ");
-
-            bool reversed = _state.TurnDirection < 0;
-            _directionText.text = reversed ? "CCW" : "CW";
-            Color cwColor = theme != null ? theme.Talvaris : new Color32(0x3E, 0x6B, 0x24, 0xFF);
-            Color ccwColor = theme != null ? theme.Liyabarya : new Color32(0xA8, 0x24, 0x24, 0xFF);
-            _directionText.color = reversed ? ccwColor : cwColor;
-
-            bool isPaused = _state.Phase == GamePhase.PAUSED ||
-                            string.Equals(_state.Status, "paused", StringComparison.OrdinalIgnoreCase);
-            _pauseBtnLabel.text = isPaused ? "Resume" : "Pause";
-        }
-
-        private void RefreshPlayerRail()
-        {
-            if (_playerListContent == null || _state.SeatOrder == null)
-            {
-                return;
-            }
-
-            PlayerState localHuman = ResolveLocalHumanPlayer();
-            bool localCanHaunt = localHuman != null &&
-                                 localHuman.Role == PlayerRole.anino &&
-                                 localHuman.HauntUses > 0 &&
-                                 !(localHuman.IsEliminated ?? false) &&
-                                 localHuman.Id == _state.ActivePlayerId &&
-                                 _state.Phase != GamePhase.GAME_OVER &&
-                                 _state.Phase != GamePhase.PAUSED;
-
-            Color parchmentBase = theme != null ? theme.ParchmentBase : new Color32(0xC9, 0xAA, 0x70, 0xFF);
-            Color parchmentLight = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-            Color antiqueGold = theme != null ? theme.AntiqueGold : new Color32(0xD4, 0xA8, 0x43, 0xFF);
-            Color inkSepia = theme != null ? theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-
-            foreach (string pid in _state.SeatOrder)
-            {
-                if (!_state.Players.TryGetValue(pid, out PlayerState p) || p == null)
-                {
-                    continue;
-                }
-
-                if (!_playerRows.TryGetValue(pid, out PlayerRowRefs row))
-                {
-                    row = CreatePlayerRow(pid);
-                    _playerRows[pid] = row;
-                }
-
-                bool isActive = pid == _state.ActivePlayerId;
-                bool isLocal = localHuman != null && localHuman.Id == pid;
-                row.Background.color = isActive
-                    ? new Color(antiqueGold.r, antiqueGold.g, antiqueGold.b, 0.35f)
-                    : new Color(parchmentBase.r, parchmentBase.g, parchmentBase.b, 0.55f);
-
-                row.SeatSwatch.color = AthanasiaThemeSO.ParseHex(p.Color, antiqueGold);
-
-                string badges = string.Empty;
-                if (isLocal) badges += " (You)";
-                if (p.IsBot ?? false) badges += " [BOT]";
-                if (isActive) badges += " â€¢ TURN";
-                if (p.IsEliminated ?? false) badges += " â€¢ ELIM";
-                row.NameText.text = $"{p.Name}{badges}";
-                row.NameText.color = inkSepia;
-
-                string realm = "Talvaris";
-                if (_state.Board?.Spaces != null && p.Position >= 0 && p.Position < _state.Board.Spaces.Count)
-                {
-                    realm = _state.Board.Spaces[p.Position].RealmName ?? realm;
-                }
-
-                string skipTxt = p.SkipCounter > 0 ? $"  â€¢  Skip: {p.SkipCounter}" : string.Empty;
-                string huliTxt = p.HasHuli && !p.HuliUsed ? "HULI" : "Spent";
-                row.DetailText.text = $"Sp {p.Position} ({realm})  â€¢  {huliTxt}{skipTxt}";
-                row.DetailText.color = inkSepia;
-
-                if (row.CardFan != null)
-                {
-                    row.CardFan.SetPlayerId(pid);
-                    row.CardFan.SetCardCount(p.BiyayaHand != null ? p.BiyayaHand.Count : 0);
-                }
-
-                bool showHauntTarget = localCanHaunt && !isLocal && !(p.IsEliminated ?? false);
-                row.HauntBtn.gameObject.SetActive(showHauntTarget);
-                if (showHauntTarget)
-                {
-                    string targetPid = pid;
-                    row.HauntBtn.onClick.RemoveAllListeners();
-                    row.HauntBtn.onClick.AddListener(() =>
-                        Dispatch(new GameCommand
-                        {
-                            Type = GameCommandType.USE_HAUNT,
-                            PlayerId = localHuman.Id,
-                            TargetPlayerId = targetPid
-                        }));
-                }
-            }
-
-            // Ensure light backdrop contrast
-            _ = parchmentLight;
-        }
-
-        private void RefreshChronicleRail()
-        {
-            if (_chronicleContent == null || _state.ActionLog == null)
-            {
-                return;
-            }
-
-            if (_state.ActionLog.Count == _lastChronicleCount)
-            {
-                return;
-            }
-            _lastChronicleCount = _state.ActionLog.Count;
-
-            for (int i = 0; i < _chronicleItems.Count; i++)
-            {
-                if (_chronicleItems[i] != null)
-                {
-                    Destroy(_chronicleItems[i]);
-                }
-            }
-            _chronicleItems.Clear();
-
-            bool showSecret = IsDedicatedGm();
-            Color inkSepia = theme != null ? theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-            Color parchmentDark = theme != null ? theme.ParchmentDark : new Color32(0x8B, 0x6C, 0x3E, 0xFF);
-
-            int start = Mathf.Max(0, _state.ActionLog.Count - 45);
-            for (int i = _state.ActionLog.Count - 1; i >= start; i--)
-            {
-                GameLogEntry entry = _state.ActionLog[i];
-                if (entry == null || ((entry.IsSecret ?? false) && !showSecret))
-                {
-                    continue;
-                }
-
-                string line = $"<color=#6B5232>[{entry.Timestamp}]</color> <b>{entry.Category.ToString().ToUpperInvariant()}</b>: {entry.Text}";
-                TMP_Text txt = CreateText($"Log_{i}", _chronicleContent, line, 12.5f, inkSepia, TextAlignmentOptions.Left);
-                txt.textWrappingMode = TextWrappingModes.Normal;
-                _chronicleItems.Add(txt.gameObject);
-            }
-
-            _ = parchmentDark;
-        }
-
-        private void RefreshBottomActionBar()
-        {
-            PlayerState localHuman = ResolveLocalHumanPlayer();
-            bool isMyTurn = localHuman != null &&
-                            localHuman.Id == _state.ActivePlayerId &&
-                            !(localHuman.IsBot ?? false) &&
-                            _state.Phase != GamePhase.PAUSED &&
-                            _state.Phase != GamePhase.GAME_OVER;
-
-            bool hasSkip = isMyTurn && localHuman.SkipCounter > 0 &&
-                           (_state.Phase == GamePhase.TURN_START || _state.Phase == GamePhase.ROLLING);
-
-            bool canRoll = isMyTurn && !hasSkip &&
-                           (_state.Phase == GamePhase.SETUP ||
-                            _state.Phase == GamePhase.TURN_START ||
-                            _state.Phase == GamePhase.ROLLING);
-
-            bool standingBeforeLockedGate = false;
-            if (isMyTurn && _state.Board?.Spaces != null &&
-                localHuman.Position + 1 >= 0 && localHuman.Position + 1 < _state.Board.Spaces.Count)
-            {
-                BoardSpace next = _state.Board.Spaces[localHuman.Position + 1];
-                if (next.Kind == SpaceKind.guardian_gate &&
-                    !string.IsNullOrEmpty(next.GateId) &&
-                    _state.GateUnlockedState != null &&
-                    _state.GateUnlockedState.TryGetValue(next.GateId, out bool unlocked) &&
-                    !unlocked)
-                {
-                    standingBeforeLockedGate = true;
-                }
-            }
-
-            bool canRetryGate = isMyTurn && !hasSkip && standingBeforeLockedGate &&
-                                (_state.Phase == GamePhase.TURN_START ||
-                                 _state.Phase == GamePhase.ROLLING ||
-                                 _state.Phase == GamePhase.GATE_ATTEMPT);
-
-            bool canEndTurn = isMyTurn && _state.Phase == GamePhase.CARD_WINDOW;
-
-            bool firstGateUnlocked = true;
-            if (_state.HostOptions != null && _state.HostOptions.LockHuliUntilFirstGate && _state.GateUnlockedState != null)
-            {
-                firstGateUnlocked = false;
-                foreach (bool unlocked in _state.GateUnlockedState.Values)
-                {
-                    if (unlocked)
-                    {
-                        firstGateUnlocked = true;
-                        break;
-                    }
-                }
-            }
-
-            bool canUseHuli = isMyTurn &&
-                              localHuman.HasHuli &&
-                              !localHuman.HuliUsed &&
-                              !(localHuman.IsEliminated ?? false) &&
-                              firstGateUnlocked;
-
-            bool canUseHaunt = isMyTurn &&
-                               localHuman.Role == PlayerRole.anino &&
-                               localHuman.HauntUses > 0 &&
-                               !(localHuman.IsEliminated ?? false);
-
-            _rollDieBtn.gameObject.SetActive(canRoll);
-            _retryGateBtn.gameObject.SetActive(canRetryGate);
-            _consumeSkipBtn.gameObject.SetActive(hasSkip);
-            _useHuliBtn.gameObject.SetActive(canUseHuli);
-            _useHauntBtn.gameObject.SetActive(canUseHaunt);
-            _endTurnBtn.gameObject.SetActive(canEndTurn);
-        }
-
-        private void RefreshCardsAndSumpa()
-        {
-            PlayerState localHuman = ResolveLocalHumanPlayer();
-            if (localHuman == null)
-            {
-                return;
-            }
-
-            if (sumpaPeekCard != null)
-            {
-                sumpaPeekCard.SetIdentity(localHuman.Role, localHuman.Sumpa, theme);
-            }
-
-            if (handArcLayout != null)
-            {
-                int limit = _state.HostOptions != null ? _state.HostOptions.CardsPerTurnLimit : 1;
-                bool isMyTurn = localHuman.Id == _state.ActivePlayerId && !(localHuman.IsBot ?? false);
-                bool canPlay = isMyTurn &&
-                               _state.Phase == GamePhase.CARD_WINDOW &&
-                               localHuman.CardsPlayedThisTurn < limit;
-                bool sanggaActive = _state.SanggaWindow != null;
-                bool isSanggaTarget = sanggaActive && _state.SanggaWindow.TargetPlayerId == localHuman.Id;
-
-                handArcLayout.SyncHand(localHuman.BiyayaHand, canPlay, sanggaActive, isSanggaTarget);
-            }
-        }
-
-        private void RefreshPrivacyCurtain()
-        {
-            if (_privacyCurtainRoot == null)
-            {
-                return;
-            }
-
-            if (!_passAndPlayMode || _state == null || _state.Phase == GamePhase.GAME_OVER)
-            {
-                _privacyCurtainRoot.SetActive(false);
-                return;
-            }
-
-            PlayerState active = null;
-            if (!string.IsNullOrEmpty(_state.ActivePlayerId))
-            {
-                _state.Players.TryGetValue(_state.ActivePlayerId, out active);
-            }
-
-            bool needsCurtain = active != null &&
-                                !(active.IsBot ?? false) &&
-                                _revealedPassPlayPlayerId != active.Id;
-
-            if (needsCurtain)
-            {
-                _privacyCurtainTitle.text = $"Pass device to {active.Name}";
-                _privacyCurtainRoot.SetActive(true);
-            }
-            else
-            {
-                _privacyCurtainRoot.SetActive(false);
-            }
-        }
-
-        private void RefreshGameOverOverlay()
-        {
-            if (_gameOverRoot == null)
-            {
-                return;
-            }
-
-            if (_state == null || _state.Phase != GamePhase.GAME_OVER || _state.Winner == null)
-            {
-                _gameOverRoot.SetActive(false);
-                return;
-            }
-
-            PlayerState localHuman = ResolveLocalHumanPlayer();
-            bool localVictory = localHuman != null && localHuman.Role == _state.Winner.Role;
-
-            _gameOverHeadline.text = localHuman != null
-                ? (localVictory ? "VICTORY" : "DEFEAT")
-                : "MATCH COMPLETE";
-            _gameOverWinnerText.text = $"{_state.Winner.PlayerName} ({_state.Winner.Role.ToString().ToUpperInvariant()})";
-            _gameOverReasonText.text = !string.IsNullOrWhiteSpace(_state.Winner.Description)
-                ? _state.Winner.Description
-                : $"Reason: {_state.Winner.Reason}";
-
-            _gameOverRoot.SetActive(true);
-        }
-
-        private void OpenTargetModal(bool isHuli)
-        {
-            PlayerState localHuman = ResolveLocalHumanPlayer();
-            if (_state == null || localHuman == null)
-            {
-                return;
-            }
-
-            _targetModalIsHuli = isHuli;
-            _targetModalTitle.text = isHuli ? "Use HULI â€” Accuse Anino" : "Use HAUNT â€” Curse an Explorer";
-            _targetModalSubtitle.text = isHuli
-                ? "Select the player you accuse of being the Anino. A wrong accusation eliminates your Huli token."
-                : "Select a target player to afflict with Anino Haunt.";
-
-            for (int i = 0; i < _targetButtons.Count; i++)
-            {
-                if (_targetButtons[i] != null) Destroy(_targetButtons[i]);
-            }
-            _targetButtons.Clear();
-
-            Color parchmentBase = theme != null ? theme.ParchmentBase : new Color32(0xC9, 0xAA, 0x70, 0xFF);
-            Color inkSepia = theme != null ? theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-
-            foreach (string pid in _state.SeatOrder)
-            {
-                if (pid == localHuman.Id || !_state.Players.TryGetValue(pid, out PlayerState target) || target == null)
-                {
-                    continue;
-                }
-                if (target.IsEliminated ?? false)
-                {
-                    continue;
-                }
-
-                string capturedPid = pid;
-                Button btn = CreateButton($"Target_{pid}", _targetListContent, $"{target.Name}  (Space {target.Position})", parchmentBase, inkSepia, 14f);
-                btn.gameObject.AddComponent<LayoutElement>().minHeight = 46f;
-                btn.onClick.AddListener(() =>
-                {
-                    _targetModalRoot.SetActive(false);
-                    Dispatch(new GameCommand
-                    {
-                        Type = _targetModalIsHuli ? GameCommandType.USE_HULI : GameCommandType.USE_HAUNT,
-                        PlayerId = localHuman.Id,
-                        AccusedPlayerId = _targetModalIsHuli ? capturedPid : null,
-                        TargetPlayerId = _targetModalIsHuli ? null : capturedPid
-                    });
-                });
-                _targetButtons.Add(btn.gameObject);
-            }
-
-            _targetModalRoot.SetActive(true);
-        }
-
-        private void Dispatch(GameCommand command)
-        {
-            if (command == null)
-            {
-                return;
-            }
-
-            OnCommandRequested?.Invoke(command);
-            _transport?.DispatchCommand(command);
-        }
-
-        #region UI Builders
-
-        private void BuildTopBar()
-        {
-            Color backdropDark = theme != null ? theme.BackdropDark : new Color32(0x22, 0x19, 0x12, 0xFF);
-            Color parchmentLight = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-            Color parchmentDark = theme != null ? theme.ParchmentDark : new Color32(0x8B, 0x6C, 0x3E, 0xFF);
-            Color antiqueGold = theme != null ? theme.AntiqueGold : new Color32(0xD4, 0xA8, 0x43, 0xFF);
-            Color inkSepia = theme != null ? theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-
-            GameObject topBar = CreatePanel("TopBar", _rootRect, backdropDark);
-            RectTransform rt = topBar.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0f, 1f);
-            rt.anchorMax = new Vector2(1f, 1f);
-            rt.pivot = new Vector2(0.5f, 1f);
-            rt.anchoredPosition = Vector2.zero;
-            rt.sizeDelta = new Vector2(0f, 60f);
-            AddOutline(topBar, parchmentDark, 1.5f);
-
-            HorizontalLayoutGroup layout = topBar.AddComponent<HorizontalLayoutGroup>();
-            layout.padding = new RectOffset(14, 14, 8, 8);
-            layout.spacing = 10f;
-            layout.childAlignment = TextAnchor.MiddleLeft;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandWidth = false;
-
-            _playersToggleBtn = CreateButton("PlayersBtn", topBar.transform, "Players", parchmentDark, parchmentLight, 13f);
-            _playersToggleBtn.gameObject.AddComponent<LayoutElement>().minWidth = 86f;
-            _playersToggleBtn.onClick.AddListener(() =>
-            {
-                _leftRailOpen = !_leftRailOpen;
-                _leftRailRoot.SetActive(_leftRailOpen);
-            });
-
-            _turnRealmText = CreateText("TurnRealmText", topBar.transform, "R1  â€¢  Waiting  â€¢  Talvaris", 15f, parchmentLight, TextAlignmentOptions.Left);
-            _turnRealmText.fontStyle = FontStyles.Bold;
-            _turnRealmText.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
-
-            GameObject phasePill = CreatePanel("PhasePill", topBar.transform, new Color(antiqueGold.r, antiqueGold.g, antiqueGold.b, 0.2f));
-            AddOutline(phasePill, antiqueGold, 1f);
-            phasePill.AddComponent<LayoutElement>().minWidth = 148f;
-            _phasePillText = CreateText("PhaseText", phasePill.transform, "TURN START", 12.5f, antiqueGold, TextAlignmentOptions.Center);
-            _phasePillText.fontStyle = FontStyles.Bold;
-            StretchFull(_phasePillText.GetComponent<RectTransform>());
-
-            GameObject dirPill = CreatePanel("DirectionPill", topBar.transform, new Color(parchmentDark.r, parchmentDark.g, parchmentDark.b, 0.25f));
-            dirPill.AddComponent<LayoutElement>().minWidth = 60f;
-            _directionText = CreateText("DirectionText", dirPill.transform, "CW", 13f, parchmentLight, TextAlignmentOptions.Center);
-            _directionText.fontStyle = FontStyles.Bold;
-            StretchFull(_directionText.GetComponent<RectTransform>());
-
-            GameObject clockPill = CreatePanel("ClockPill", topBar.transform, new Color(0f, 0f, 0f, 0.35f));
-            AddOutline(clockPill, parchmentDark, 1f);
-            clockPill.AddComponent<LayoutElement>().minWidth = 84f;
-            _clockText = CreateText("ClockText", clockPill.transform, "30:00", 16f, parchmentLight, TextAlignmentOptions.Center);
-            _clockText.fontStyle = FontStyles.Bold;
-            StretchFull(_clockText.GetComponent<RectTransform>());
-
-            _pauseBtn = CreateButton("PauseBtn", topBar.transform, "Pause", antiqueGold, inkSepia, 13f);
-            _pauseBtnLabel = _pauseBtn.GetComponentInChildren<TMP_Text>();
-            _pauseBtn.gameObject.AddComponent<LayoutElement>().minWidth = 82f;
-            _pauseBtn.onClick.AddListener(() =>
-            {
-                bool isPaused = _state != null && (_state.Phase == GamePhase.PAUSED || string.Equals(_state.Status, "paused", StringComparison.OrdinalIgnoreCase));
-                Dispatch(new GameCommand { Type = isPaused ? GameCommandType.RESUME_GAME : GameCommandType.PAUSE_GAME });
-            });
-
-            _gmToggleBtn = CreateButton("GmBtn", topBar.transform, "GM", parchmentDark, parchmentLight, 13f);
-            _gmToggleBtn.gameObject.AddComponent<LayoutElement>().minWidth = 64f;
-            _gmToggleBtn.onClick.AddListener(() =>
-            {
-                if (gmDashboardView != null) gmDashboardView.ToggleOpen();
-            });
-
-            _chatToggleBtn = CreateButton("ChatBtn", topBar.transform, "Chat", parchmentDark, parchmentLight, 13f);
-            _chatToggleBtn.gameObject.AddComponent<LayoutElement>().minWidth = 72f;
-            _chatToggleBtn.onClick.AddListener(() =>
-            {
-                if (floatingChatView != null) floatingChatView.ToggleOpen();
-            });
-
-            _chronicleToggleBtn = CreateButton("ChronicleBtn", topBar.transform, "Chronicle", parchmentDark, parchmentLight, 13f);
-            _chronicleToggleBtn.gameObject.AddComponent<LayoutElement>().minWidth = 96f;
-            _chronicleToggleBtn.onClick.AddListener(() =>
-            {
-                _chronicleOpen = !_chronicleOpen;
-                _rightRailRoot.SetActive(_chronicleOpen);
-            });
-        }
-
-        private void BuildLeftPlayerRail()
-        {
-            Color parchmentLight = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-            Color parchmentDark = theme != null ? theme.ParchmentDark : new Color32(0x8B, 0x6C, 0x3E, 0xFF);
-            Color backdropDark = theme != null ? theme.BackdropDark : new Color32(0x22, 0x19, 0x12, 0xFF);
-
-            _leftRailRoot = CreatePanel("LeftPlayerRail", _rootRect, new Color(parchmentLight.r, parchmentLight.g, parchmentLight.b, 0.94f));
-            RectTransform rt = _leftRailRoot.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0f, 0f);
-            rt.anchorMax = new Vector2(0f, 1f);
-            rt.pivot = new Vector2(0f, 0.5f);
-            rt.anchoredPosition = new Vector2(10f, -2f);
-            rt.sizeDelta = new Vector2(288f, -152f);
-            AddOutline(_leftRailRoot, parchmentDark, 1.5f);
-
-            VerticalLayoutGroup vLayout = _leftRailRoot.AddComponent<VerticalLayoutGroup>();
-            vLayout.childControlWidth = true;
-            vLayout.childControlHeight = false;
-            vLayout.childForceExpandWidth = true;
-
-            GameObject header = CreatePanel("Header", _leftRailRoot.transform, backdropDark);
-            header.AddComponent<LayoutElement>().minHeight = 36f;
-            TMP_Text hdrText = CreateText("Title", header.transform, "Explorers", 14f, parchmentLight, TextAlignmentOptions.Center);
-            hdrText.fontStyle = FontStyles.Bold;
-            StretchFull(hdrText.GetComponent<RectTransform>());
-
-            GameObject scrollGo = new GameObject("Scroll", typeof(RectTransform));
-            scrollGo.transform.SetParent(_leftRailRoot.transform, false);
-            scrollGo.AddComponent<LayoutElement>().flexibleHeight = 1f;
-            ScrollRect scroll = scrollGo.AddComponent<ScrollRect>();
-            scroll.horizontal = false;
-            scroll.vertical = true;
-
-            GameObject vp = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D));
-            vp.transform.SetParent(scrollGo.transform, false);
-            RectTransform vpRect = vp.GetComponent<RectTransform>();
-            StretchFull(vpRect);
-
-            GameObject content = new GameObject("Content", typeof(RectTransform));
-            content.transform.SetParent(vp.transform, false);
-            _playerListContent = content.GetComponent<RectTransform>();
-            _playerListContent.anchorMin = new Vector2(0f, 1f);
-            _playerListContent.anchorMax = new Vector2(1f, 1f);
-            _playerListContent.pivot = new Vector2(0.5f, 1f);
-
-            VerticalLayoutGroup contentLayout = content.AddComponent<VerticalLayoutGroup>();
-            contentLayout.padding = new RectOffset(8, 8, 8, 8);
-            contentLayout.spacing = 8f;
-            contentLayout.childControlWidth = true;
-            contentLayout.childControlHeight = true;
-            contentLayout.childForceExpandWidth = true;
-            contentLayout.childForceExpandHeight = false;
-
-            content.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            scroll.viewport = vpRect;
-            scroll.content = _playerListContent;
-        }
-
-        private PlayerRowRefs CreatePlayerRow(string pid)
-        {
-            Color parchmentBase = theme != null ? theme.ParchmentBase : new Color32(0xC9, 0xAA, 0x70, 0xFF);
-            Color parchmentDark = theme != null ? theme.ParchmentDark : new Color32(0x8B, 0x6C, 0x3E, 0xFF);
-            Color inkSepia = theme != null ? theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-            Color dangerRed = theme != null ? theme.Liyabarya : new Color32(0xA8, 0x24, 0x24, 0xFF);
-            Color parchmentLight = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-
-            GameObject row = CreatePanel($"Player_{pid}", _playerListContent, parchmentBase);
-            AddOutline(row, new Color(parchmentDark.r, parchmentDark.g, parchmentDark.b, 0.5f), 1f);
-
-            VerticalLayoutGroup rowLayout = row.AddComponent<VerticalLayoutGroup>();
-            rowLayout.padding = new RectOffset(8, 8, 8, 8);
-            rowLayout.spacing = 4f;
-            rowLayout.childControlWidth = true;
-            rowLayout.childControlHeight = true;
-            rowLayout.childForceExpandWidth = true;
-
-            GameObject top = new GameObject("Top", typeof(RectTransform));
-            top.transform.SetParent(row.transform, false);
-            HorizontalLayoutGroup topLayout = top.AddComponent<HorizontalLayoutGroup>();
-            topLayout.spacing = 8f;
-            topLayout.childAlignment = TextAnchor.MiddleLeft;
-            topLayout.childControlWidth = true;
-            topLayout.childControlHeight = true;
-            topLayout.childForceExpandWidth = false;
-
-            GameObject swatch = CreatePanel("Swatch", top.transform, Color.white);
-            LayoutElement swatchLe = swatch.AddComponent<LayoutElement>();
-            swatchLe.minWidth = 14f;
-            swatchLe.minHeight = 14f;
-            swatchLe.preferredWidth = 14f;
-            swatchLe.preferredHeight = 14f;
-
-            TMP_Text nameTxt = CreateText("Name", top.transform, pid, 13.5f, inkSepia, TextAlignmentOptions.Left);
-            nameTxt.fontStyle = FontStyles.Bold;
-            nameTxt.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
-
-            TMP_Text detailTxt = CreateText("Detail", row.transform, "Sp 0", 12f, inkSepia, TextAlignmentOptions.Left);
-
-            GameObject fanGo = new GameObject("OpponentFan", typeof(RectTransform));
-            fanGo.transform.SetParent(row.transform, false);
-            fanGo.AddComponent<LayoutElement>().minHeight = 42f;
-            OpponentCardFan fan = fanGo.AddComponent<OpponentCardFan>();
-            fan.EnsureBuilt(theme);
-
-            Button hauntBtn = CreateButton("HauntBtn", row.transform, "Haunt Target", dangerRed, parchmentLight, 12f);
-            hauntBtn.gameObject.AddComponent<LayoutElement>().minHeight = 44f;
-            hauntBtn.gameObject.SetActive(false);
-
-            return new PlayerRowRefs
-            {
-                Root = row,
-                Background = row.GetComponent<Image>(),
-                SeatSwatch = swatch.GetComponent<Image>(),
-                NameText = nameTxt,
-                DetailText = detailTxt,
-                CardFan = fan,
-                HauntBtn = hauntBtn
+                GamePhase.CARD_WINDOW => "CARD WINDOW",
+                GamePhase.ROLLING => "MOVEMENT",
+                GamePhase.TURN_START => "MOVEMENT",
+                _ => phase.ToString().Replace("_", " ")
             };
         }
 
-        private void BuildRightChronicleRail()
+        private static string StripBot(string name)
         {
-            Color parchmentLight = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-            Color parchmentDark = theme != null ? theme.ParchmentDark : new Color32(0x8B, 0x6C, 0x3E, 0xFF);
-            Color backdropDark = theme != null ? theme.BackdropDark : new Color32(0x22, 0x19, 0x12, 0xFF);
-
-            _rightRailRoot = CreatePanel("RightChronicleRail", _rootRect, new Color(parchmentLight.r, parchmentLight.g, parchmentLight.b, 0.94f));
-            RectTransform rt = _rightRailRoot.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(1f, 0f);
-            rt.anchorMax = new Vector2(1f, 1f);
-            rt.pivot = new Vector2(1f, 0.5f);
-            rt.anchoredPosition = new Vector2(-10f, -2f);
-            rt.sizeDelta = new Vector2(310f, -152f);
-            AddOutline(_rightRailRoot, parchmentDark, 1.5f);
-
-            VerticalLayoutGroup vLayout = _rightRailRoot.AddComponent<VerticalLayoutGroup>();
-            vLayout.childControlWidth = true;
-            vLayout.childControlHeight = false;
-            vLayout.childForceExpandWidth = true;
-
-            GameObject header = CreatePanel("Header", _rightRailRoot.transform, backdropDark);
-            header.AddComponent<LayoutElement>().minHeight = 36f;
-            TMP_Text hdrText = CreateText("Title", header.transform, "Chronicle Log", 14f, parchmentLight, TextAlignmentOptions.Center);
-            hdrText.fontStyle = FontStyles.Bold;
-            StretchFull(hdrText.GetComponent<RectTransform>());
-
-            GameObject scrollGo = new GameObject("Scroll", typeof(RectTransform));
-            scrollGo.transform.SetParent(_rightRailRoot.transform, false);
-            scrollGo.AddComponent<LayoutElement>().flexibleHeight = 1f;
-            ScrollRect scroll = scrollGo.AddComponent<ScrollRect>();
-            scroll.horizontal = false;
-            scroll.vertical = true;
-
-            GameObject vp = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D));
-            vp.transform.SetParent(scrollGo.transform, false);
-            RectTransform vpRect = vp.GetComponent<RectTransform>();
-            StretchFull(vpRect);
-
-            GameObject content = new GameObject("Content", typeof(RectTransform));
-            content.transform.SetParent(vp.transform, false);
-            _chronicleContent = content.GetComponent<RectTransform>();
-            _chronicleContent.anchorMin = new Vector2(0f, 1f);
-            _chronicleContent.anchorMax = new Vector2(1f, 1f);
-            _chronicleContent.pivot = new Vector2(0.5f, 1f);
-
-            VerticalLayoutGroup contentLayout = content.AddComponent<VerticalLayoutGroup>();
-            contentLayout.padding = new RectOffset(10, 10, 8, 8);
-            contentLayout.spacing = 6f;
-            contentLayout.childControlWidth = true;
-            contentLayout.childControlHeight = true;
-            contentLayout.childForceExpandWidth = true;
-            contentLayout.childForceExpandHeight = false;
-
-            content.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            scroll.viewport = vpRect;
-            scroll.content = _chronicleContent;
-
-            _rightRailRoot.SetActive(false);
+            if (string.IsNullOrEmpty(name)) return "Waiting";
+            return name.Replace("(Bot)", string.Empty, StringComparison.OrdinalIgnoreCase).Trim();
         }
-
-        private void BuildBottomActionBar()
-        {
-            Color backdropDark = theme != null ? theme.BackdropDark : new Color32(0x22, 0x19, 0x12, 0xFF);
-            Color parchmentLight = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-            Color parchmentDark = theme != null ? theme.ParchmentDark : new Color32(0x8B, 0x6C, 0x3E, 0xFF);
-            Color antiqueGold = theme != null ? theme.AntiqueGold : new Color32(0xD4, 0xA8, 0x43, 0xFF);
-            Color inkSepia = theme != null ? theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-            Color dangerRed = theme != null ? theme.Liyabarya : new Color32(0xA8, 0x24, 0x24, 0xFF);
-            Color green = theme != null ? theme.Talvaris : new Color32(0x3E, 0x6B, 0x24, 0xFF);
-
-            _bottomBarRoot = CreatePanel("BottomActionBar", _rootRect, new Color(backdropDark.r, backdropDark.g, backdropDark.b, 0.92f));
-            RectTransform rt = _bottomBarRoot.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(1f, 0f);
-            rt.anchorMax = new Vector2(1f, 0f);
-            rt.pivot = new Vector2(1f, 0f);
-            rt.anchoredPosition = new Vector2(-16f, 16f);
-            rt.sizeDelta = new Vector2(560f, 64f);
-            AddOutline(_bottomBarRoot, antiqueGold, 1.5f);
-
-            HorizontalLayoutGroup layout = _bottomBarRoot.AddComponent<HorizontalLayoutGroup>();
-            layout.padding = new RectOffset(10, 10, 8, 8);
-            layout.spacing = 8f;
-            layout.childAlignment = TextAnchor.MiddleRight;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandWidth = true;
-
-            _rollDieBtn = CreateActionBtn("RollDieBtn", "Roll Die", antiqueGold, inkSepia, () =>
-            {
-                string pid = ResolveLocalHumanPlayer()?.Id ?? _localPlayerId;
-                GameCommandType cmdType = _state != null && _state.Phase == GamePhase.SETUP
-                    ? GameCommandType.SETUP_ROLL
-                    : GameCommandType.ROLL_DIE;
-                Dispatch(new GameCommand { Type = cmdType, PlayerId = pid });
-            });
-
-            _retryGateBtn = CreateActionBtn("RetryGateBtn", "Retry Gate", green, parchmentLight, () =>
-            {
-                string pid = ResolveLocalHumanPlayer()?.Id ?? _localPlayerId;
-                Dispatch(new GameCommand { Type = GameCommandType.RETRY_GATE_AT_START, PlayerId = pid });
-            });
-
-            _consumeSkipBtn = CreateActionBtn("ConsumeSkipBtn", "Consume Skip", parchmentDark, parchmentLight, () =>
-            {
-                string pid = ResolveLocalHumanPlayer()?.Id ?? _localPlayerId;
-                Dispatch(new GameCommand { Type = GameCommandType.SKIP_TURN_CONSUME, PlayerId = pid });
-            });
-
-            _useHuliBtn = CreateActionBtn("UseHuliBtn", "Use Huli", dangerRed, parchmentLight, () => OpenTargetModal(true));
-            _useHauntBtn = CreateActionBtn("UseHauntBtn", "Use Haunt", dangerRed, parchmentLight, () => OpenTargetModal(false));
-
-            _endTurnBtn = CreateActionBtn("EndTurnBtn", "End Turn", antiqueGold, inkSepia, () =>
-            {
-                string pid = ResolveLocalHumanPlayer()?.Id ?? _localPlayerId;
-                Dispatch(new GameCommand { Type = GameCommandType.END_TURN, PlayerId = pid });
-            });
-        }
-
-        private Button CreateActionBtn(string name, string label, Color bg, Color fg, Action onClick)
-        {
-            Button btn = CreateButton(name, _bottomBarRoot.transform, label, bg, fg, 14f);
-            btn.gameObject.AddComponent<LayoutElement>().minHeight = 46f;
-            btn.onClick.AddListener(() => onClick?.Invoke());
-            btn.gameObject.SetActive(false);
-            return btn;
-        }
-
-        private void BuildTargetSelectorModal()
-        {
-            Color parchmentLight = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-            Color parchmentDark = theme != null ? theme.ParchmentDark : new Color32(0x8B, 0x6C, 0x3E, 0xFF);
-            Color inkSepia = theme != null ? theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-
-            _targetModalRoot = CreatePanel("TargetSelectorModal", _rootRect, new Color(0f, 0f, 0f, 0.65f));
-            StretchFull(_targetModalRoot.GetComponent<RectTransform>());
-
-            GameObject card = CreatePanel("TargetCard", _targetModalRoot.transform, parchmentLight);
-            RectTransform cardRect = card.GetComponent<RectTransform>();
-            cardRect.anchorMin = new Vector2(0.5f, 0.5f);
-            cardRect.anchorMax = new Vector2(0.5f, 0.5f);
-            cardRect.pivot = new Vector2(0.5f, 0.5f);
-            cardRect.sizeDelta = new Vector2(440f, 420f);
-            AddOutline(card, parchmentDark, 2f);
-
-            VerticalLayoutGroup layout = card.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(20, 20, 18, 18);
-            layout.spacing = 10f;
-            layout.childControlWidth = true;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = true;
-
-            _targetModalTitle = CreateText("Title", card.transform, "Select Target", 20f, inkSepia, TextAlignmentOptions.Left);
-            _targetModalTitle.fontStyle = FontStyles.Bold;
-            _targetModalTitle.gameObject.AddComponent<LayoutElement>().minHeight = 28f;
-
-            _targetModalSubtitle = CreateText("Subtitle", card.transform, "", 13f, parchmentDark, TextAlignmentOptions.Left);
-            _targetModalSubtitle.textWrappingMode = TextWrappingModes.Normal;
-            _targetModalSubtitle.gameObject.AddComponent<LayoutElement>().minHeight = 36f;
-
-            GameObject listGo = new GameObject("List", typeof(RectTransform));
-            listGo.transform.SetParent(card.transform, false);
-            _targetListContent = listGo.GetComponent<RectTransform>();
-            listGo.AddComponent<LayoutElement>().flexibleHeight = 1f;
-            VerticalLayoutGroup listLayout = listGo.AddComponent<VerticalLayoutGroup>();
-            listLayout.spacing = 8f;
-            listLayout.childControlWidth = true;
-            listLayout.childControlHeight = false;
-            listLayout.childForceExpandWidth = true;
-
-            Button cancelBtn = CreateButton("CancelTargetBtn", card.transform, "Cancel", parchmentDark, parchmentLight, 14f);
-            cancelBtn.gameObject.AddComponent<LayoutElement>().minHeight = 46f;
-            cancelBtn.onClick.AddListener(() => _targetModalRoot.SetActive(false));
-
-            _targetModalRoot.SetActive(false);
-        }
-
-        private void BuildPrivacyCurtain()
-        {
-            Color backdropDark = theme != null ? theme.BackdropDark : new Color32(0x22, 0x19, 0x12, 0xFF);
-            Color parchmentLight = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-            Color antiqueGold = theme != null ? theme.AntiqueGold : new Color32(0xD4, 0xA8, 0x43, 0xFF);
-            Color inkSepia = theme != null ? theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-
-            _privacyCurtainRoot = CreatePanel("PassAndPlayCurtain", _rootRect, new Color(backdropDark.r, backdropDark.g, backdropDark.b, 0.98f));
-            StretchFull(_privacyCurtainRoot.GetComponent<RectTransform>());
-
-            GameObject center = new GameObject("Center", typeof(RectTransform));
-            center.transform.SetParent(_privacyCurtainRoot.transform, false);
-            RectTransform rt = center.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0.5f, 0.5f);
-            rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(500f, 220f);
-
-            VerticalLayoutGroup layout = center.AddComponent<VerticalLayoutGroup>();
-            layout.spacing = 18f;
-            layout.childAlignment = TextAnchor.MiddleCenter;
-            layout.childControlWidth = true;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = true;
-
-            _privacyCurtainTitle = CreateText("CurtainTitle", center.transform, "Pass device to Player", 28f, parchmentLight, TextAlignmentOptions.Center);
-            _privacyCurtainTitle.fontStyle = FontStyles.Bold;
-            _privacyCurtainTitle.gameObject.AddComponent<LayoutElement>().minHeight = 44f;
-
-            TMP_Text hint = CreateText("CurtainHint", center.transform, "Secret Sumpa identity & Biyaya hand are hidden until you reveal.", 15f, antiqueGold, TextAlignmentOptions.Center);
-            hint.gameObject.AddComponent<LayoutElement>().minHeight = 28f;
-
-            _privacyRevealBtn = CreateButton("RevealTurnBtn", center.transform, "Reveal My Turn", antiqueGold, inkSepia, 18f);
-            _privacyRevealBtn.gameObject.AddComponent<LayoutElement>().minHeight = 56f;
-            _privacyRevealBtn.onClick.AddListener(() =>
-            {
-                if (_state != null)
-                {
-                    _revealedPassPlayPlayerId = _state.ActivePlayerId;
-                }
-                _privacyCurtainRoot.SetActive(false);
-            });
-
-            _privacyCurtainRoot.SetActive(false);
-        }
-
-        private void BuildGameOverOverlay()
-        {
-            Color parchmentLight = theme != null ? theme.ParchmentLight : new Color32(0xE7, 0xD4, 0xA8, 0xFF);
-            Color parchmentDark = theme != null ? theme.ParchmentDark : new Color32(0x8B, 0x6C, 0x3E, 0xFF);
-            Color antiqueGold = theme != null ? theme.AntiqueGold : new Color32(0xD4, 0xA8, 0x43, 0xFF);
-            Color inkSepia = theme != null ? theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-
-            _gameOverRoot = CreatePanel("GameOverOverlay", _rootRect, new Color(0f, 0f, 0f, 0.78f));
-            StretchFull(_gameOverRoot.GetComponent<RectTransform>());
-
-            GameObject card = CreatePanel("GameOverCard", _gameOverRoot.transform, parchmentLight);
-            RectTransform cardRect = card.GetComponent<RectTransform>();
-            cardRect.anchorMin = new Vector2(0.5f, 0.5f);
-            cardRect.anchorMax = new Vector2(0.5f, 0.5f);
-            cardRect.pivot = new Vector2(0.5f, 0.5f);
-            cardRect.sizeDelta = new Vector2(520f, 340f);
-            AddOutline(card, antiqueGold, 3f);
-
-            VerticalLayoutGroup layout = card.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(28, 28, 24, 24);
-            layout.spacing = 14f;
-            layout.childAlignment = TextAnchor.MiddleCenter;
-            layout.childControlWidth = true;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = true;
-
-            _gameOverHeadline = CreateText("Headline", card.transform, "VICTORY", 34f, antiqueGold, TextAlignmentOptions.Center);
-            _gameOverHeadline.fontStyle = FontStyles.Bold;
-            _gameOverHeadline.gameObject.AddComponent<LayoutElement>().minHeight = 46f;
-
-            _gameOverWinnerText = CreateText("Winner", card.transform, "", 22f, inkSepia, TextAlignmentOptions.Center);
-            _gameOverWinnerText.fontStyle = FontStyles.Bold;
-            _gameOverWinnerText.gameObject.AddComponent<LayoutElement>().minHeight = 32f;
-
-            _gameOverReasonText = CreateText("Reason", card.transform, "", 15f, parchmentDark, TextAlignmentOptions.Center);
-            _gameOverReasonText.textWrappingMode = TextWrappingModes.Normal;
-            _gameOverReasonText.gameObject.AddComponent<LayoutElement>().minHeight = 72f;
-
-            GameObject btnRow = new GameObject("Buttons", typeof(RectTransform));
-            btnRow.transform.SetParent(card.transform, false);
-            HorizontalLayoutGroup rowLayout = btnRow.AddComponent<HorizontalLayoutGroup>();
-            rowLayout.spacing = 14f;
-            rowLayout.childControlWidth = true;
-            rowLayout.childControlHeight = true;
-            rowLayout.childForceExpandWidth = true;
-            btnRow.AddComponent<LayoutElement>().minHeight = 50f;
-
-            _returnToHubBtn = CreateButton("ReturnToHubBtn", btnRow.transform, "Return to Hub", parchmentDark, parchmentLight, 16f);
-            _returnToHubBtn.onClick.AddListener(() => OnReturnToHubRequested?.Invoke());
-
-            _playAgainBtn = CreateButton("PlayAgainBtn", btnRow.transform, "Play Again", antiqueGold, inkSepia, 16f);
-            _playAgainBtn.onClick.AddListener(() =>
-            {
-                Dispatch(new GameCommand { Type = GameCommandType.RESTART_GAME });
-                OnPlayAgainRequested?.Invoke();
-            });
-
-            _gameOverRoot.SetActive(false);
-        }
-
-        private static void StretchFull(RectTransform rect)
-        {
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
-        }
-
-        private static GameObject CreatePanel(string name, Transform parent, Color color)
-        {
-            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image));
-            go.transform.SetParent(parent, false);
-            go.GetComponent<Image>().color = color;
-            return go;
-        }
-
-        private static void AddOutline(GameObject go, Color color, float thickness)
-        {
-            Outline outline = go.AddComponent<Outline>();
-            outline.effectColor = color;
-            outline.effectDistance = new Vector2(thickness, thickness);
-        }
-
-        private static TMP_Text CreateText(string name, Transform parent, string text, float size, Color color, TextAlignmentOptions align)
-        {
-            GameObject go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
-            go.transform.SetParent(parent, false);
-            TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
-            tmp.text = text;
-            tmp.fontSize = size;
-            tmp.color = color;
-            tmp.alignment = align;
-            tmp.raycastTarget = false;
-            return tmp;
-        }
-
-        private static Button CreateButton(string name, Transform parent, string label, Color bg, Color fg, float fontSize)
-        {
-            GameObject go = CreatePanel(name, parent, bg);
-            Button btn = go.AddComponent<Button>();
-            btn.targetGraphic = go.GetComponent<Image>();
-            TMP_Text txt = CreateText("Label", go.transform, label, fontSize, fg, TextAlignmentOptions.Center);
-            txt.fontStyle = FontStyles.Bold;
-            StretchFull(txt.GetComponent<RectTransform>());
-            return btn;
-        }
-
-        #endregion
     }
 }

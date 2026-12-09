@@ -1,0 +1,165 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../AthanasiaTheme.tss" />
+  <ui:Style src="MapEditor.uss" />
+
+  <ui:VisualElement name="map-editor-root" class="map-editor-root bp-desktop" picking-mode="Ignore">
+    <!-- TOP BAR -->
+    <ui:VisualElement name="top-bar" class="me-topbar" picking-mode="Position">
+      <ui:VisualElement class="me-topbar-left" picking-mode="Position">
+        <ui:VisualElement class="me-brand-badge">
+          <ui:Label text="▲" class="me-brand-glyph" />
+        </ui:VisualElement>
+        <ui:VisualElement class="me-brand-text">
+          <ui:Label text="ATHANASIA" class="me-brand-title font-serif" />
+          <ui:Label text="Map Editor" class="me-brand-sub font-mono" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <!-- Desktop 4-Stage Workflow -->
+      <ui:VisualElement name="desktop-stages" class="me-stages-nav" picking-mode="Position">
+        <ui:Button name="stage-build" text="1. Build Map" class="me-stage-btn me-stage-btn--active" />
+        <ui:Button name="stage-locations" text="2. Place Locations" class="me-stage-btn" />
+        <ui:Button name="stage-path" text="3. Create Path" class="me-stage-btn" />
+        <ui:Button name="stage-publish" text="4. Test &amp; Publish" class="me-stage-btn" />
+      </ui:VisualElement>
+
+      <!-- Mobile Condensed Stage Pill -->
+      <ui:Button name="mobile-stage-btn" text="1. Build Map ▾" class="me-mobile-stage-pill" />
+
+      <!-- Right Actions -->
+      <ui:VisualElement class="me-topbar-actions" picking-mode="Position">
+        <ui:Button name="btn-undo" text="Undo" class="me-icon-btn" />
+        <ui:Button name="btn-redo" text="Redo" class="me-icon-btn" />
+        <ui:Button name="btn-zoom-out" text="-" class="me-icon-btn me-desktop-only" />
+        <ui:Button name="btn-zoom-in" text="+" class="me-icon-btn me-desktop-only" />
+        <ui:Button name="btn-reset-view" text="Fit" class="me-icon-btn" />
+
+        <ui:VisualElement name="validation-pill" class="pill pill--jade me-validation-pill">
+          <ui:Label name="validation-pill-label" text="Ready" class="me-validation-pill-text" />
+        </ui:VisualElement>
+
+        <ui:Button name="btn-save-json" text="Save" class="me-action-btn me-desktop-only" />
+        <ui:Button name="btn-load-json" text="Load" class="me-action-btn me-desktop-only" />
+        <ui:Button name="btn-reset-canonical" text="Canonical" class="me-action-btn me-desktop-only" />
+        <ui:Button name="btn-play-map" text="Play Map" class="me-play-btn" />
+        <ui:Button name="btn-exit-hub" text="Exit" class="me-exit-btn" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <!-- MAIN BODY (Left Toolbar + Transparent Board Viewport + Right Inspector) -->
+    <ui:VisualElement name="editor-body" class="me-body" picking-mode="Ignore">
+      <!-- LEFT TOOLBAR (Desktop) -->
+      <ui:ScrollView name="left-toolbar" class="me-left-toolbar" picking-mode="Position">
+        <ui:Label text="TOOLS" class="me-section-label font-mono" />
+        <ui:VisualElement class="me-tool-grid">
+          <ui:Button name="tool-select" text="Select" class="me-tool-btn" />
+          <ui:Button name="tool-pan" text="Pan" class="me-tool-btn" />
+          <ui:Button name="tool-add-tri" text="Add ▲" class="me-tool-btn" />
+          <ui:Button name="tool-remove-tri" text="Del ▲" class="me-tool-btn" />
+          <ui:Button name="tool-paint" text="Paint" class="me-tool-btn me-tool-btn--active" />
+          <ui:Button name="tool-place-gate" text="Place Gate" class="me-tool-btn" />
+          <ui:Button name="tool-relocate-gate" text="Move Gate" class="me-tool-btn" />
+          <ui:Button name="tool-draw-path" text="Route" class="me-tool-btn" />
+          <ui:Button name="tool-erase-path" text="Erase Rt" class="me-tool-btn" />
+        </ui:VisualElement>
+
+        <ui:Label text="TERRAIN / REALM" class="me-section-label font-mono" />
+        <ui:VisualElement name="palette-terrain" class="me-palette-list">
+          <ui:Button name="realm-earth" text="Earth (Talvaris)" class="me-swatch-btn me-swatch--earth me-swatch-btn--active" />
+          <ui:Button name="realm-fire" text="Fire (Alabarya)" class="me-swatch-btn me-swatch--fire" />
+          <ui:Button name="realm-water" text="Water (Alonawon)" class="me-swatch-btn me-swatch--water" />
+          <ui:Button name="realm-air" text="Air (Himaraya)" class="me-swatch-btn me-swatch--air" />
+          <ui:Button name="realm-aether" text="Aether (Aetherya)" class="me-swatch-btn me-swatch--aether" />
+        </ui:VisualElement>
+
+        <ui:Label text="TILE TYPE" class="me-section-label font-mono" />
+        <ui:VisualElement name="palette-tile-type" class="me-tool-grid">
+          <ui:Button name="type-daan" text="Daan" class="me-type-btn me-type-btn--active" />
+          <ui:Button name="type-pagsubok" text="Pagsubok" class="me-type-btn" />
+          <ui:Button name="type-kapalaran" text="Kapalaran" class="me-type-btn" />
+          <ui:Button name="type-start" text="Start" class="me-type-btn" />
+          <ui:Button name="type-ordinary" text="Ordinary" class="me-type-btn" />
+          <ui:Button name="type-empty" text="Empty" class="me-type-btn" />
+        </ui:VisualElement>
+
+        <ui:Label text="ROUTE HELPERS" class="me-section-label font-mono" />
+        <ui:Button name="btn-auto-trace" text="Auto-Trace Path" class="me-action-btn me-full-width" />
+      </ui:ScrollView>
+
+      <!-- CENTER VIEWPORT (Transparent, picking-mode=Ignore so board receives clicks & pans) -->
+      <ui:VisualElement name="board-viewport" class="me-viewport" picking-mode="Ignore">
+        <ui:VisualElement name="status-toast" class="me-status-toast" picking-mode="Ignore">
+          <ui:Label name="status-toast-label" text="Ready" class="me-status-toast-text font-mono" picking-mode="Ignore" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <!-- RIGHT INSPECTOR (Desktop) -->
+      <ui:VisualElement name="right-inspector" class="me-right-inspector" picking-mode="Position">
+        <ui:VisualElement class="me-inspector-header">
+          <ui:Button name="btn-collapse-inspector" text="▸" class="me-collapse-btn" />
+          <ui:Button name="tab-insp-tile" text="Tile" class="me-insp-tab me-insp-tab--active" />
+          <ui:Button name="tab-insp-gates" text="Gates" class="me-insp-tab" />
+          <ui:Button name="tab-insp-aetherya" text="Aetherya" class="me-insp-tab" />
+          <ui:Button name="tab-insp-route" text="Route" class="me-insp-tab" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="inspector-body" class="me-inspector-body">
+          <ui:Label text="MAP NAME" class="me-section-label font-mono" />
+          <ui:TextField name="field-map-name" value="Canonical Journey" class="me-text-field" />
+
+          <ui:ScrollView name="inspector-content" class="me-inspector-scroll" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <!-- BOTTOM VALIDATION & ROUTE DRAWER (Desktop) -->
+    <ui:VisualElement name="bottom-drawer" class="me-bottom-drawer" picking-mode="Position">
+      <ui:VisualElement class="me-drawer-header">
+        <ui:VisualElement class="me-drawer-tabs">
+          <ui:Button name="tab-drawer-validation" text="Validation (0)" class="me-drawer-tab me-drawer-tab--active" />
+          <ui:Button name="tab-drawer-sequence" text="Route Sequence (0)" class="me-drawer-tab" />
+          <ui:Button name="tab-drawer-testwalk" text="Test Walk" class="me-drawer-tab" />
+        </ui:VisualElement>
+        <ui:Button name="btn-collapse-drawer" text="▾" class="me-collapse-btn" />
+      </ui:VisualElement>
+      <ui:ScrollView name="drawer-content" class="me-drawer-content" />
+    </ui:VisualElement>
+
+    <!-- MOBILE BOTTOM BAR (.bp-mobile only) -->
+    <ui:VisualElement name="mobile-bottom-bar" class="me-mobile-bar" picking-mode="Position">
+      <ui:Button name="mob-tab-tools" text="Tools" class="me-mob-btn" />
+      <ui:Button name="mob-tab-paint" text="Paint" class="me-mob-btn" />
+      <ui:Button name="mob-tab-inspect" text="Inspect" class="me-mob-btn" />
+      <ui:Button name="mob-tab-validation" text="Valid" class="me-mob-btn" />
+      <ui:Button name="mob-tab-files" text="Files" class="me-mob-btn" />
+    </ui:VisualElement>
+
+    <!-- MOBILE SLIDE-UP SHEET -->
+    <ui:VisualElement name="mobile-sheet-backdrop" class="me-sheet-backdrop" picking-mode="Position" />
+    <ui:VisualElement name="mobile-sheet" class="me-mobile-sheet" picking-mode="Position">
+      <ui:VisualElement class="me-sheet-header">
+        <ui:Label name="mobile-sheet-title" text="Tools" class="me-sheet-title font-serif" />
+        <ui:Button name="btn-close-mobile-sheet" text="✕" class="me-collapse-btn" />
+      </ui:VisualElement>
+      <ui:ScrollView name="mobile-sheet-content" class="me-sheet-scroll" />
+    </ui:VisualElement>
+
+    <!-- SAVE / LOAD JSON MODAL -->
+    <ui:VisualElement name="file-modal-backdrop" class="me-modal-backdrop" picking-mode="Position">
+      <ui:VisualElement name="file-modal" class="me-file-modal tabletop-card" picking-mode="Position">
+        <ui:VisualElement class="me-modal-header">
+          <ui:Label text="Map JSON Storage (persistentDataPath/Maps)" class="me-modal-title font-serif" />
+          <ui:Button name="btn-close-file-modal" text="✕" class="me-collapse-btn" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="me-modal-save-row">
+          <ui:TextField name="field-save-name" value="custom_map" class="me-text-field me-save-input" />
+          <ui:Button name="btn-confirm-save" text="Save JSON" class="btn-brass me-save-confirm-btn" />
+        </ui:VisualElement>
+
+        <ui:Label text="SAVED MAPS" class="me-section-label font-mono" />
+        <ui:ScrollView name="saved-maps-list" class="me-saved-maps-list" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

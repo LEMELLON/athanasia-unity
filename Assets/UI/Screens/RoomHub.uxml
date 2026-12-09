@@ -1,0 +1,344 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../AthanasiaTheme.tss" />
+  <ui:Style src="RoomHub.uss" />
+
+  <ui:VisualElement name="room-hub-root" class="hub-root tabletop-surface">
+    <!-- Editorial Masthead Header -->
+    <ui:VisualElement name="hub-header" class="hub-header">
+      <ui:VisualElement class="hub-header-inner">
+        <!-- Left Brand -->
+        <ui:VisualElement class="hub-brand">
+          <ui:VisualElement class="hub-logo-box tabletop-card">
+            <ui:Label text="A" class="hub-logo-letter font-serif" picking-mode="Ignore" />
+          </ui:VisualElement>
+          <ui:VisualElement class="hub-brand-text">
+            <ui:VisualElement class="hub-title-row">
+              <ui:Label text="ATHANASIA" class="hub-title font-serif" />
+              <ui:VisualElement class="pill hub-badge">
+                <ui:Label text="GAME HUB" class="hub-badge-text" picking-mode="Ignore" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="Tabletop race, deduction, and sanctuary challenges." class="hub-subtitle text-ash" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Right User Profile & Controls -->
+        <ui:VisualElement class="hub-user-card tabletop-card">
+          <ui:VisualElement class="hub-user-info">
+            <ui:VisualElement name="hub-user-emblem-box" class="hub-emblem-box">
+              <ui:VisualElement name="hub-user-emblem-icon" class="icon-20" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hub-user-labels">
+              <ui:Label name="hub-user-name" text="Datu Ligaya" class="hub-user-name" />
+              <ui:Label name="hub-user-title" text="Pinuno ng Pamayanan" class="hub-user-title text-brass" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+
+          <ui:VisualElement class="hub-user-actions">
+            <ui:Button name="hub-sfx-btn" class="btn-icon hub-action-btn">
+              <ui:VisualElement name="hub-sfx-icon" class="icon-16" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="hub-edit-hero-btn" class="btn-icon hub-action-btn">
+              <ui:VisualElement name="hub-edit-hero-icon" class="icon-16" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="hub-map-editor-btn" class="btn-stone hub-map-editor-btn">
+              <ui:VisualElement name="hub-map-editor-icon" class="icon-16 hub-map-editor-icon" picking-mode="Ignore" />
+              <ui:Label text="Map Editor" class="hub-map-editor-label desktop-only" picking-mode="Ignore" />
+            </ui:Button>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <!-- Status Banner -->
+    <ui:VisualElement name="hub-status-banner" class="hub-status-banner">
+      <ui:Label name="hub-status-text" text="" class="hub-status-text" />
+    </ui:VisualElement>
+
+    <!-- Main Scrollable Hub Content -->
+    <ui:ScrollView name="hub-scroll" mode="Vertical" class="hub-scroll">
+      <ui:VisualElement class="hub-main">
+        <!-- Play Paths Row -->
+        <ui:VisualElement class="hub-paths-row">
+          <!-- Path 1: Host Match -->
+          <ui:VisualElement class="hub-path-card hub-path-host tabletop-card">
+            <ui:VisualElement class="hub-topbar hub-topbar--brass" picking-mode="Ignore" />
+            <ui:VisualElement class="hub-card-body">
+              <ui:VisualElement class="hub-card-head">
+                <ui:VisualElement class="hub-card-icon-box hub-card-icon-box--brass">
+                  <ui:VisualElement name="hub-host-icon" class="icon-20" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hub-card-head-text">
+                  <ui:Label text="Host Match" class="hub-card-title font-serif" />
+                  <ui:Label text="Up to 7 players • Online or Pass-and-Play" class="hub-card-sub text-ash" />
+                </ui:VisualElement>
+              </ui:VisualElement>
+              <ui:VisualElement class="divider-h hub-card-divider" />
+              <ui:Label text="Host a match as a Player or Dedicated Game Master, configure rules, and invite friends." class="hub-card-desc text-ash" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="hub-card-actions">
+              <ui:Button name="hub-open-create-btn" class="btn-brass hub-full-btn">
+                <ui:VisualElement name="hub-create-btn-icon" class="icon-16 hub-btn-icon" picking-mode="Ignore" />
+                <ui:Label text="CREATE ROOM" class="hub-btn-label-dark" picking-mode="Ignore" />
+              </ui:Button>
+              <ui:Button name="hub-pass-play-btn" class="btn-stone hub-full-btn hub-secondary-btn">
+                <ui:VisualElement name="hub-pass-play-icon" class="icon-16 hub-btn-icon" picking-mode="Ignore" />
+                <ui:Label text="Pass-and-Play Table" class="hub-btn-label-light" picking-mode="Ignore" />
+              </ui:Button>
+            </ui:VisualElement>
+          </ui:VisualElement>
+
+          <!-- Path 2: Join / Rejoin Match -->
+          <ui:VisualElement class="hub-path-card hub-path-join tabletop-card">
+            <ui:VisualElement class="hub-topbar hub-topbar--jade" picking-mode="Ignore" />
+            <ui:VisualElement class="hub-card-body">
+              <ui:VisualElement class="hub-card-head">
+                <ui:VisualElement class="hub-card-icon-box hub-card-icon-box--jade">
+                  <ui:VisualElement name="hub-join-icon" class="icon-20" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hub-card-head-text">
+                  <ui:Label text="Join Match" class="hub-card-title font-serif" />
+                  <ui:Label text="Online WebSocket, local code, or seat rejoin" class="hub-card-sub text-ash" />
+                </ui:VisualElement>
+              </ui:VisualElement>
+
+              <!-- 3-Tab Mode Selector -->
+              <ui:VisualElement class="hub-tab-bar inner-card">
+                <ui:Button name="hub-tab-online" class="hub-tab-btn hub-tab-btn--active">
+                  <ui:Label text="Online WS" class="hub-tab-label" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="hub-tab-local" class="hub-tab-btn">
+                  <ui:Label text="Local Code" class="hub-tab-label" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="hub-tab-rejoin" class="hub-tab-btn">
+                  <ui:Label text="Rejoin Seat" class="hub-tab-label" picking-mode="Ignore" />
+                </ui:Button>
+              </ui:VisualElement>
+
+              <!-- Server URL (Online WS & Rejoin) -->
+              <ui:VisualElement name="hub-ws-url-group" class="hub-field-group">
+                <ui:Label text="Server WebSocket / HTTP URL" class="hub-field-label text-ash" />
+                <ui:TextField name="hub-ws-url-input" value="http://localhost:3000" class="athanasia-input hub-ws-input" />
+              </ui:VisualElement>
+
+              <!-- Room Code + Optional Rejoin ID -->
+              <ui:VisualElement class="hub-code-row">
+                <ui:TextField name="hub-room-code-input" max-length="8" class="athanasia-input hub-code-input" />
+                <ui:TextField name="hub-rejoin-code-input" max-length="10" class="athanasia-input hub-rejoin-input" />
+              </ui:VisualElement>
+
+              <ui:Label name="hub-join-hint" text="Enter Room Code (e.g. DIWA82) to connect." class="hub-join-hint text-ash" />
+              <ui:Label name="hub-join-error" text="" class="hub-join-error text-terracotta" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="hub-card-actions">
+              <ui:Button name="hub-join-submit-btn" class="btn-jade hub-full-btn">
+                <ui:VisualElement name="hub-join-submit-icon" class="icon-16 hub-btn-icon" picking-mode="Ignore" />
+                <ui:Label name="hub-join-submit-label" text="JOIN ONLINE ROOM" class="hub-btn-label-light" picking-mode="Ignore" />
+              </ui:Button>
+            </ui:VisualElement>
+          </ui:VisualElement>
+
+          <!-- Path 3: Quick Solo -->
+          <ui:VisualElement class="hub-path-card hub-path-solo tabletop-card">
+            <ui:VisualElement class="hub-topbar hub-topbar--ash" picking-mode="Ignore" />
+            <ui:VisualElement class="hub-card-body">
+              <ui:VisualElement class="hub-card-head">
+                <ui:VisualElement class="hub-card-icon-box">
+                  <ui:VisualElement name="hub-solo-icon" class="icon-20" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hub-card-head-text">
+                  <ui:Label text="Quick Solo" class="hub-card-title font-serif" />
+                  <ui:Label text="Offline • 3 Companion Bots" class="hub-card-sub text-ash" />
+                </ui:VisualElement>
+              </ui:VisualElement>
+              <ui:VisualElement class="divider-h hub-card-divider" />
+              <ui:Label text="Launch immediately on the canonical map against 3 Companion Bots. Works 100% offline." class="hub-card-desc text-ash" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="hub-card-actions">
+              <ui:Button name="hub-quick-play-btn" class="btn-stone hub-full-btn hub-solo-btn">
+                <ui:VisualElement name="hub-quick-play-icon" class="icon-16 hub-btn-icon" picking-mode="Ignore" />
+                <ui:Label text="START SOLO VS BOTS" class="hub-btn-label-brass" picking-mode="Ignore" />
+              </ui:Button>
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Recent Rooms Archive -->
+        <ui:VisualElement class="hub-recent-card tabletop-card">
+          <ui:VisualElement class="hub-recent-head">
+            <ui:VisualElement class="hub-recent-title-wrap">
+              <ui:VisualElement name="hub-recent-icon" class="icon-16 hub-recent-icon" picking-mode="Ignore" />
+              <ui:Label name="hub-recent-title" text="Recent Rooms (0)" class="hub-recent-title font-serif" />
+            </ui:VisualElement>
+            <ui:Button name="hub-refresh-rooms-btn" class="btn-icon hub-action-btn">
+              <ui:VisualElement name="hub-refresh-icon" class="icon-16" picking-mode="Ignore" />
+            </ui:Button>
+          </ui:VisualElement>
+
+          <ui:Label name="hub-recent-empty" text="No saved rooms on this device yet. Host, Join, or start Quick Solo above." class="hub-recent-empty inner-card text-ash" />
+          <ui:VisualElement name="hub-recent-list" class="hub-recent-list" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:ScrollView>
+
+    <!-- CreateRoomModal Overlay (Hidden by default) -->
+    <ui:VisualElement name="create-room-modal-backdrop" class="modal-backdrop hub-modal-backdrop">
+      <ui:VisualElement name="create-room-modal-card" class="modal-card hub-modal-card">
+        <!-- Modal Header -->
+        <ui:VisualElement class="hub-modal-header">
+          <ui:VisualElement class="hub-modal-head-left">
+            <ui:VisualElement class="hub-card-icon-box hub-card-icon-box--brass">
+              <ui:VisualElement name="crm-compass-icon" class="icon-20" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hub-modal-head-text">
+              <ui:Label text="Create Room" class="hub-modal-title font-serif" />
+              <ui:Label text="Set your room name, server, host role, and board map." class="hub-modal-sub text-ash" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+          <ui:Button name="crm-close-btn" class="btn-icon hub-action-btn">
+            <ui:VisualElement name="crm-close-icon" class="icon-16" picking-mode="Ignore" />
+          </ui:Button>
+        </ui:VisualElement>
+
+        <!-- Modal Scrollable Body -->
+        <ui:ScrollView mode="Vertical" class="hub-modal-scroll">
+          <ui:VisualElement class="hub-modal-body">
+            <!-- Room Name -->
+            <ui:VisualElement class="crm-section">
+              <ui:Label text="Room Name" class="crm-label" />
+              <ui:TextField name="crm-room-name-input" max-length="32" value="Datu Ligaya's Match" class="athanasia-input" />
+            </ui:VisualElement>
+
+            <!-- Server URL -->
+            <ui:VisualElement class="crm-section">
+              <ui:Label text="Online Server URL" class="crm-label" />
+              <ui:TextField name="crm-ws-url-input" value="http://localhost:3000" class="athanasia-input" />
+            </ui:VisualElement>
+
+            <!-- Host Role -->
+            <ui:VisualElement class="crm-section">
+              <ui:Label text="Host Role" class="crm-label" />
+              <ui:VisualElement class="crm-role-row">
+                <ui:Button name="crm-role-player-btn" class="crm-choice-card crm-choice-card--selected">
+                  <ui:VisualElement class="crm-choice-head" picking-mode="Ignore">
+                    <ui:VisualElement class="crm-choice-title-row" picking-mode="Ignore">
+                      <ui:VisualElement name="crm-role-player-icon" class="icon-16 crm-choice-icon" picking-mode="Ignore" />
+                      <ui:Label text="Playing Host" class="crm-choice-title font-serif" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="crm-role-player-check" class="crm-check-dot" picking-mode="Ignore" />
+                  </ui:VisualElement>
+                  <ui:Label text="Join the board as a player (Anino or Aninag). Admin tools stay spoiler-free." class="crm-choice-desc text-ash" picking-mode="Ignore" />
+                </ui:Button>
+
+                <ui:Button name="crm-role-gm-btn" class="crm-choice-card">
+                  <ui:VisualElement class="crm-choice-head" picking-mode="Ignore">
+                    <ui:VisualElement class="crm-choice-title-row" picking-mode="Ignore">
+                      <ui:VisualElement name="crm-role-gm-icon" class="icon-16 crm-choice-icon" picking-mode="Ignore" />
+                      <ui:Label text="Dedicated GM" class="crm-choice-title font-serif" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="crm-role-gm-check" class="crm-check-dot" picking-mode="Ignore" />
+                  </ui:VisualElement>
+                  <ui:Label text="Referee the match without a pawn, managing timers and secret verdicts." class="crm-choice-desc text-ash" picking-mode="Ignore" />
+                </ui:Button>
+              </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Board Map Source -->
+            <ui:VisualElement class="crm-section">
+              <ui:Label text="Board Map" class="crm-label" />
+              <ui:VisualElement class="crm-role-row">
+                <ui:Button name="crm-map-canonical-btn" class="crm-choice-card crm-choice-card--selected">
+                  <ui:VisualElement class="crm-choice-head" picking-mode="Ignore">
+                    <ui:VisualElement class="crm-choice-title-row" picking-mode="Ignore">
+                      <ui:VisualElement name="crm-map-canonical-icon" class="icon-16 crm-choice-icon" picking-mode="Ignore" />
+                      <ui:Label text="Canonical Journey" class="crm-choice-title font-serif" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="crm-map-canonical-check" class="crm-check-dot" picking-mode="Ignore" />
+                  </ui:VisualElement>
+                  <ui:Label text="Official 4-realm pilgrimage to Aetherya." class="crm-choice-desc text-ash" picking-mode="Ignore" />
+                </ui:Button>
+
+                <ui:Button name="crm-map-saved-btn" class="crm-choice-card">
+                  <ui:VisualElement class="crm-choice-head" picking-mode="Ignore">
+                    <ui:VisualElement class="crm-choice-title-row" picking-mode="Ignore">
+                      <ui:VisualElement name="crm-map-saved-icon" class="icon-16 crm-choice-icon" picking-mode="Ignore" />
+                      <ui:Label name="crm-map-saved-title" text="Saved Custom Map" class="crm-choice-title font-serif" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="crm-map-saved-check" class="crm-check-dot" picking-mode="Ignore" />
+                  </ui:VisualElement>
+                  <ui:Label name="crm-map-saved-desc" text="Use a custom map saved from the Map Editor." class="crm-choice-desc text-ash" picking-mode="Ignore" />
+                </ui:Button>
+              </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Advanced Host Options Collapsible -->
+            <ui:VisualElement class="crm-section">
+              <ui:Button name="crm-advanced-toggle-btn" class="btn-stone crm-advanced-toggle">
+                <ui:VisualElement class="crm-advanced-left" picking-mode="Ignore">
+                  <ui:VisualElement name="crm-advanced-icon" class="icon-16 crm-choice-icon" picking-mode="Ignore" />
+                  <ui:Label text="Match Rules &amp; Timers (Advanced)" class="crm-advanced-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="crm-advanced-chevron" class="icon-16" picking-mode="Ignore" />
+              </ui:Button>
+
+              <ui:VisualElement name="crm-advanced-panel" class="crm-advanced-panel inner-card">
+                <ui:VisualElement class="crm-stepper-row">
+                  <ui:Label text="Match Clock (min)" class="crm-stepper-label" />
+                  <ui:VisualElement class="crm-stepper-controls">
+                    <ui:Button name="crm-clock-minus" class="btn-icon crm-step-btn"><ui:Label text="-" class="crm-step-txt" picking-mode="Ignore" /></ui:Button>
+                    <ui:Label name="crm-clock-val" text="30" class="crm-step-val font-mono" />
+                    <ui:Button name="crm-clock-plus" class="btn-icon crm-step-btn"><ui:Label text="+" class="crm-step-txt" picking-mode="Ignore" /></ui:Button>
+                  </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="crm-stepper-row">
+                  <ui:Label text="Pahiwatig Timer (s)" class="crm-stepper-label" />
+                  <ui:VisualElement class="crm-stepper-controls">
+                    <ui:Button name="crm-pahiwatig-minus" class="btn-icon crm-step-btn"><ui:Label text="-" class="crm-step-txt" picking-mode="Ignore" /></ui:Button>
+                    <ui:Label name="crm-pahiwatig-val" text="45" class="crm-step-val font-mono" />
+                    <ui:Button name="crm-pahiwatig-plus" class="btn-icon crm-step-btn"><ui:Label text="+" class="crm-step-txt" picking-mode="Ignore" /></ui:Button>
+                  </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="crm-stepper-row">
+                  <ui:Label text="Pagsubok Timer (s)" class="crm-stepper-label" />
+                  <ui:VisualElement class="crm-stepper-controls">
+                    <ui:Button name="crm-pagsubok-minus" class="btn-icon crm-step-btn"><ui:Label text="-" class="crm-step-txt" picking-mode="Ignore" /></ui:Button>
+                    <ui:Label name="crm-pagsubok-val" text="30" class="crm-step-val font-mono" />
+                    <ui:Button name="crm-pagsubok-plus" class="btn-icon crm-step-btn"><ui:Label text="+" class="crm-step-txt" picking-mode="Ignore" /></ui:Button>
+                  </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="crm-stepper-row">
+                  <ui:Label text="Biyaya Limit / Turn" class="crm-stepper-label" />
+                  <ui:VisualElement class="crm-stepper-controls">
+                    <ui:Button name="crm-biyaya-minus" class="btn-icon crm-step-btn"><ui:Label text="-" class="crm-step-txt" picking-mode="Ignore" /></ui:Button>
+                    <ui:Label name="crm-biyaya-val" text="1" class="crm-step-val font-mono" />
+                    <ui:Button name="crm-biyaya-plus" class="btn-icon crm-step-btn"><ui:Label text="+" class="crm-step-txt" picking-mode="Ignore" /></ui:Button>
+                  </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:Toggle name="crm-lock-huli-toggle" label="Lock HULI until Gate 1" class="crm-toggle" />
+                <ui:Toggle name="crm-wrong-huli-toggle" label="Wrong HULI reveals role" class="crm-toggle" />
+                <ui:Toggle name="crm-autobot-toggle" label="Auto Bot Turns" value="true" class="crm-toggle" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:ScrollView>
+
+        <!-- Modal Footer -->
+        <ui:VisualElement class="hub-modal-footer">
+          <ui:Button name="crm-cancel-btn" class="btn-stone crm-footer-cancel">
+            <ui:Label text="Cancel" class="hub-btn-label-light" picking-mode="Ignore" />
+          </ui:Button>
+          <ui:Button name="crm-submit-btn" class="btn-brass crm-footer-submit">
+            <ui:Label text="CREATE &amp; ENTER LOBBY" class="hub-btn-label-dark" picking-mode="Ignore" />
+          </ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

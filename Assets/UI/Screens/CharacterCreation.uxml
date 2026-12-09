@@ -1,0 +1,76 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../AthanasiaTheme.tss" />
+  <ui:Style src="CharacterCreation.uss" />
+
+  <ui:VisualElement name="character-creation-root" class="cc-root tabletop-surface">
+    <ui:VisualElement name="cc-card" class="cc-card tabletop-card">
+      <!-- Sticky Folio Header -->
+      <ui:VisualElement name="cc-header" class="cc-header">
+        <ui:VisualElement class="cc-badge-row">
+          <ui:VisualElement class="pill cc-onboarding-pill">
+            <ui:VisualElement name="cc-compass-icon" class="icon-16 cc-pill-icon" picking-mode="Ignore" />
+            <ui:Label text="ONBOARDING" class="cc-pill-text" picking-mode="Ignore" />
+          </ui:VisualElement>
+
+          <ui:VisualElement name="cc-invite-banner" class="pill cc-invite-pill">
+            <ui:Label name="cc-invite-text" text="Match Invite Detected" class="cc-invite-text" picking-mode="Ignore" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Label text="ATHANASIA: Ang Hiwaga ng Diwa" class="cc-title font-serif" />
+        <ui:Label name="cc-subtitle" text="Forge your hero identity before entering the Game Hub." class="cc-subtitle text-ash" />
+      </ui:VisualElement>
+
+      <!-- Scrollable Body -->
+      <ui:ScrollView name="cc-scroll" mode="Vertical" class="cc-scroll">
+        <ui:VisualElement class="cc-body">
+          <!-- 1. Adventurer Name -->
+          <ui:VisualElement class="cc-section">
+            <ui:Label text="Adventurer Name" class="cc-section-label" />
+            <ui:VisualElement class="cc-name-row">
+              <ui:TextField name="cc-name-input" max-length="24" value="Datu Ligaya" class="athanasia-input cc-name-input" />
+              <ui:Button name="cc-randomize-btn" class="btn-stone cc-randomize-btn">
+                <ui:VisualElement name="cc-randomize-icon" class="icon-16 cc-btn-icon" picking-mode="Ignore" />
+                <ui:Label text="Randomize" class="cc-randomize-label desktop-only" picking-mode="Ignore" />
+              </ui:Button>
+            </ui:VisualElement>
+          </ui:VisualElement>
+
+          <!-- 2. Hero Class Selection or Custom Portrait -->
+          <ui:VisualElement class="cc-section">
+            <ui:VisualElement class="cc-class-header">
+              <ui:Label text="Choose Hero Class" class="cc-section-label cc-class-title" />
+              <ui:Button name="cc-toggle-custom-btn" class="btn-stone cc-toggle-custom-btn">
+                <ui:VisualElement name="cc-toggle-custom-icon" class="icon-16 cc-btn-icon" picking-mode="Ignore" />
+                <ui:Label name="cc-toggle-custom-label" text="Upload Portrait" class="cc-toggle-custom-label" picking-mode="Ignore" />
+              </ui:Button>
+            </ui:VisualElement>
+
+            <!-- Hero Class Grid (Populated by CharacterCreationController) -->
+            <ui:VisualElement name="cc-avatar-grid" class="cc-avatar-grid" />
+
+            <!-- Custom Portrait Panel (Hidden by default) -->
+            <ui:VisualElement name="cc-custom-panel" class="cc-custom-panel inner-card">
+              <ui:VisualElement name="cc-custom-preview" class="cc-custom-preview">
+                <ui:VisualElement name="cc-custom-preview-icon" class="icon-24" picking-mode="Ignore" />
+              </ui:VisualElement>
+              <ui:VisualElement class="cc-custom-fields">
+                <ui:Label text="Custom Portrait URL" class="cc-custom-heading" />
+                <ui:TextField name="cc-custom-url-input" class="athanasia-input cc-custom-url-input" />
+                <ui:Label text="Enter an image URL or switch back to Hero Classes to use a Filipino mythology emblem." class="cc-custom-hint text-ash" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:ScrollView>
+
+      <!-- Sticky Submit Footer -->
+      <ui:VisualElement name="cc-footer" class="cc-footer">
+        <ui:Button name="cc-submit-btn" class="btn-brass cc-submit-btn">
+          <ui:Label name="cc-submit-label" text="ENTER GAME HUB" class="cc-submit-label" picking-mode="Ignore" />
+          <ui:VisualElement name="cc-submit-icon" class="icon-16 cc-submit-icon" picking-mode="Ignore" />
+        </ui:Button>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

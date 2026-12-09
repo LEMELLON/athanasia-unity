@@ -1,0 +1,40 @@
+/* ATHANASIA Design Tokens — 1:1 with athanasia-demo-app-v2/src/index.css */
+
+:root {
+  --color-basalt: #141210;
+  --color-surface: #1C1917;
+  --color-surface-selected: #251F17;
+  --color-surface-hover: #211D19;
+  --color-stone: #2E2924;
+  --color-stone-soft: rgba(46, 41, 36, 0.75);
+  --color-parchment: #F4EDE1;
+  --color-ash: #A89F91;
+  --color-ash-muted: rgba(168, 159, 145, 0.65);
+
+  --color-brass: #C8923A;
+  --color-brass-hover: #D6A049;
+  --color-brass-soft: rgba(200, 146, 58, 0.14);
+  --color-brass-border: rgba(200, 146, 58, 0.55);
+
+  --color-terracotta: #B84A32;
+  --color-terracotta-hover: #C9563D;
+  --color-terracotta-soft: rgba(184, 74, 50, 0.16);
+  --color-terracotta-border: rgba(184, 74, 50, 0.55);
+
+  --color-jade: #2F7A5B;
+  --color-jade-hover: #3B8F6C;
+  --color-jade-soft: rgba(47, 122, 91, 0.15);
+  --color-jade-border: rgba(47, 122, 91, 0.55);
+
+  --color-water: #3A6F8F;
+  --color-air: #7D6396;
+
+  --font-serif: url("project://database/Assets/UI/Fonts/Newsreader-Regular_SDF.asset");
+  --font-sans: url("project://database/Assets/UI/Fonts/PlusJakartaSans-Regular_SDF.asset");
+  --font-mono: url("project://database/Assets/UI/Fonts/JetBrainsMono-Regular_SDF.asset");
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+}

@@ -5,31 +5,28 @@ using Athanasia.Audio;
 using Athanasia.Core.Data;
 using Athanasia.Core.Models;
 using Athanasia.Theme;
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace Athanasia.Board
 {
     /// <summary>
     /// Represents a player's tabletop token on the board with seat-colored medallion,
-    /// hero initial badge, multi-pawn space clustering, hop-by-hop movement animation,
-    /// and targetable ring for PALIT_ANYO / HATAK / HULI / HAUNT selection.
+    /// procedural hero initial/crest sprite (zero TMPro), shared material for SRP Batcher,
+    /// multi-pawn space clustering, hop-by-hop movement animation, and targetable ring.
     /// </summary>
-    [RequireComponent(typeof(CircleCollider2D))]
-    public class PlayerPawnView : MonoBehaviour, IPointerClickHandler
+    public class PlayerPawnView : MonoBehaviour
     {
         private const string UrpSpriteUnlitShader = "Universal Render Pipeline/2D/Sprite-Unlit-Default";
 
+        private static Material _sharedPawnMaterial;
         private static Sprite _sharedDiscSprite;
         private static Sprite _sharedRingSprite;
+        private static readonly Dictionary<char, Sprite> _glyphSprites = new Dictionary<char, Sprite>();
 
         private SpriteRenderer _discRenderer;
         private SpriteRenderer _rimRenderer;
         private SpriteRenderer _targetRingRenderer;
-        private TextMeshPro _initialText;
-        private CircleCollider2D _collider;
-        private Material _ownedMaterial;
+        private SpriteRenderer _initialRenderer;
 
         private PlayerState _player;
         private AthanasiaThemeSO _theme;
@@ -73,15 +70,6 @@ namespace Athanasia.Board
             }
         }
 
-        private void OnDestroy()
-        {
-            if (_ownedMaterial != null)
-            {
-                Destroy(_ownedMaterial);
-                _ownedMaterial = null;
-            }
-        }
-
         public void Initialize(PlayerState player, AthanasiaThemeSO theme = null, TabletopAudioController audioController = null)
         {
             _player = player ?? throw new ArgumentNullException(nameof(player));
@@ -101,17 +89,31 @@ namespace Athanasia.Board
 
             EnsureVisuals();
 
-            Color seatColor = AthanasiaThemeSO.ParseHex(_player.Color, new Color32(0xD4, 0xA8, 0x43, 0xFF));
+            Color seatColor = AthanasiaThemeSO.ParseHex(_player.Color, new Color32(0xC8, 0x92, 0x3A, 0xFF));
+            bool disconnected = _player.ConnectionStatus == PlayerConnectionStatus.disconnected ||
+                                _player.ConnectionStatus == PlayerConnectionStatus.left;
+
             if (_player.IsEliminated == true)
             {
                 seatColor = Color.Lerp(seatColor, Color.gray, 0.65f);
                 seatColor.a = 0.55f;
             }
+            else if (disconnected)
+            {
+                seatColor.a = 0.55f;
+            }
 
             _discRenderer.color = seatColor;
-            _rimRenderer.color = _theme != null ? _theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
-            _initialText.text = ResolveHeroInitial(_player);
-            _initialText.color = Color.white;
+            _rimRenderer.color = _isActiveTurn
+                ? (_theme != null ? _theme.Brass : new Color32(0xC8, 0x92, 0x3A, 0xFF))
+                : (disconnected
+                    ? (_theme != null ? _theme.Terracotta : new Color32(0xB8, 0x4A, 0x32, 0xFF))
+                    : (_theme != null ? _theme.ParchmentInk : new Color32(0xF4, 0xED, 0xE1, 0xFF)));
+
+            string initialStr = ResolveHeroInitial(_player);
+            char glyphChar = string.IsNullOrEmpty(initialStr) ? '?' : char.ToUpperInvariant(initialStr[0]);
+            _initialRenderer.sprite = GetOrCreateGlyphSprite(glyphChar);
+            _initialRenderer.color = _theme != null ? _theme.ParchmentInk : new Color32(0xF4, 0xED, 0xE1, 0xFF);
         }
 
         public void SetActiveTurn(bool isActive)
@@ -124,8 +126,8 @@ namespace Athanasia.Board
 
             if (_rimRenderer != null)
             {
-                Color gold = _theme != null ? _theme.AntiqueGold : new Color32(0xD4, 0xA8, 0x43, 0xFF);
-                Color ink = _theme != null ? _theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
+                Color gold = _theme != null ? _theme.Brass : new Color32(0xC8, 0x92, 0x3A, 0xFF);
+                Color ink = _theme != null ? _theme.ParchmentInk : new Color32(0xF4, 0xED, 0xE1, 0xFF);
                 _rimRenderer.color = isActive ? gold : ink;
                 _rimRenderer.transform.localScale = isActive ? new Vector3(0.36f, 0.36f, 1f) : new Vector3(0.33f, 0.33f, 1f);
             }
@@ -138,7 +140,7 @@ namespace Athanasia.Board
             _targetRingRenderer.enabled = targetable;
             if (targetable)
             {
-                Color c = ringColor ?? (_theme != null ? _theme.AntiqueGold : new Color32(0xD4, 0xA8, 0x43, 0xFF));
+                Color c = ringColor ?? (_theme != null ? _theme.Brass : new Color32(0xC8, 0x92, 0x3A, 0xFF));
                 _targetRingRenderer.color = c;
             }
         }
@@ -173,13 +175,8 @@ namespace Athanasia.Board
             _moveCoroutine = StartCoroutine(HopPathRoutine(worldWaypoints, _restingLocalPos, onComplete));
         }
 
-        public void OnPointerClick(PointerEventData eventData)
+        public void NotifyClicked()
         {
-            if (eventData != null && eventData.button != PointerEventData.InputButton.Left)
-            {
-                return;
-            }
-
             OnPawnClicked?.Invoke(this);
         }
 
@@ -231,7 +228,7 @@ namespace Athanasia.Board
                 return Vector3.zero;
             }
 
-            float radius = totalAtSpace <= 3 ? 0.13f : 0.17f;
+            float radius = totalAtSpace <= 3 ? 0.14f : 0.18f;
             float angle = (Mathf.PI * 2f * slotIndex) / totalAtSpace + Mathf.PI * 0.25f;
             return new Vector3(Mathf.Cos(angle) * radius, Mathf.Sin(angle) * radius, 0f);
         }
@@ -259,17 +256,11 @@ namespace Athanasia.Board
 
         private void EnsureVisuals()
         {
-            if (_collider == null)
-            {
-                _collider = GetComponent<CircleCollider2D>();
-                _collider.radius = 0.20f;
-            }
-
-            if (_ownedMaterial == null)
+            if (_sharedPawnMaterial == null)
             {
                 Shader shader = Shader.Find(UrpSpriteUnlitShader);
                 if (shader == null) shader = Shader.Find("Sprites/Default");
-                _ownedMaterial = new Material(shader);
+                _sharedPawnMaterial = new Material(shader) { name = "SharedPawnSpriteMat" };
             }
 
             if (_targetRingRenderer == null)
@@ -288,21 +279,10 @@ namespace Athanasia.Board
                 _discRenderer = CreateChildSprite("Disc", 10, GetOrCreateDiscSprite(), 0.28f);
             }
 
-            if (_initialText == null)
+            if (_initialRenderer == null)
             {
-                Transform child = transform.Find("HeroInitial");
-                GameObject textGo = child != null ? child.gameObject : new GameObject("HeroInitial");
-                if (child == null) textGo.transform.SetParent(transform, false);
-                textGo.transform.localPosition = new Vector3(0f, 0f, -0.02f);
-
-                _initialText = textGo.GetComponent<TextMeshPro>();
-                if (_initialText == null) _initialText = textGo.AddComponent<TextMeshPro>();
-
-                _initialText.alignment = TextAlignmentOptions.Center;
-                _initialText.fontSize = 1.85f;
-                _initialText.fontStyle = FontStyles.Bold;
-                _initialText.sortingOrder = 11;
-                _initialText.rectTransform.sizeDelta = new Vector2(0.4f, 0.4f);
+                _initialRenderer = CreateChildSprite("HeroInitial", 11, GetOrCreateGlyphSprite('?'), 0.20f);
+                _initialRenderer.transform.localPosition = new Vector3(0f, 0f, -0.02f);
             }
         }
 
@@ -315,7 +295,7 @@ namespace Athanasia.Board
             SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
             if (sr == null) sr = go.AddComponent<SpriteRenderer>();
 
-            sr.sharedMaterial = _ownedMaterial;
+            sr.sharedMaterial = _sharedPawnMaterial;
             sr.sprite = sprite;
             sr.sortingOrder = sortingOrder;
             go.transform.localScale = new Vector3(scale, scale, 1f);
@@ -385,6 +365,91 @@ namespace Athanasia.Board
             tex.Apply(false, true);
             _sharedRingSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 64f);
             return _sharedRingSprite;
+        }
+
+        private static Sprite GetOrCreateGlyphSprite(char ch)
+        {
+            ch = char.ToUpperInvariant(ch);
+            if (_glyphSprites.TryGetValue(ch, out Sprite cached) && cached != null)
+            {
+                return cached;
+            }
+
+            const int texSize = 32;
+            var tex = new Texture2D(texSize, texSize, TextureFormat.RGBA32, false)
+            {
+                name = $"PawnGlyph_{ch}",
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Point
+            };
+
+            var pixels = new Color32[texSize * texSize];
+            byte[] rows = Get5x7Bitmap(ch);
+
+            // Render 5x7 bitmap scaled 3x centered in 32x32
+            const int scale = 3;
+            int startX = (texSize - 5 * scale) / 2;
+            int startY = (texSize - 7 * scale) / 2;
+
+            for (int row = 0; row < 7; row++)
+            {
+                byte bits = rows[6 - row]; // Unity Texture2D Y=0 is bottom
+                for (int col = 0; col < 5; col++)
+                {
+                    bool on = ((bits >> (4 - col)) & 1) == 1;
+                    if (!on) continue;
+
+                    for (int sy = 0; sy < scale; sy++)
+                    {
+                        for (int sx = 0; sx < scale; sx++)
+                        {
+                            int px = startX + col * scale + sx;
+                            int py = startY + row * scale + sy;
+                            pixels[py * texSize + px] = new Color32(255, 255, 255, 255);
+                        }
+                    }
+                }
+            }
+
+            tex.SetPixels32(pixels);
+            tex.Apply(false, true);
+            Sprite sprite = Sprite.Create(tex, new Rect(0, 0, texSize, texSize), new Vector2(0.5f, 0.5f), 32f);
+            _glyphSprites[ch] = sprite;
+            return sprite;
+        }
+
+        private static byte[] Get5x7Bitmap(char ch)
+        {
+            switch (ch)
+            {
+                case 'A': return new byte[] { 0x0E, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11 };
+                case 'B': return new byte[] { 0x1E, 0x11, 0x11, 0x1E, 0x11, 0x11, 0x1E };
+                case 'C': return new byte[] { 0x0E, 0x11, 0x10, 0x10, 0x10, 0x11, 0x0E };
+                case 'D': return new byte[] { 0x1E, 0x11, 0x11, 0x11, 0x11, 0x11, 0x1E };
+                case 'E': return new byte[] { 0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x1F };
+                case 'F': return new byte[] { 0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x10 };
+                case 'G': return new byte[] { 0x0E, 0x11, 0x10, 0x17, 0x11, 0x11, 0x0E };
+                case 'H': return new byte[] { 0x11, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11 };
+                case 'I': return new byte[] { 0x0E, 0x04, 0x04, 0x04, 0x04, 0x04, 0x0E };
+                case 'J': return new byte[] { 0x07, 0x02, 0x02, 0x02, 0x12, 0x12, 0x0C };
+                case 'K': return new byte[] { 0x11, 0x12, 0x14, 0x18, 0x14, 0x12, 0x11 };
+                case 'L': return new byte[] { 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x1F };
+                case 'M': return new byte[] { 0x11, 0x1B, 0x15, 0x15, 0x11, 0x11, 0x11 };
+                case 'N': return new byte[] { 0x11, 0x19, 0x15, 0x13, 0x11, 0x11, 0x11 };
+                case 'O': return new byte[] { 0x0E, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0E };
+                case 'P': return new byte[] { 0x1E, 0x11, 0x11, 0x1E, 0x10, 0x10, 0x10 };
+                case 'Q': return new byte[] { 0x0E, 0x11, 0x11, 0x11, 0x15, 0x12, 0x0D };
+                case 'R': return new byte[] { 0x1E, 0x11, 0x11, 0x1E, 0x14, 0x12, 0x11 };
+                case 'S': return new byte[] { 0x0F, 0x10, 0x10, 0x0E, 0x01, 0x01, 0x1E };
+                case 'T': return new byte[] { 0x1F, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04 };
+                case 'U': return new byte[] { 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0E };
+                case 'V': return new byte[] { 0x11, 0x11, 0x11, 0x11, 0x11, 0x0A, 0x04 };
+                case 'W': return new byte[] { 0x11, 0x11, 0x11, 0x15, 0x15, 0x1B, 0x11 };
+                case 'X': return new byte[] { 0x11, 0x11, 0x0A, 0x04, 0x0A, 0x11, 0x11 };
+                case 'Y': return new byte[] { 0x11, 0x11, 0x0A, 0x04, 0x04, 0x04, 0x04 };
+                case 'Z': return new byte[] { 0x1F, 0x01, 0x02, 0x04, 0x08, 0x10, 0x1F };
+                default: return new byte[] { 0x0E, 0x11, 0x02, 0x04, 0x04, 0x00, 0x04 };
+            }
         }
     }
 }

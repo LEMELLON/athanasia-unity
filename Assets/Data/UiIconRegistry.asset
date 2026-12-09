@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1c132d4569f2524b9a76c999d5de9e6, type: 3}
+  m_Name: UiIconRegistry
+  m_EditorClassIdentifier: Athanasia.Runtime::Athanasia.UI.UiIconRegistrySO
+  Entries:
+  - Key: hero_babaylan
+    Icon: {fileID: 7388822144124034973, guid: 18a8a392ecd4fd245b5b793fc8dffadd, type: 3}
+  - Key: hero_datu
+    Icon: {fileID: 7388822144124034973, guid: b9b5c1bfc75393541909b06f64c09319, type: 3}
+  - Key: hero_diwata
+    Icon: {fileID: 7388822144124034973, guid: 30818e341f4c87e49aef4e4fad5775e2, type: 3}
+  - Key: hero_katalonan
+    Icon: {fileID: 7388822144124034973, guid: 7116bf2f5c88dc1489cf963fd16436da, type: 3}
+  - Key: hero_lakan
+    Icon: {fileID: 7388822144124034973, guid: 1fb16db416de47443a4095027491b224, type: 3}
+  - Key: hero_maginoo
+    Icon: {fileID: 7388822144124034973, guid: 935700f0d2e749e46845a5e12f4ba7f1, type: 3}
+  - Key: hero_mandirigma
+    Icon: {fileID: 7388822144124034973, guid: 65f0562757317b54babf73a71dbe69bb, type: 3}
+  - Key: hero_manlalakbay
+    Icon: {fileID: 7388822144124034973, guid: 53dd08ba8e49d5a4189c1c877b01116e, type: 3}
+  - Key: arrow-right
+    Icon: {fileID: 7388822144124034973, guid: 8a0711ebfe25ee145986e9d4145f229b, type: 3}
+  - Key: bot
+    Icon: {fileID: 7388822144124034973, guid: 1a992262b02ab524a83d567d687a97aa, type: 3}
+  - Key: check
+    Icon: {fileID: 7388822144124034973, guid: d79130d8dc6e7d84d96663eb475a201b, type: 3}
+  - Key: chevron-down
+    Icon: {fileID: 7388822144124034973, guid: bea0e58e8876ab043b8b413e3f307a4f, type: 3}
+  - Key: chevron-left
+    Icon: {fileID: 7388822144124034973, guid: c0c639f2005c34946805f2960708dcb2, type: 3}
+  - Key: chevron-right
+    Icon: {fileID: 7388822144124034973, guid: 2d08724ab211fe9409cc9d8a2bf2fc8a, type: 3}
+  - Key: chevron-up
+    Icon: {fileID: 7388822144124034973, guid: c37c46b02c84e6247aa69c47c3e9a15f, type: 3}
+  - Key: compass
+    Icon: {fileID: 7388822144124034973, guid: 3536ed7696ed364449b606e7ef2a19a6, type: 3}
+  - Key: crown
+    Icon: {fileID: 7388822144124034973, guid: e88d61415b13bdb48940062b38938305, type: 3}
+  - Key: dices
+    Icon: {fileID: 7388822144124034973, guid: 54d20cb9ddb5e3b49b04af39ccf0404c, type: 3}
+  - Key: download
+    Icon: {fileID: 7388822144124034973, guid: 1d8e62a93878005458c869b118057436, type: 3}
+  - Key: edit
+    Icon: {fileID: 7388822144124034973, guid: 63f1ff3d2781d0547a5385314bf4fede, type: 3}
+  - Key: ghost
+    Icon: {fileID: 7388822144124034973, guid: b1060d37f3dde2c40b93a915f4c691c1, type: 3}
+  - Key: hand
+    Icon: {fileID: 7388822144124034973, guid: f28f2a704f5f029498e42e4b7487b6c1, type: 3}
+  - Key: help-circle
+    Icon: {fileID: 7388822144124034973, guid: 9724b31c0ff706246ba559dc35b1c14b, type: 3}
+  - Key: key-round
+    Icon: {fileID: 7388822144124034973, guid: e9df7887b3523c84d81d65f22878cf17, type: 3}
+  - Key: log-out
+    Icon: {fileID: 7388822144124034973, guid: 517efe12ff59e884d86bc87f49edd354, type: 3}
+  - Key: map
+    Icon: {fileID: 7388822144124034973, guid: 70010c45459bcc145a43129fe6339428, type: 3}
+  - Key: maximize
+    Icon: {fileID: 7388822144124034973, guid: 4622d4f2c034b1d4cb6cdce1be404757, type: 3}
+  - Key: message-circle
+    Icon: {fileID: 7388822144124034973, guid: 783982df3fd70c14c90709db863460df, type: 3}
+  - Key: minus
+    Icon: {fileID: 7388822144124034973, guid: d9b2a89842c7bfe4182192dec2939a2f, type: 3}
+  - Key: pause
+    Icon: {fileID: 7388822144124034973, guid: 0ad89dccb80276e4285993b564369052, type: 3}
+  - Key: play
+    Icon: {fileID: 7388822144124034973, guid: 6eac56732c9251b41a31c1dcf85f927e, type: 3}
+  - Key: plus
+    Icon: {fileID: 7388822144124034973, guid: b7c331e34c535bc4c82f17bbaaa1afaf, type: 3}
+  - Key: qr-code
+    Icon: {fileID: 7388822144124034973, guid: 3353bad8095be5f4b81bfb6211debea5, type: 3}
+  - Key: redo
+    Icon: {fileID: 7388822144124034973, guid: 9ea518cf1e9b6b2439b88908747e993a, type: 3}
+  - Key: rotate-ccw
+    Icon: {fileID: 7388822144124034973, guid: b9650aff85686b748a1222f3fd2d9137, type: 3}
+  - Key: scroll-text
+    Icon: {fileID: 7388822144124034973, guid: 4334be54a1dcfd64ead6e145e577fb77, type: 3}
+  - Key: settings
+    Icon: {fileID: 7388822144124034973, guid: 4264ca094848f2d4785d6416add62426, type: 3}
+  - Key: shield
+    Icon: {fileID: 7388822144124034973, guid: a84b574f5acd49c4699467aff23c33c8, type: 3}
+  - Key: shuffle
+    Icon: {fileID: 7388822144124034973, guid: 43e2abb83b2693f4e8c64be411741c31, type: 3}
+  - Key: skull
+    Icon: {fileID: 7388822144124034973, guid: b1c679350de76ef4db3bdcf939e30049, type: 3}
+  - Key: trash
+    Icon: {fileID: 7388822144124034973, guid: 350ad0bac2a8f554ba331db77ffa6011, type: 3}
+  - Key: undo
+    Icon: {fileID: 7388822144124034973, guid: 86d178208a8ae444fb7379730a9b9899, type: 3}
+  - Key: upload
+    Icon: {fileID: 7388822144124034973, guid: 01c2e7a1144809f4fb2e919147306372, type: 3}
+  - Key: users
+    Icon: {fileID: 7388822144124034973, guid: 1d14c1b3a547f3d4cb342ec8c4dad90c, type: 3}
+  - Key: volume-2
+    Icon: {fileID: 7388822144124034973, guid: 9c852d72d5bc7b245bc77d24a3301cd8, type: 3}
+  - Key: volume-x
+    Icon: {fileID: 7388822144124034973, guid: 6c452d5b930925e49b7dd95c23064b69, type: 3}
+  - Key: x
+    Icon: {fileID: 7388822144124034973, guid: f3b553987bb62ec4aa6c2fc54c4ab200, type: 3}
+  - Key: zap
+    Icon: {fileID: 7388822144124034973, guid: dedf22642289cf94aac7bd184a3ecbf8, type: 3}

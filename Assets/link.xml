@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="Athanasia.Core" preserve="all" />
+  <assembly fullname="Newtonsoft.Json" preserve="all" />
+  <assembly fullname="Athanasia.Runtime" preserve="all" />
+</linker>

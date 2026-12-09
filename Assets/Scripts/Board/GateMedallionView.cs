@@ -8,18 +8,19 @@ namespace Athanasia.Board
     /// <summary>
     /// Renders one of the 5 sliced realm hex emblems at a Gate's center world position
     /// with locked (sealed badge) vs unlocked (antique gold glow) visual state.
+    /// Shares a single URP unlit material across all gates for SRP Batcher efficiency.
     /// </summary>
     public class GateMedallionView : MonoBehaviour
     {
         private const string UrpSpriteUnlitShader = "Universal Render Pipeline/2D/Sprite-Unlit-Default";
 
+        private static Material _sharedGateMaterial;
         private static Sprite _sharedGlowSprite;
         private static Sprite _sharedBadgeSprite;
 
         private SpriteRenderer _emblemRenderer;
         private SpriteRenderer _glowRenderer;
         private SpriteRenderer _lockBadgeRenderer;
-        private Material _ownedMaterial;
 
         private Gate _gate;
         private AthanasiaThemeSO _theme;
@@ -41,19 +42,10 @@ namespace Athanasia.Board
             {
                 _unlockPulseTimer += Time.deltaTime * 2.2f;
                 float pulse = 0.5f + 0.5f * Mathf.Sin(_unlockPulseTimer);
-                Color gold = _theme != null ? _theme.AntiqueGold : new Color32(0xD4, 0xA8, 0x43, 0xFF);
+                Color gold = _theme != null ? _theme.Brass : new Color32(0xC8, 0x92, 0x3A, 0xFF);
                 _glowRenderer.color = AthanasiaThemeSO.WithAlpha(gold, Mathf.Lerp(0.45f, 0.85f, pulse));
                 float scale = Mathf.Lerp(1.05f, 1.18f, pulse);
                 _glowRenderer.transform.localScale = new Vector3(scale, scale, 1f);
-            }
-        }
-
-        private void OnDestroy()
-        {
-            if (_ownedMaterial != null)
-            {
-                Destroy(_ownedMaterial);
-                _ownedMaterial = null;
             }
         }
 
@@ -85,7 +77,7 @@ namespace Athanasia.Board
             {
                 _emblemRenderer.color = Color.white;
                 _glowRenderer.enabled = true;
-                Color gold = _theme != null ? _theme.AntiqueGold : new Color32(0xD4, 0xA8, 0x43, 0xFF);
+                Color gold = _theme != null ? _theme.Brass : new Color32(0xC8, 0x92, 0x3A, 0xFF);
                 _glowRenderer.color = AthanasiaThemeSO.WithAlpha(gold, 0.65f);
                 _lockBadgeRenderer.enabled = false;
             }
@@ -94,7 +86,7 @@ namespace Athanasia.Board
                 _emblemRenderer.color = new Color(0.76f, 0.72f, 0.66f, 0.92f);
                 _glowRenderer.enabled = false;
                 _lockBadgeRenderer.enabled = true;
-                Color sealColor = _theme != null ? _theme.InkSepia : new Color32(0x2A, 0x1E, 0x14, 0xFF);
+                Color sealColor = _theme != null ? _theme.StoneHairline : new Color32(0x2E, 0x29, 0x24, 0xFF);
                 _lockBadgeRenderer.color = sealColor;
             }
         }
@@ -126,11 +118,11 @@ namespace Athanasia.Board
 
         private void EnsureRenderers()
         {
-            if (_ownedMaterial == null)
+            if (_sharedGateMaterial == null)
             {
                 Shader shader = Shader.Find(UrpSpriteUnlitShader);
                 if (shader == null) shader = Shader.Find("Sprites/Default");
-                _ownedMaterial = new Material(shader);
+                _sharedGateMaterial = new Material(shader) { name = "SharedGateSpriteMat" };
             }
 
             if (_glowRenderer == null)
@@ -169,7 +161,7 @@ namespace Athanasia.Board
                 sr = go.AddComponent<SpriteRenderer>();
             }
 
-            sr.sharedMaterial = _ownedMaterial;
+            sr.sharedMaterial = _sharedGateMaterial;
             sr.sortingOrder = sortingOrder;
             return sr;
         }
@@ -235,7 +227,6 @@ namespace Athanasia.Board
                         continue;
                     }
 
-                    // Gold outer ring, dark wax interior, keyhole silhouette in white/gold.
                     bool isRing = dist >= 0.78f;
                     bool isLockBody = Mathf.Abs(nx) <= 0.34f && ny >= -0.38f && ny <= 0.08f;
                     bool isShackle = ny > 0.08f && ny <= 0.42f && Mathf.Abs(nx) <= 0.26f &&

@@ -19,7 +19,7 @@ MonoBehaviour:
     Subtitle: Biyaya
     BodyText: Magkaroon ng isa pang turno pagkatapos ng kasalukuyang turno
     BadgeText: BIYAYA
-    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -47,7 +47,7 @@ MonoBehaviour:
     Subtitle: Biyaya
     BodyText: Ang susunod na manlalaro ay lalaktaw sa kaniyang turno
     BadgeText: BIYAYA
-    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 2
@@ -61,7 +61,7 @@ MonoBehaviour:
     Subtitle: Biyaya
     BodyText: Baligtarin ang direksiyon ng paggalaw ng lahat ng manlalaro
     BadgeText: BIYAYA
-    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 3
@@ -75,7 +75,7 @@ MonoBehaviour:
     Subtitle: "Biyaya \u2022 May Target"
     BodyText: Makipagpalit ng puwesto sa isang manlalarong nasa kaparehong lupain
     BadgeText: TARGET
-    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 1
     BiyayaId: 4
@@ -89,7 +89,7 @@ MonoBehaviour:
     Subtitle: Biyaya
     BodyText: Sumulong ng dalawang karagdagang puwesto
     BadgeText: BIYAYA
-    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 5
@@ -103,7 +103,7 @@ MonoBehaviour:
     Subtitle: "Biyaya \u2022 May Target"
     BodyText: Ilipat ang isang manlalaro sa puwestong kinaroroonan mo sa kaparehong lupain.
     BadgeText: TARGET
-    AccentColor: {r: 0.83137256, g: 0.65882355, b: 0.2627451, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 1
     BiyayaId: 6
@@ -118,7 +118,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #1 \u2022 Baryante 1"
     BodyText: Kumuha ng 1 Biyaya Card, ngunit umatras ng 1 puwesto.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -132,7 +132,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #2 \u2022 Baryante 2"
     BodyText: Sumulong ng 2 puwesto.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -146,7 +146,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #3 \u2022 Baryante 1"
     BodyText: Umatras ng 3 puwesto.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -160,7 +160,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #4 \u2022 Baryante 2"
     BodyText: Manatili sa iyong puwesto at kumuha ng 1 Biyaya Card.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -174,7 +174,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #5 \u2022 Baryante 1"
     BodyText: Sumulong ng 1 puwesto.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -188,7 +188,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #6 \u2022 Baryante 2"
     BodyText: Kumuha ng 1 Biyaya Card.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -202,7 +202,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #7 \u2022 Baryante 1"
     BodyText: Umatras ng 2 puwesto
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -216,7 +216,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #8 \u2022 Baryante 2"
     BodyText: Kumuha ng 2 Biyaya Card
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -230,7 +230,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #9 \u2022 Baryante 1"
     BodyText: Sumulong ng 2 puwesto, ngunit isuko ang 1 Biyaya Card.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -244,7 +244,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #10 \u2022 Baryante 2"
     BodyText: Lumaktaw sa susunod na turno
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -258,7 +258,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #11 \u2022 Baryante 1"
     BodyText: Umatras ng 3 puwesto.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -272,7 +272,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #12 \u2022 Baryante 2"
     BodyText: Kumuha ng 1 Biyaya Card.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -286,7 +286,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #13 \u2022 Baryante 1"
     BodyText: Lumaktaw sa susunod na turno
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -300,7 +300,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #14 \u2022 Baryante 2"
     BodyText: Kumuha ng 1 Biyaya Card.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -314,7 +314,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #15 \u2022 Baryante 1"
     BodyText: Umatras ng 1 puwesto.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -328,7 +328,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #16 \u2022 Baryante 2"
     BodyText: Kumuha ng 1 Kapalaran Card.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -342,7 +342,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #17 \u2022 Baryante 1"
     BodyText: Manatili sa iyong puwesto
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -356,7 +356,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #18 \u2022 Baryante 2"
     BodyText: Sumulong ng 3 puwesto at umatras ng 2 puwesto
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -370,7 +370,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #19 \u2022 Baryante 1"
     BodyText: Sumulong ng 1 puwesto
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -384,7 +384,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #20 \u2022 Baryante 2"
     BodyText: Kumuha ng 1 Kapalaran Card.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -398,7 +398,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #21 \u2022 Baryante 1"
     BodyText: Umatras ng 2 puwesto.
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -412,7 +412,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #22 \u2022 Baryante 2"
     BodyText: Lumaktaw sa susunod na turno
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -426,7 +426,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #23 \u2022 Baryante 1"
     BodyText: Sumulong ng 3 puwesto, at magbigay ng 1 Biyaya Card
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -440,7 +440,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #24 \u2022 Baryante 2"
     BodyText: Sumulong ng 1 puwesto
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -454,7 +454,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #25 \u2022 Baryante 1"
     BodyText: Magbigay ng 1 Biyaya Card kung mayroon ka
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -468,7 +468,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #26 \u2022 Baryante 2"
     BodyText: Lampasan ang susunod na panganib
     BadgeText: DISABLED
-    AccentColor: {r: 0.54509807, g: 0.42352942, b: 0.24313726, a: 1}
+    AccentColor: {r: 0.18039216, g: 0.16078432, b: 0.14117648, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -482,7 +482,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #27 \u2022 Baryante 1"
     BodyText: Umatras ng 3 puwesto
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -496,7 +496,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #28 \u2022 Baryante 2"
     BodyText: Kumuha ng 1 Biyaya Card
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -510,7 +510,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #29 \u2022 Baryante 1"
     BodyText: Sumulong ng 1 puwesto
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -524,7 +524,7 @@ MonoBehaviour:
     Subtitle: "Kapalaran #30 \u2022 Baryante 2"
     BodyText: Umatras ng 2 puwesto, at kumuha ng 1 Biyaya Card
     BadgeText: KAPALARAN
-    AccentColor: {r: 0.12156863, g: 0.36862746, b: 0.1254902, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -539,7 +539,7 @@ MonoBehaviour:
     Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
     BodyText: Napapanaginipan kong nilalamon ng isang higanteng ahas ang langit
     BadgeText: ANINO
-    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    AccentColor: {r: 0.72156864, g: 0.2901961, b: 0.19607843, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -553,7 +553,7 @@ MonoBehaviour:
     Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
     BodyText: Amoy tabako ang hininga ko kahit hindi ako naninigarilyo
     BadgeText: ANINO
-    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    AccentColor: {r: 0.72156864, g: 0.2901961, b: 0.19607843, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -567,7 +567,7 @@ MonoBehaviour:
     Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
     BodyText: Bago mag-umaga, kailangan kong hanapin ang iniwan ko
     BadgeText: ANINO
-    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    AccentColor: {r: 0.72156864, g: 0.2901961, b: 0.19607843, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -581,7 +581,7 @@ MonoBehaviour:
     Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
     BodyText: Kapag baligtad lamang ang suot kong damit ko matatagpuan ang daan
     BadgeText: ANINO
-    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    AccentColor: {r: 0.72156864, g: 0.2901961, b: 0.19607843, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -595,7 +595,7 @@ MonoBehaviour:
     Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
     BodyText: May iyak ng sanggol sa gubat na ako lamang ang pinagmumulan
     BadgeText: ANINO
-    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    AccentColor: {r: 0.72156864, g: 0.2901961, b: 0.19607843, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -609,7 +609,7 @@ MonoBehaviour:
     Subtitle: "Sumpa \u2022 Lihim na Pagkakakilanlan"
     BodyText: Sumasakit ang katawan ko kapag may nakalimot magsabi ng "tabi-tabi po"
     BadgeText: ANINO
-    AccentColor: {r: 0.65882355, g: 0.14117648, b: 0.14117648, a: 1}
+    AccentColor: {r: 0.72156864, g: 0.2901961, b: 0.19607843, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -624,7 +624,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF\u25CF"
     BodyText: Sino ang hindi tumatanda?
     BadgeText: 6 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -638,7 +638,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF\u25CF"
     BodyText: Sino ang nanlilinlang sa mga maawain?
     BadgeText: 6 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -652,7 +652,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF\u25CF"
     BodyText: Sino ang pinagmumulan ng iyak sa gubat?
     BadgeText: 6 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -666,7 +666,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF"
     BodyText: Sino ang sinusundan ng matandang bata lamang ang nakakakita?
     BadgeText: 5 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -680,7 +680,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF"
     BodyText: Sino ang nag-iiwan ng punso saan man humiga?
     BadgeText: 5 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -694,7 +694,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF\u25CF"
     BodyText: Sino ang sumasakit ang katawan kapag walang nagpaalam sa lupa?
     BadgeText: 5 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -708,7 +708,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF"
     BodyText: Sino ang dahilan ng pagkaligaw ng mga manlalakbay?
     BadgeText: 4 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -722,7 +722,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF\u25CF"
     BodyText: Sino ang amoy usok ang hininga?
     BadgeText: 4 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -736,7 +736,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF"
     BodyText: Sino ang napapayapa ng kalansing ng kaldero at kawali?
     BadgeText: 3 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -750,7 +750,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF\u25CF"
     BodyText: Sino ang nananaginip ng ahas na lumalamon sa buwan?
     BadgeText: 3 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -764,7 +764,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF"
     BodyText: Sino ang may itinatago sa kanyang likod?
     BadgeText: 2 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -778,7 +778,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF"
     BodyText: Sino ang kailangang bumalik sa iniwan niya bago sumikat ang araw?
     BadgeText: 2 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -792,7 +792,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF\u25CF"
     BodyText: Sino ang buo lamang sa liwanag ng araw?
     BadgeText: 2 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -806,7 +806,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF"
     BodyText: Sino ang kailangang magsuot ng damit nang pabaligtad upang makita ang daan?
     BadgeText: 1 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -820,7 +820,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF"
     BodyText: Sino ang nakaririnig ng yabag ng kabayo ngunit walang nakikitang sakay?
     BadgeText: 1 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -834,7 +834,7 @@ MonoBehaviour:
     Subtitle: "Tuldok: \u25CF"
     BodyText: Sino ang laging napapabalik sa kanyang pinagsimulan?
     BadgeText: 1 TULDOK
-    AccentColor: {r: 0.17254902, g: 0.24313726, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.22745098, g: 0.43529412, b: 0.56078434, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -849,7 +849,7 @@ MonoBehaviour:
     Subtitle: 'Oras: 45s'
     BodyText: '[TEST CONTENT] Pagsubok ng Talvaris: Ayon sa alamat ng mga Bathala, anong nilalang ang nagbabantay sa mga puno ng Balete?'
     BadgeText: TEST CONTENT
-    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    AccentColor: {r: 0.41960785, g: 0.60784316, b: 0.72156864, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -863,7 +863,7 @@ MonoBehaviour:
     Subtitle: 'Oras: 30s'
     BodyText: '[TEST CONTENT] Bugtong ng Liyabarya: ''Kay lapit-lapit na sa mata, di mo pa rin makita.'' Ano ito?'
     BadgeText: TEST CONTENT
-    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    AccentColor: {r: 0.41960785, g: 0.60784316, b: 0.72156864, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -877,7 +877,7 @@ MonoBehaviour:
     Subtitle: 'Oras: 30s'
     BodyText: '[TEST CONTENT] Salawikain ng Alonawon: Kumpletuhin ang kasabihan: ''Ang hindi marunong lumingon sa pinanggalingan...'''
     BadgeText: TEST CONTENT
-    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    AccentColor: {r: 0.41960785, g: 0.60784316, b: 0.72156864, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -891,7 +891,7 @@ MonoBehaviour:
     Subtitle: 'Oras: 45s'
     BodyText: '[TEST CONTENT] Pagsubok ng Himaraya: Sa mitolohiyang Pilipino, anong ibon ang may mahiwagang awit na nagpapagaling ng karamdaman at nagpapatulog?'
     BadgeText: TEST CONTENT
-    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    AccentColor: {r: 0.41960785, g: 0.60784316, b: 0.72156864, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -905,7 +905,7 @@ MonoBehaviour:
     Subtitle: 'Oras: 30s'
     BodyText: '[TEST CONTENT] Bugtong ng Diwa: ''Isang prinsesa, nakaupo sa tasa.'' Ano ito?'
     BadgeText: TEST CONTENT
-    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    AccentColor: {r: 0.41960785, g: 0.60784316, b: 0.72156864, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -919,7 +919,7 @@ MonoBehaviour:
     Subtitle: 'Oras: 30s'
     BodyText: '[TEST CONTENT] Pagsubok ng Katapangan: Bakit nagsasabi ng ''Tabi-tabi po'' ang mga naglalakbay sa kagubatan?'
     BadgeText: TEST CONTENT
-    AccentColor: {r: 0.6, g: 0.105882354, b: 0.105882354, a: 1}
+    AccentColor: {r: 0.41960785, g: 0.60784316, b: 0.72156864, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -934,7 +934,7 @@ MonoBehaviour:
     Subtitle: "Aetherya \u2022 60s"
     BodyText: '[TEST CONTENT] Huling Hamon ng Diwa: ''Ano ang liwanag na hindi nagmumula sa araw o apoy, kundi sa pagkakaisa at katotohanan ng mga manlalakbay?'''
     BadgeText: TEST CONTENT
-    AccentColor: {r: 0.3647059, g: 0.23137255, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -948,7 +948,7 @@ MonoBehaviour:
     Subtitle: "Aetherya \u2022 60s"
     BodyText: '[TEST CONTENT] Huling Pagsubok sa Aetherya: ''Pangalanan ang apat na sinaunang elemento na binagtas upang marating ang sanktwaryong ito.'''
     BadgeText: TEST CONTENT
-    AccentColor: {r: 0.3647059, g: 0.23137255, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0
@@ -962,7 +962,7 @@ MonoBehaviour:
     Subtitle: "Aetherya \u2022 60s"
     BodyText: '[TEST CONTENT] Pag-angat ng Diwa: ''Ano ang pinagmulan ng sumpang lumulukob sa baybayin kapag ang Bakunawa ay humalik sa buwan?'''
     BadgeText: TEST CONTENT
-    AccentColor: {r: 0.3647059, g: 0.23137255, b: 0.50980395, a: 1}
+    AccentColor: {r: 0.78431374, g: 0.57254905, b: 0.22745098, a: 1}
     IsReaction: 0
     RequiresTarget: 0
     BiyayaId: 0

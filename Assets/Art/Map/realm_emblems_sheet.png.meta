@@ -127,139 +127,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: emblem_0
-      rect:
-        serializedVersion: 2
-        x: 1552
-        y: 1030
-        width: 190
-        height: 163
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 65417acfd135e1842a6f8cd1714727cd
-      internalID: -1331275242
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_1
-      rect:
-        serializedVersion: 2
-        x: 849
-        y: 984
-        width: 107
-        height: 152
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: be93348153527744689fed5bb1b7485c
-      internalID: -1199225313
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_2
-      rect:
-        serializedVersion: 2
-        x: 1044
-        y: 984
-        width: 107
-        height: 152
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 358955babf1f988448e22b8f70041b96
-      internalID: -1691485057
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_3
-      rect:
-        serializedVersion: 2
-        x: 1689
-        y: 1021
-        width: 134
-        height: 59
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cd9a5dc4dc3db604c92b371b7c8d0f2e
-      internalID: 1042112250
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_4
-      rect:
-        serializedVersion: 2
-        x: 1644
-        y: 939
-        width: 84
-        height: 123
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3051ee0ce36c29847a3b07e0f0c38ecf
-      internalID: -1242679947
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_5
-      rect:
-        serializedVersion: 2
-        x: 968
-        y: 932
-        width: 63
-        height: 61
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5038781c41a732242af2c67cfbe01429
-      internalID: -1623053464
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_6
+      name: emblem_talvaris
       rect:
         serializedVersion: 2
         x: 0
@@ -274,14 +142,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b8913c2144b412148ac5090d4812ce6f
-      internalID: 1128523071
+      spriteID: c7ba3ff5909085a418ff9044c4c55f36
+      internalID: -1015273268
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: emblem_7
+      name: emblem_aetherya
       rect:
         serializedVersion: 2
         x: 687
@@ -296,14 +164,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf50964547fd8424a8984588f16a5521
-      internalID: 461395893
+      spriteID: d97232eb2d41e4047aa1a926ab523d36
+      internalID: 14080594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: emblem_8
+      name: emblem_himaraya
       rect:
         serializedVersion: 2
         x: 1374
@@ -318,300 +186,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2fc114f066bd73409ec2dbc90bf4cb2
-      internalID: 1442145541
+      spriteID: 1929b8dafcfce4d43aa093784ffcf300
+      internalID: 649265345
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: emblem_9
-      rect:
-        serializedVersion: 2
-        x: 826
-        y: 701
-        width: 348
-        height: 496
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38068ca5c39f72e47a3ee99bdc439681
-      internalID: 1853726421
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_10
-      rect:
-        serializedVersion: 2
-        x: 106
-        y: 700
-        width: 412
-        height: 497
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d3a3696be2f39a24e9c1e728b152cabb
-      internalID: -1686824758
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_11
-      rect:
-        serializedVersion: 2
-        x: 772
-        y: 769
-        width: 173
-        height: 263
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d1ba619c703bfd5469099f8400a6e3cb
-      internalID: -1526886224
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_12
-      rect:
-        serializedVersion: 2
-        x: 1055
-        y: 769
-        width: 172
-        height: 263
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2b311de5fdb083b42bf73ec5fdb43bc5
-      internalID: 1299208920
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_13
-      rect:
-        serializedVersion: 2
-        x: 1455
-        y: 700
-        width: 467
-        height: 396
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ec84f5b34ae5dd144a83b8343b99e889
-      internalID: -1100323323
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_14
-      rect:
-        serializedVersion: 2
-        x: 72
-        y: 778
-        width: 210
-        height: 200
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1762b168f44b82f4bb77f91880867749
-      internalID: 1567117621
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_15
-      rect:
-        serializedVersion: 2
-        x: 342
-        y: 778
-        width: 211
-        height: 200
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: be8f79713a56eea4e8e6a54a554aa21a
-      internalID: 136529151
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_16
-      rect:
-        serializedVersion: 2
-        x: 1451
-        y: 789
-        width: 186
-        height: 167
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f7a49b5621ab7a34aa87dcd77d3680b7
-      internalID: 1435327948
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_17
-      rect:
-        serializedVersion: 2
-        x: 1737
-        y: 789
-        width: 186
-        height: 167
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: be706fb583ecbba4bba32bb2cac5a505
-      internalID: 2011731388
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_18
-      rect:
-        serializedVersion: 2
-        x: 1377
-        y: 410
-        width: 136
-        height: 139
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 97362028a7987de428bd4680ca85d340
-      internalID: -1924592591
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_19
-      rect:
-        serializedVersion: 2
-        x: 1183
-        y: 411
-        width: 127
-        height: 137
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cdb5795429eff9b4f88bd9bbc666cb5a
-      internalID: 1290529273
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_20
-      rect:
-        serializedVersion: 2
-        x: 504
-        y: 270
-        width: 304
-        height: 339
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e113b06edd91a0e4dbc265183ed90d46
-      internalID: 1084614617
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_21
-      rect:
-        serializedVersion: 2
-        x: 1227
-        y: 186
-        width: 223
-        height: 424
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0fb78c9d243eee64facec90589269137
-      internalID: 1596799545
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_22
+      name: emblem_liyabarya
       rect:
         serializedVersion: 2
         x: 343
@@ -626,14 +208,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a76ecda1057cc64ea45802e8b6b3a5e
-      internalID: 1863236881
+      spriteID: 2e1627aaac0cdaf4ea9791529f459f29
+      internalID: -254743745
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: emblem_23
+      name: emblem_alonawon
       rect:
         serializedVersion: 2
         x: 1030
@@ -648,118 +230,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f2ef99d9ee1f804784f3af9393f0743
-      internalID: -928769823
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_24
-      rect:
-        serializedVersion: 2
-        x: 1116
-        y: 151
-        width: 206
-        height: 300
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51f478e5a7df455419f22eb1eb1e9dc6
-      internalID: 1464951640
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_25
-      rect:
-        serializedVersion: 2
-        x: 1365
-        y: 151
-        width: 206
-        height: 300
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1077e21c06db7ee489b5cdc4f064c687
-      internalID: 1339499346
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_26
-      rect:
-        serializedVersion: 2
-        x: 689
-        y: 149
-        width: 206
-        height: 293
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6eb763e785ed8484ba73cb84487235ff
-      internalID: 248385749
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_27
-      rect:
-        serializedVersion: 2
-        x: 418
-        y: 148
-        width: 206
-        height: 294
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b473eb2e60a51b24791f7702d213415a
-      internalID: 1355854615
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: emblem_28
-      rect:
-        serializedVersion: 2
-        x: 592
-        y: 113
-        width: 129
-        height: 284
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7bd1dd7094da44949b6b358b10a77fc0
-      internalID: 1830884422
+      spriteID: 5aa507fca9890e547bacb2d84cfbb6ff
+      internalID: 1081282220
       vertices: []
       indices: 
       edges: []
@@ -807,6 +279,11 @@ TextureImporter:
       emblem_7: 461395893
       emblem_8: 1442145541
       emblem_9: 1853726421
+      emblem_aetherya: 14080594
+      emblem_alonawon: 1081282220
+      emblem_himaraya: 649265345
+      emblem_liyabarya: -254743745
+      emblem_talvaris: -1015273268
       realm_emblems_sheet_0: 1144878423691164981
       realm_emblems_sheet_1: 9200903284575324318
       realm_emblems_sheet_2: -1279195683347354392

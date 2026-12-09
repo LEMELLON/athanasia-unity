@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Athanasia.Audio;
 using Athanasia.Board;
 using Athanasia.Cards;
@@ -9,7 +10,9 @@ using Athanasia.Core.Models;
 using Athanasia.MapEditor;
 using Athanasia.Networking;
 using Athanasia.Theme;
+using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Athanasia.UI
 {
@@ -23,30 +26,41 @@ namespace Athanasia.UI
     }
 
     /// <summary>
-    /// Top-level application coordinator switching between CharacterCreation, RoomHub, RoomLobby,
-    /// GameTabletop, and MapEditor. Owns the active IRoomTransport, ticks it in Update(), and
-    /// routes GamePresentationEvents to CardAnimationDirector, AthanasiaBoardView, and GameHudController.
+    /// Top-level UI Toolkit application coordinator switching between CharacterCreation,
+    /// RoomHub, RoomLobby, GameTabletop, and MapEditor, managing IRoomTransport & ResponsiveBreakpointController.
     /// </summary>
     [DisallowMultipleComponent]
     public class AppShellController : MonoBehaviour
     {
-        [Header("Theme & Audio")]
+        [Header("Theme, Icons & Audio")]
         [SerializeField] private AthanasiaThemeSO theme;
+        [SerializeField] private UiIconRegistrySO iconRegistry;
         [SerializeField] private TabletopAudioController audioController;
 
-        [Header("Screen Views")]
-        [SerializeField] private CharacterCreationView characterCreationView;
-        [SerializeField] private RoomHubView roomHubView;
-        [SerializeField] private RoomLobbyView roomLobbyView;
+        [Header("UI Toolkit Assets")]
+        [SerializeField] private UIDocument shellDocument;
+        [SerializeField] private VisualTreeAsset characterCreationUxml;
+        [SerializeField] private VisualTreeAsset roomHubUxml;
+        [SerializeField] private VisualTreeAsset roomLobbyUxml;
+
+        [Header("Scene Sub-Controllers")]
         [SerializeField] private GameHudController gameHudController;
         [SerializeField] private MapEditorController mapEditorController;
-
-        [Header("Tabletop Scene References")]
         [SerializeField] private AthanasiaBoardView boardView;
         [SerializeField] private BoardCameraController boardCameraController;
         [SerializeField] private CardAnimationDirector cardAnimationDirector;
-        [SerializeField] private CardSpotlightOverlay cardSpotlightOverlay;
-        [SerializeField] private TabletopDieView tabletopDieView;
+
+        private readonly ResponsiveBreakpointController _shellBreakpoints = new ResponsiveBreakpointController();
+        private readonly ResponsiveBreakpointController _hudBreakpoints = new ResponsiveBreakpointController();
+        private readonly ResponsiveBreakpointController _editorBreakpoints = new ResponsiveBreakpointController();
+
+        private VisualElement _charHost;
+        private VisualElement _hubHost;
+        private VisualElement _lobbyHost;
+
+        private CharacterCreationController _charController;
+        private RoomHubController _hubController;
+        private RoomLobbyController _lobbyController;
 
         private IRoomTransport _activeTransport;
         private LocalRoomTransport _sharedLocalTransport;
@@ -65,20 +79,19 @@ namespace Athanasia.UI
             EnsureBuilt(theme);
         }
 
+        private void OnEnable()
+        {
+            EnsureBuilt(theme);
+        }
+
         private void Start()
         {
-            UserProfile saved = CharacterCreationView.LoadSavedProfile();
+            UserProfile saved = CharacterCreationController.LoadSavedProfile();
             if (saved != null)
             {
                 CurrentUser = saved;
-                if (characterCreationView != null)
-                {
-                    characterCreationView.BindProfile(saved);
-                }
-                if (roomHubView != null)
-                {
-                    roomHubView.BindUser(saved);
-                }
+                _charController?.BindProfile(saved);
+                _hubController?.BindUser(saved);
                 ShowScreen(AppScreen.RoomHub);
             }
             else
@@ -90,25 +103,26 @@ namespace Athanasia.UI
         private void Update()
         {
             _activeTransport?.Tick(Time.deltaTime);
+            _shellBreakpoints.Tick();
+            _hudBreakpoints.Tick();
+            _editorBreakpoints.Tick();
         }
 
         private void OnDestroy()
         {
+            _shellBreakpoints.Detach();
+            _hudBreakpoints.Detach();
+            _editorBreakpoints.Detach();
             DisposeActiveTransport();
             UnwireViewEvents();
         }
 
         public void EnsureBuilt(AthanasiaThemeSO themeAsset = null)
         {
-            if (themeAsset != null)
-            {
-                theme = themeAsset;
-            }
+            if (themeAsset != null) theme = themeAsset;
+            if (_initialized) return;
 
-            if (_initialized)
-            {
-                return;
-            }
+            if (iconRegistry != null) iconRegistry.RegisterAll();
 
             if (theme == null)
             {
@@ -117,14 +131,7 @@ namespace Athanasia.UI
             }
 
             ResolveReferences();
-
-            if (characterCreationView != null) characterCreationView.EnsureBuilt(theme);
-            if (roomHubView != null) roomHubView.EnsureBuilt(theme);
-            if (roomLobbyView != null) roomLobbyView.EnsureBuilt(theme);
-            if (gameHudController != null) gameHudController.EnsureBuilt(theme);
-            if (mapEditorController != null) mapEditorController.EnsureBuilt(theme);
-            if (cardSpotlightOverlay != null) cardSpotlightOverlay.EnsureBuilt(theme);
-
+            if (!BuildShellVisualTree()) return;
             WireViewEvents();
             _initialized = true;
         }
@@ -134,11 +141,47 @@ namespace Athanasia.UI
             EnsureBuilt(theme);
             CurrentScreen = screen;
 
-            SetActiveSafe(characterCreationView, screen == AppScreen.CharacterCreation);
-            SetActiveSafe(roomHubView, screen == AppScreen.RoomHub);
-            SetActiveSafe(roomLobbyView, screen == AppScreen.RoomLobby);
+            bool isShellScreen = screen == AppScreen.CharacterCreation ||
+                                 screen == AppScreen.RoomHub ||
+                                 screen == AppScreen.RoomLobby;
+
+            if (shellDocument != null && shellDocument.rootVisualElement != null)
+            {
+                shellDocument.rootVisualElement.style.display = isShellScreen ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+
+            _charController?.SetVisible(screen == AppScreen.CharacterCreation);
+            _hubController?.SetVisible(screen == AppScreen.RoomHub);
+            _lobbyController?.SetVisible(screen == AppScreen.RoomLobby);
+
             SetActiveSafe(gameHudController, screen == AppScreen.GameTabletop);
             SetActiveSafe(mapEditorController, screen == AppScreen.MapEditor);
+
+            if (screen == AppScreen.GameTabletop && gameHudController != null)
+            {
+                gameHudController.EnsureBuilt(theme);
+                UIDocument hudDoc = gameHudController.GetComponent<UIDocument>();
+                if (hudDoc != null && hudDoc.rootVisualElement != null)
+                {
+                    _hudBreakpoints.Attach(hudDoc.rootVisualElement);
+                    BoardCameraController.RegisterUiDocument(hudDoc);
+                }
+            }
+            else if (screen == AppScreen.MapEditor && mapEditorController != null)
+            {
+                mapEditorController.EnsureBuilt(theme);
+                mapEditorController.OpenEditor(_loadedBoardMap);
+                UIDocument edDoc = mapEditorController.GetComponent<UIDocument>();
+                if (edDoc != null && edDoc.rootVisualElement != null)
+                {
+                    _editorBreakpoints.Attach(edDoc.rootVisualElement);
+                    BoardCameraController.RegisterUiDocument(edDoc);
+                }
+            }
+            else if (isShellScreen && shellDocument != null)
+            {
+                BoardCameraController.RegisterUiDocument(shellDocument);
+            }
 
             bool showBoard = screen == AppScreen.GameTabletop || screen == AppScreen.MapEditor;
             if (boardView != null)
@@ -149,19 +192,13 @@ namespace Athanasia.UI
             if (boardCameraController != null)
             {
                 boardCameraController.enabled = showBoard;
-                if (showBoard)
-                {
-                    boardCameraController.ResetView();
-                }
+                if (showBoard) boardCameraController.FitToBounds();
             }
 
-            if (screen == AppScreen.RoomHub && roomHubView != null)
+            if (screen == AppScreen.RoomHub && _hubController != null)
             {
-                roomHubView.RefreshCustomMaps();
-                if (CurrentUser != null)
-                {
-                    roomHubView.BindUser(CurrentUser);
-                }
+                RefreshHubCustomMaps();
+                if (CurrentUser != null) _hubController.BindUser(CurrentUser);
             }
 
             OnScreenChanged?.Invoke(screen);
@@ -169,10 +206,7 @@ namespace Athanasia.UI
 
         public async void StartQuickPlayOffline(MapDefinition map, string mapSource)
         {
-            if (!EnsureUserExists())
-            {
-                return;
-            }
+            if (!EnsureUserExists()) return;
 
             try
             {
@@ -187,26 +221,20 @@ namespace Athanasia.UI
                     "player",
                     CardsDatabase.CreateDefaultHostOptions());
 
-                for (int i = 0; i < 3; i++)
-                {
-                    local.AddBot();
-                }
+                for (int i = 0; i < 3; i++) local.AddBot();
 
                 local.StartMatch();
                 ShowScreen(AppScreen.GameTabletop);
             }
             catch (Exception ex)
             {
-                roomHubView?.ShowStatus($"Quick Play failed: {ex.Message}", true);
+                _hubController?.ShowStatus($"Quick Play failed: {ex.Message}", true);
             }
         }
 
         public async void StartPassAndPlayLobby(MapDefinition map, string mapSource)
         {
-            if (!EnsureUserExists())
-            {
-                return;
-            }
+            if (!EnsureUserExists()) return;
 
             try
             {
@@ -225,20 +253,23 @@ namespace Athanasia.UI
             }
             catch (Exception ex)
             {
-                roomHubView?.ShowStatus($"Pass-and-Play setup failed: {ex.Message}", true);
+                _hubController?.ShowStatus($"Pass-and-Play setup failed: {ex.Message}", true);
             }
         }
 
-        public async void CreateOnlineRoom(string wsUrl, string roomName, MapDefinition map, string mapSource)
+        public async void CreateOnlineRoom(
+            string wsUrl,
+            string roomName,
+            MapDefinition map,
+            string mapSource,
+            string gmMode = "player",
+            HostOptions hostOptions = null)
         {
-            if (!EnsureUserExists())
-            {
-                return;
-            }
+            if (!EnsureUserExists()) return;
 
             try
             {
-                roomHubView?.ShowStatus("Connecting to server and creating room...");
+                _hubController?.ShowStatus("Connecting to server and creating room...");
                 var ws = new WebSocketRoomTransport(wsUrl);
                 SetTransport(ws, isPassAndPlay: false);
 
@@ -247,62 +278,50 @@ namespace Athanasia.UI
                     roomName,
                     map ?? CanonicalMapFactory.CreateCanonicalJourneyMap(),
                     mapSource ?? "canonical",
-                    "player",
-                    CardsDatabase.CreateDefaultHostOptions());
+                    string.IsNullOrWhiteSpace(gmMode) ? "player" : gmMode,
+                    hostOptions ?? CardsDatabase.CreateDefaultHostOptions());
 
                 ShowScreen(AppScreen.RoomLobby);
             }
             catch (Exception ex)
             {
-                roomHubView?.ShowStatus($"Create Online Room failed: {ex.Message}", true);
+                _hubController?.ShowStatus($"Create Online Room failed: {ex.Message}", true);
             }
         }
 
         public async void JoinOnlineRoom(string wsUrl, string roomCode)
         {
-            if (!EnsureUserExists())
-            {
-                return;
-            }
-
+            if (!EnsureUserExists()) return;
             if (string.IsNullOrWhiteSpace(roomCode))
             {
-                roomHubView?.ShowStatus("Enter a 6-character room code.", true);
+                _hubController?.ShowStatus("Enter a 6-character room code.", true);
                 return;
             }
 
             try
             {
-                roomHubView?.ShowStatus($"Joining room {roomCode}...");
+                _hubController?.ShowStatus($"Joining room {roomCode}...");
                 var ws = new WebSocketRoomTransport(wsUrl);
                 SetTransport(ws, isPassAndPlay: false);
 
                 RoomMetadata joined = await ws.JoinRoom(roomCode, CurrentUser);
                 if (joined != null && joined.Status == "playing" && joined.GameState != null)
-                {
                     ShowScreen(AppScreen.GameTabletop);
-                }
                 else
-                {
                     ShowScreen(AppScreen.RoomLobby);
-                }
             }
             catch (Exception ex)
             {
-                roomHubView?.ShowStatus($"Join Online Room failed: {ex.Message}", true);
+                _hubController?.ShowStatus($"Join Online Room failed: {ex.Message}", true);
             }
         }
 
         public async void JoinLocalRoom(string roomCode)
         {
-            if (!EnsureUserExists())
-            {
-                return;
-            }
-
+            if (!EnsureUserExists()) return;
             if (string.IsNullOrWhiteSpace(roomCode))
             {
-                roomHubView?.ShowStatus("Enter a 6-character local room code.", true);
+                _hubController?.ShowStatus("Enter a 6-character local room code.", true);
                 return;
             }
 
@@ -315,41 +334,33 @@ namespace Athanasia.UI
             }
             catch (Exception ex)
             {
-                roomHubView?.ShowStatus($"Join Local Room failed: {ex.Message}", true);
+                _hubController?.ShowStatus($"Join Local Room failed: {ex.Message}", true);
             }
         }
 
         public async void RequestRejoin(string wsUrl, string roomCode, string rejoinCode)
         {
-            if (!EnsureUserExists())
-            {
-                return;
-            }
-
+            if (!EnsureUserExists()) return;
             if (string.IsNullOrWhiteSpace(roomCode) || string.IsNullOrWhiteSpace(rejoinCode))
             {
-                roomHubView?.ShowStatus("Enter both Room Code and Seat Rejoin Code.", true);
+                _hubController?.ShowStatus("Enter both Room Code and Seat Rejoin Code.", true);
                 return;
             }
 
             try
             {
-                roomHubView?.ShowStatus($"Requesting rejoin to {roomCode}...");
+                _hubController?.ShowStatus($"Requesting rejoin to {roomCode}...");
                 var ws = new WebSocketRoomTransport(wsUrl);
                 SetTransport(ws, isPassAndPlay: false);
                 RejoinRequest req = await ws.RequestRejoin(roomCode, rejoinCode, CurrentUser);
                 if (req != null && req.Status == "approved")
-                {
                     ShowScreen(AppScreen.GameTabletop);
-                }
                 else
-                {
-                    roomHubView?.ShowStatus("Rejoin request sent — awaiting table approval (40% human vote).");
-                }
+                    _hubController?.ShowStatus("Rejoin request sent — awaiting table approval (40% human vote).");
             }
             catch (Exception ex)
             {
-                roomHubView?.ShowStatus($"Rejoin failed: {ex.Message}", true);
+                _hubController?.ShowStatus($"Rejoin failed: {ex.Message}", true);
             }
         }
 
@@ -357,14 +368,7 @@ namespace Athanasia.UI
         {
             if (_activeTransport != null)
             {
-                try
-                {
-                    await _activeTransport.LeaveRoom();
-                }
-                catch
-                {
-                    // Ignore disconnect errors when leaving to Hub.
-                }
+                try { await _activeTransport.LeaveRoom(); } catch { }
             }
 
             _loadedBoardMap = null;
@@ -374,9 +378,7 @@ namespace Athanasia.UI
         public void SetTransport(IRoomTransport transport, bool isPassAndPlay)
         {
             if (_activeTransport != null && !ReferenceEquals(_activeTransport, transport))
-            {
                 DisposeActiveTransport();
-            }
 
             _isPassAndPlay = isPassAndPlay;
             _activeTransport = transport;
@@ -391,23 +393,86 @@ namespace Athanasia.UI
                 _activeTransport.OnError += HandleTransportError;
             }
 
-            roomLobbyView?.BindTransport(_activeTransport);
-            gameHudController?.BindTransport(_activeTransport, _isPassAndPlay);
+            _lobbyController?.BindTransport(_activeTransport, CurrentUser);
+            if (gameHudController != null)
+            {
+                gameHudController.BindTransport(_activeTransport, _isPassAndPlay);
+            }
+        }
+
+        private bool BuildShellVisualTree()
+        {
+            if (shellDocument == null) shellDocument = GetComponent<UIDocument>();
+            if (shellDocument == null) return false;
+
+            VisualElement root = shellDocument.rootVisualElement;
+            if (root == null) return false;
+
+            _shellBreakpoints.Attach(root);
+
+            VisualElement host = root.Q<VisualElement>("screen-host") ?? root;
+            host.Clear();
+
+            _charHost = CreateHostContainer("char-creation-host");
+            _hubHost = CreateHostContainer("room-hub-host");
+            _lobbyHost = CreateHostContainer("room-lobby-host");
+
+            host.Add(_charHost);
+            host.Add(_hubHost);
+            host.Add(_lobbyHost);
+
+            _charController = new CharacterCreationController(_charHost, characterCreationUxml);
+            _hubController = new RoomHubController(_hubHost, roomHubUxml);
+            _lobbyController = new RoomLobbyController(_lobbyHost, roomLobbyUxml);
+            return true;
+        }
+
+        private static VisualElement CreateHostContainer(string name)
+        {
+            var el = new VisualElement { name = name };
+            el.style.flexGrow = 1;
+            el.style.width = Length.Percent(100);
+            el.style.height = Length.Percent(100);
+            el.style.display = DisplayStyle.None;
+            return el;
+        }
+
+        private void RefreshHubCustomMaps()
+        {
+            if (_hubController == null) return;
+            string mapsDir = Path.Combine(Application.persistentDataPath, "Maps");
+            if (!Directory.Exists(mapsDir)) return;
+
+            var rooms = new List<RoomMetadata>();
+            foreach (string file in Directory.GetFiles(mapsDir, "*.json"))
+            {
+                try
+                {
+                    var map = JsonConvert.DeserializeObject<MapDefinition>(File.ReadAllText(file));
+                    if (map != null)
+                    {
+                        rooms.Add(new RoomMetadata
+                        {
+                            RoomCode = "CUSTOM",
+                            Name = string.IsNullOrEmpty(map.Name) ? Path.GetFileNameWithoutExtension(file) : map.Name,
+                            Map = map,
+                            MapName = map.Name,
+                            MapSource = "saved",
+                            Status = "lobby"
+                        });
+                    }
+                }
+                catch { }
+            }
         }
 
         private void HandleRoomUpdated(RoomMetadata room)
         {
-            if (room == null)
-            {
-                return;
-            }
-
+            if (room == null) return;
             if (room.Status == "playing" && room.GameState != null)
             {
                 if (CurrentScreen == AppScreen.RoomLobby)
-                {
                     ShowScreen(AppScreen.GameTabletop);
-                }
 
                 if (boardView != null)
                 {
@@ -415,6 +480,7 @@ namespace Athanasia.UI
                     {
                         boardView.LoadMap(room.Map);
                         _loadedBoardMap = room.Map;
+                        boardCameraController?.FitToBounds();
                     }
                     boardView.SyncState(room.GameState, animateMovement: true);
                 }
@@ -431,12 +497,9 @@ namespace Athanasia.UI
 
         private void HandlePresentationEvents(IReadOnlyList<GamePresentationEvent> events)
         {
-            if (events == null || events.Count == 0)
-            {
-                return;
-            }
-
+            if (events == null || events.Count == 0) return;
             GameState latestState = _activeTransport?.CurrentRoom?.GameState;
+
             if (cardAnimationDirector != null)
             {
                 string localId = ResolveEffectiveLocalPlayerId(_activeTransport?.CurrentRoom);
@@ -449,14 +512,9 @@ namespace Athanasia.UI
             {
                 GamePresentationEvent evt = events[i];
                 if (evt == null) continue;
-
                 switch (evt.Type)
                 {
                     case PresentationEventType.DieRolled:
-                        if (tabletopDieView != null && evt.DieValue.HasValue)
-                        {
-                            tabletopDieView.RollTo(evt.DieValue.Value);
-                        }
                         audioController?.PlayDiceClatter();
                         break;
                     case PresentationEventType.GateUnlocked:
@@ -477,15 +535,9 @@ namespace Athanasia.UI
 
         private void HandleTransportError(string message)
         {
-            if (string.IsNullOrWhiteSpace(message))
-            {
-                return;
-            }
-
-            if (CurrentScreen == AppScreen.RoomHub && roomHubView != null)
-            {
-                roomHubView.ShowStatus(message, true);
-            }
+            if (string.IsNullOrWhiteSpace(message)) return;
+            if (CurrentScreen == AppScreen.RoomHub)
+                _hubController?.ShowStatus(message, true);
         }
 
         private string ResolveEffectiveLocalPlayerId(RoomMetadata room)
@@ -506,85 +558,63 @@ namespace Athanasia.UI
         private LocalRoomTransport GetOrCreateLocalTransport()
         {
             if (_sharedLocalTransport == null)
-            {
                 _sharedLocalTransport = new LocalRoomTransport();
-            }
             return _sharedLocalTransport;
         }
 
         private bool EnsureUserExists()
         {
-            if (CurrentUser != null && !string.IsNullOrWhiteSpace(CurrentUser.Id))
-            {
-                return true;
-            }
-
-            CurrentUser = CharacterCreationView.LoadSavedProfile();
-            if (CurrentUser != null)
-            {
-                return true;
-            }
-
+            if (CurrentUser != null && !string.IsNullOrWhiteSpace(CurrentUser.Id)) return true;
+            CurrentUser = CharacterCreationController.LoadSavedProfile();
+            if (CurrentUser != null) return true;
             ShowScreen(AppScreen.CharacterCreation);
             return false;
         }
 
         private void DisposeActiveTransport()
         {
-            if (_activeTransport == null)
-            {
-                return;
-            }
-
+            if (_activeTransport == null) return;
             _activeTransport.OnRoomUpdated -= HandleRoomUpdated;
             _activeTransport.OnPresentationEvents -= HandlePresentationEvents;
             _activeTransport.OnError -= HandleTransportError;
-
             if (!ReferenceEquals(_activeTransport, _sharedLocalTransport))
-            {
                 _activeTransport.Dispose();
-            }
             _activeTransport = null;
         }
 
         private void ResolveReferences()
         {
             if (audioController == null) audioController = FindFirstObjectByType<TabletopAudioController>(FindObjectsInactive.Include);
-            if (characterCreationView == null) characterCreationView = FindFirstObjectByType<CharacterCreationView>(FindObjectsInactive.Include);
-            if (roomHubView == null) roomHubView = FindFirstObjectByType<RoomHubView>(FindObjectsInactive.Include);
-            if (roomLobbyView == null) roomLobbyView = FindFirstObjectByType<RoomLobbyView>(FindObjectsInactive.Include);
             if (gameHudController == null) gameHudController = FindFirstObjectByType<GameHudController>(FindObjectsInactive.Include);
             if (mapEditorController == null) mapEditorController = FindFirstObjectByType<MapEditorController>(FindObjectsInactive.Include);
             if (boardView == null) boardView = FindFirstObjectByType<AthanasiaBoardView>(FindObjectsInactive.Include);
             if (boardCameraController == null) boardCameraController = FindFirstObjectByType<BoardCameraController>(FindObjectsInactive.Include);
             if (cardAnimationDirector == null) cardAnimationDirector = FindFirstObjectByType<CardAnimationDirector>(FindObjectsInactive.Include);
-            if (cardSpotlightOverlay == null) cardSpotlightOverlay = FindFirstObjectByType<CardSpotlightOverlay>(FindObjectsInactive.Include);
-            if (tabletopDieView == null) tabletopDieView = FindFirstObjectByType<TabletopDieView>(FindObjectsInactive.Include);
+            if (shellDocument == null) shellDocument = GetComponent<UIDocument>();
         }
 
         private void WireViewEvents()
         {
-            if (characterCreationView != null)
+            if (_charController != null)
+                _charController.OnProfileSaved += HandleProfileSaved;
+
+            if (_hubController != null)
             {
-                characterCreationView.OnProfileSaved += HandleProfileSaved;
+                _hubController.OnEditCharacterRequested += HandleEditCharacterRequested;
+                _hubController.OnOpenMapEditorRequested += HandleOpenMapEditorRequested;
+                _hubController.OnQuickPlayOfflineRequested += StartQuickPlayOffline;
+                _hubController.OnPassAndPlayRequested += StartPassAndPlayLobby;
+                _hubController.OnCreateOnlineRoomRequested += HandleCreateOnlineRoomSimple;
+                _hubController.OnCreateOnlineRoomWithOptionsRequested += CreateOnlineRoom;
+                _hubController.OnJoinOnlineRoomRequested += JoinOnlineRoom;
+                _hubController.OnJoinLocalRoomRequested += JoinLocalRoom;
+                _hubController.OnRejoinRequested += RequestRejoin;
             }
 
-            if (roomHubView != null)
+            if (_lobbyController != null)
             {
-                roomHubView.OnEditCharacterRequested += HandleEditCharacterRequested;
-                roomHubView.OnOpenMapEditorRequested += HandleOpenMapEditorRequested;
-                roomHubView.OnQuickPlayOfflineRequested += StartQuickPlayOffline;
-                roomHubView.OnPassAndPlayRequested += StartPassAndPlayLobby;
-                roomHubView.OnCreateOnlineRoomRequested += CreateOnlineRoom;
-                roomHubView.OnJoinOnlineRoomRequested += JoinOnlineRoom;
-                roomHubView.OnJoinLocalRoomRequested += JoinLocalRoom;
-                roomHubView.OnRejoinRequested += RequestRejoin;
-            }
-
-            if (roomLobbyView != null)
-            {
-                roomLobbyView.OnLeaveRoomRequested += LeaveActiveRoomToHub;
-                roomLobbyView.OnMatchStarted += HandleLobbyMatchStarted;
+                _lobbyController.OnLeaveRoomRequested += LeaveActiveRoomToHub;
+                _lobbyController.OnMatchStarted += HandleLobbyMatchStarted;
             }
 
             if (gameHudController != null)
@@ -602,27 +632,26 @@ namespace Athanasia.UI
 
         private void UnwireViewEvents()
         {
-            if (characterCreationView != null)
+            if (_charController != null)
+                _charController.OnProfileSaved -= HandleProfileSaved;
+
+            if (_hubController != null)
             {
-                characterCreationView.OnProfileSaved -= HandleProfileSaved;
+                _hubController.OnEditCharacterRequested -= HandleEditCharacterRequested;
+                _hubController.OnOpenMapEditorRequested -= HandleOpenMapEditorRequested;
+                _hubController.OnQuickPlayOfflineRequested -= StartQuickPlayOffline;
+                _hubController.OnPassAndPlayRequested -= StartPassAndPlayLobby;
+                _hubController.OnCreateOnlineRoomRequested -= HandleCreateOnlineRoomSimple;
+                _hubController.OnCreateOnlineRoomWithOptionsRequested -= CreateOnlineRoom;
+                _hubController.OnJoinOnlineRoomRequested -= JoinOnlineRoom;
+                _hubController.OnJoinLocalRoomRequested -= JoinLocalRoom;
+                _hubController.OnRejoinRequested -= RequestRejoin;
             }
 
-            if (roomHubView != null)
+            if (_lobbyController != null)
             {
-                roomHubView.OnEditCharacterRequested -= HandleEditCharacterRequested;
-                roomHubView.OnOpenMapEditorRequested -= HandleOpenMapEditorRequested;
-                roomHubView.OnQuickPlayOfflineRequested -= StartQuickPlayOffline;
-                roomHubView.OnPassAndPlayRequested -= StartPassAndPlayLobby;
-                roomHubView.OnCreateOnlineRoomRequested -= CreateOnlineRoom;
-                roomHubView.OnJoinOnlineRoomRequested -= JoinOnlineRoom;
-                roomHubView.OnJoinLocalRoomRequested -= JoinLocalRoom;
-                roomHubView.OnRejoinRequested -= RequestRejoin;
-            }
-
-            if (roomLobbyView != null)
-            {
-                roomLobbyView.OnLeaveRoomRequested -= LeaveActiveRoomToHub;
-                roomLobbyView.OnMatchStarted -= HandleLobbyMatchStarted;
+                _lobbyController.OnLeaveRoomRequested -= LeaveActiveRoomToHub;
+                _lobbyController.OnMatchStarted -= HandleLobbyMatchStarted;
             }
 
             if (gameHudController != null)
@@ -638,19 +667,22 @@ namespace Athanasia.UI
             }
         }
 
+        private void HandleCreateOnlineRoomSimple(string wsUrl, string roomName, MapDefinition map, string mapSource)
+        {
+            CreateOnlineRoom(wsUrl, roomName, map, mapSource, "player", CardsDatabase.CreateDefaultHostOptions());
+        }
+
         private void HandleProfileSaved(UserProfile profile)
         {
             CurrentUser = profile;
-            roomHubView?.BindUser(profile);
+            _hubController?.BindUser(profile);
             ShowScreen(AppScreen.RoomHub);
         }
 
         private void HandleEditCharacterRequested()
         {
-            if (characterCreationView != null && CurrentUser != null)
-            {
-                characterCreationView.BindProfile(CurrentUser);
-            }
+            if (_charController != null && CurrentUser != null)
+                _charController.BindProfile(CurrentUser);
             ShowScreen(AppScreen.CharacterCreation);
         }
 
@@ -689,9 +721,7 @@ namespace Athanasia.UI
         private static void SetActiveSafe(Component comp, bool active)
         {
             if (comp != null && comp.gameObject.activeSelf != active)
-            {
                 comp.gameObject.SetActive(active);
-            }
         }
     }
 }

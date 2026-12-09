@@ -1,0 +1,137 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../AthanasiaTheme.tss" />
+  <ui:Style src="RoomLobby.uss" />
+
+  <ui:VisualElement name="room-lobby-root" class="lobby-root tabletop-surface">
+    <!-- Sticky Lobby Header -->
+    <ui:VisualElement class="lobby-header">
+      <ui:VisualElement class="lobby-header-inner">
+        <ui:VisualElement class="lobby-brand">
+          <ui:VisualElement class="lobby-logo-box">
+            <ui:Label text="A" class="lobby-logo-letter font-serif" picking-mode="Ignore" />
+          </ui:VisualElement>
+          <ui:VisualElement class="lobby-brand-text">
+            <ui:VisualElement class="lobby-title-row">
+              <ui:Label name="lobby-room-name" text="Tabletop Match" class="lobby-room-name font-serif" />
+              <ui:VisualElement class="pill lobby-pill">
+                <ui:Label text="Lobby" class="lobby-pill-text" picking-mode="Ignore" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="lobby-mode-sub" text="Standard Player-Hosted Match" class="lobby-mode-sub text-ash" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Button name="lobby-leave-btn" class="btn-stone lobby-leave-btn">
+          <ui:VisualElement name="lobby-leave-icon" class="icon-16 lobby-leave-icon" picking-mode="Ignore" />
+          <ui:Label text="Leave Lobby" class="lobby-leave-label desktop-only" picking-mode="Ignore" />
+        </ui:Button>
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <!-- Single Scrollable Main Content -->
+    <ui:ScrollView mode="Vertical" class="lobby-scroll">
+      <ui:VisualElement class="lobby-main">
+        <!-- Left Column: Player Roster & Seat Order -->
+        <ui:VisualElement class="lobby-col-left">
+          <ui:VisualElement class="lobby-panel tabletop-card">
+            <ui:VisualElement class="lobby-roster-head">
+              <ui:VisualElement class="lobby-roster-title-row">
+                <ui:VisualElement name="lobby-users-icon" class="icon-20 lobby-roster-icon" picking-mode="Ignore" />
+                <ui:Label text="Players at Table" class="lobby-panel-title font-serif" />
+                <ui:VisualElement class="pill lobby-count-pill">
+                  <ui:Label name="lobby-player-count" text="1 / 7" class="lobby-count-text font-mono" picking-mode="Ignore" />
+                </ui:VisualElement>
+              </ui:VisualElement>
+
+              <ui:Button name="lobby-add-bot-btn" class="btn-stone lobby-add-bot-btn">
+                <ui:VisualElement name="lobby-add-bot-icon" class="icon-16 lobby-btn-icon" picking-mode="Ignore" />
+                <ui:Label text="Add Bot" class="lobby-add-bot-label" picking-mode="Ignore" />
+              </ui:Button>
+            </ui:VisualElement>
+
+            <!-- Dynamic Player Rows -->
+            <ui:VisualElement name="lobby-player-list" class="lobby-player-list" />
+
+            <!-- Minimum Players Notice -->
+            <ui:Label name="lobby-min-notice" text="Add at least 1 Companion Bot or invite a player to start (auto-fills to 4 seats)." class="lobby-min-notice inner-card text-brass" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Right Column: Room Code, Map Info & Host Options -->
+        <ui:VisualElement class="lobby-col-right">
+          <!-- Room Code Card -->
+          <ui:VisualElement class="lobby-panel lobby-code-card tabletop-card">
+            <ui:Label text="ROOM CODE" class="lobby-code-caption font-mono text-ash" />
+            <ui:VisualElement class="lobby-code-row">
+              <ui:Label name="lobby-room-code" text="------" class="lobby-code-value inner-card font-mono" />
+              <ui:Button name="lobby-copy-code-btn" class="btn-icon lobby-copy-btn">
+                <ui:VisualElement name="lobby-copy-icon" class="icon-20" picking-mode="Ignore" />
+              </ui:Button>
+            </ui:VisualElement>
+            <ui:Label name="lobby-copy-feedback" text="Copied to clipboard" class="lobby-copy-feedback text-jade" />
+            <ui:VisualElement class="divider-h lobby-card-divider" />
+            <ui:Label name="lobby-connection-label" text="Tabletop Sync Active" class="lobby-connection-label font-mono text-ash" />
+          </ui:VisualElement>
+
+          <!-- Selected Map Card -->
+          <ui:VisualElement class="lobby-panel tabletop-card">
+            <ui:Button name="lobby-map-toggle-btn" class="lobby-collapse-btn">
+              <ui:VisualElement class="lobby-collapse-left" picking-mode="Ignore">
+                <ui:VisualElement name="lobby-map-icon" class="icon-16 lobby-btn-icon" picking-mode="Ignore" />
+                <ui:Label name="lobby-map-name" text="Canonical Journey" class="lobby-collapse-title" picking-mode="Ignore" />
+              </ui:VisualElement>
+              <ui:VisualElement name="lobby-map-chevron" class="icon-16 mobile-only" picking-mode="Ignore" />
+            </ui:Button>
+
+            <ui:VisualElement name="lobby-map-details" class="lobby-details-box inner-card">
+              <ui:Label name="lobby-map-desc" text="The 4-realm pilgrimage to Aetherya." class="lobby-detail-desc text-ash" />
+              <ui:VisualElement class="divider-h lobby-detail-divider" />
+              <ui:VisualElement class="lobby-detail-stats">
+                <ui:Label name="lobby-map-tiles" text="0 Tiles" class="lobby-stat-text font-mono text-ash" />
+                <ui:Label name="lobby-map-gates" text="0 Gates" class="lobby-stat-text font-mono text-ash" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+          </ui:VisualElement>
+
+          <!-- Host Options Summary Card -->
+          <ui:VisualElement class="lobby-panel tabletop-card">
+            <ui:Button name="lobby-rules-toggle-btn" class="lobby-collapse-btn">
+              <ui:VisualElement class="lobby-collapse-left" picking-mode="Ignore">
+                <ui:VisualElement name="lobby-rules-icon" class="icon-16 lobby-btn-icon" picking-mode="Ignore" />
+                <ui:Label text="Match Rules &amp; Timers" class="lobby-collapse-title" picking-mode="Ignore" />
+              </ui:VisualElement>
+              <ui:VisualElement name="lobby-rules-chevron" class="icon-16 mobile-only" picking-mode="Ignore" />
+            </ui:Button>
+
+            <ui:VisualElement name="lobby-rules-details" class="lobby-details-box inner-card">
+              <ui:Label name="lobby-rule-clock" text="Clock: 30 min" class="lobby-rule-line font-mono text-ash" />
+              <ui:Label name="lobby-rule-pahiwatig" text="Pahiwatig: 45s" class="lobby-rule-line font-mono text-ash" />
+              <ui:Label name="lobby-rule-pagsubok" text="Pagsubok: 30s" class="lobby-rule-line font-mono text-ash" />
+              <ui:Label name="lobby-rule-huling" text="Huling Hamon: 60s" class="lobby-rule-line font-mono text-ash" />
+              <ui:Label name="lobby-rule-biyaya" text="Biyaya limit: 1/turn" class="lobby-rule-line font-mono text-ash" />
+              <ui:Label name="lobby-rule-huli" text="HULI: Available" class="lobby-rule-line font-mono text-ash" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:ScrollView>
+
+    <!-- Sticky Bottom CTA Bar -->
+    <ui:VisualElement class="lobby-footer">
+      <ui:VisualElement class="lobby-footer-inner">
+        <ui:Label name="lobby-footer-status" text="Waiting for Host to start the match" class="lobby-footer-status text-ash desktop-only" />
+        <ui:VisualElement class="lobby-footer-actions">
+          <ui:Button name="lobby-ready-btn" class="btn-jade lobby-ready-btn">
+            <ui:VisualElement name="lobby-ready-icon" class="icon-16 lobby-btn-icon" picking-mode="Ignore" />
+            <ui:Label name="lobby-ready-label" text="MARK READY" class="lobby-cta-label-light" picking-mode="Ignore" />
+          </ui:Button>
+
+          <ui:Button name="lobby-start-btn" class="btn-brass lobby-start-btn">
+            <ui:VisualElement name="lobby-start-icon" class="icon-16 lobby-btn-icon" picking-mode="Ignore" />
+            <ui:Label text="START MATCH" class="lobby-cta-label-dark" picking-mode="Ignore" />
+          </ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

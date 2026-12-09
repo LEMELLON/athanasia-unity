@@ -5,7 +5,8 @@
     "Athanasia.Core",
     "Athanasia.Runtime",
     "Unity.2D.Sprite.Editor",
-    "Unity.TextMeshPro",
+    "Unity.VectorGraphics",
+    "Unity.VectorGraphics.Editor",
     "Unity.RenderPipelines.Core.Runtime",
     "Unity.RenderPipelines.Universal.Runtime",
     "Unity.RenderPipelines.Universal.2D.Runtime"

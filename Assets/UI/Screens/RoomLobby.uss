@@ -1,0 +1,578 @@
+/* RoomLobby — Valid Unity 6000.6 USS */
+
+.lobby-root {
+  flex-grow: 1;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lobby-header {
+  flex-shrink: 0;
+  border-bottom-width: 1px;
+  border-bottom-color: var(--color-stone);
+  background-color: var(--color-surface);
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.bp-mobile .lobby-header {
+  padding-left: 14px;
+  padding-right: 14px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.lobby-header-inner {
+  width: 100%;
+  max-width: 1120px;
+  align-self: center;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lobby-brand {
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 1;
+  margin-right: 12px;
+}
+
+.lobby-logo-box {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-basalt);
+  border-width: 1px;
+  border-color: var(--color-brass);
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.lobby-logo-letter {
+  font-size: 18px;
+  -unity-font-style: bold;
+  color: var(--color-brass);
+  margin: 0px;
+  padding: 0px;
+}
+
+.lobby-brand-text {
+  flex-shrink: 1;
+}
+
+.lobby-title-row {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lobby-room-name {
+  font-size: 20px;
+  -unity-font-style: bold;
+  color: var(--color-parchment);
+  margin-right: 8px;
+}
+
+.bp-mobile .lobby-room-name {
+  font-size: 16px;
+}
+
+.lobby-pill {
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.lobby-pill-text {
+  font-size: 10px;
+  color: var(--color-brass);
+  -unity-font-definition: var(--font-mono);
+  margin: 0px;
+  padding: 0px;
+}
+
+.lobby-mode-sub {
+  font-size: 11px;
+  white-space: normal;
+}
+
+.lobby-leave-btn {
+  flex-shrink: 0;
+  min-width: 44px;
+}
+
+.lobby-leave-btn:hover {
+  border-color: var(--color-terracotta);
+}
+
+.lobby-leave-icon {
+  margin-right: 6px;
+}
+
+.bp-mobile .lobby-leave-icon {
+  margin-right: 0px;
+}
+
+.lobby-leave-label {
+  font-size: 12px;
+  -unity-font-style: bold;
+  color: var(--color-parchment);
+  margin: 0px;
+  padding: 0px;
+}
+
+.lobby-scroll {
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-height: 0px;
+}
+
+.lobby-main {
+  width: 100%;
+  max-width: 1120px;
+  align-self: center;
+  padding: 20px;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.bp-mobile .lobby-main {
+  flex-direction: column;
+  padding: 12px;
+}
+
+.lobby-col-left {
+  width: 61%;
+}
+
+.lobby-col-right {
+  width: 37%;
+}
+
+.bp-mobile .lobby-col-left,
+.bp-mobile .lobby-col-right {
+  width: 100%;
+}
+
+.bp-mobile .lobby-col-left {
+  margin-bottom: 14px;
+}
+
+.lobby-panel {
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.bp-mobile .lobby-panel {
+  padding: 14px;
+}
+
+.lobby-roster-head {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom-width: 1px;
+  border-bottom-color: var(--color-stone);
+  margin-bottom: 14px;
+}
+
+.lobby-roster-title-row {
+  flex-direction: row;
+  align-items: center;
+}
+
+.lobby-roster-icon {
+  margin-right: 8px;
+}
+
+.lobby-panel-title {
+  font-size: 17px;
+  -unity-font-style: bold;
+  color: var(--color-parchment);
+  margin-right: 8px;
+}
+
+.lobby-count-pill {
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.lobby-count-text {
+  font-size: 11px;
+  -unity-font-style: bold;
+  color: var(--color-brass);
+  margin: 0px;
+  padding: 0px;
+}
+
+.lobby-add-bot-btn {
+  border-color: var(--color-brass-border);
+}
+
+.lobby-add-bot-label {
+  font-size: 12px;
+  -unity-font-style: bold;
+  color: var(--color-brass);
+  margin: 0px;
+  padding: 0px;
+}
+
+.lobby-btn-icon {
+  margin-right: 6px;
+}
+
+.lobby-player-list {
+  flex-direction: column;
+}
+
+.lobby-player-card {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-basalt);
+  border-width: 1px;
+  border-color: var(--color-stone);
+  margin-bottom: 10px;
+  flex-direction: column;
+}
+
+.lobby-player-card--me {
+  background-color: var(--color-surface-selected);
+  border-color: var(--color-brass);
+}
+
+.lobby-player-top {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.lobby-player-left {
+  flex-direction: row;
+  align-items: flex-start;
+  flex-grow: 1;
+  flex-shrink: 1;
+  margin-right: 8px;
+}
+
+.lobby-seat-num {
+  width: 28px;
+  padding-top: 10px;
+  font-size: 12px;
+  -unity-font-style: bold;
+  color: var(--color-ash);
+  -unity-text-align: middle-center;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+.lobby-emblem-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  border-width: 1px;
+  border-color: var(--color-stone);
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+.lobby-emblem-icon {
+  width: 24px;
+  height: 24px;
+  -unity-background-scale-mode: scale-to-fit;
+}
+
+.lobby-player-info {
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+
+.lobby-player-name {
+  font-size: 15px;
+  -unity-font-style: bold;
+  color: var(--color-parchment);
+  white-space: normal;
+}
+
+.lobby-player-badges {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.lobby-badge {
+  padding-left: 6px;
+  padding-right: 6px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  border-radius: 6px;
+  border-width: 1px;
+  font-size: 10px;
+  margin-right: 6px;
+  margin-bottom: 2px;
+}
+
+.lobby-badge--you {
+  background-color: var(--color-brass-soft);
+  border-color: var(--color-brass-border);
+  color: var(--color-brass);
+  -unity-font-definition: var(--font-mono);
+}
+
+.lobby-badge--host {
+  background-color: var(--color-surface);
+  border-color: var(--color-brass-border);
+  color: var(--color-brass);
+}
+
+.lobby-badge--gm {
+  background-color: var(--color-jade-soft);
+  border-color: var(--color-jade-border);
+  color: var(--color-parchment);
+}
+
+.lobby-player-sub {
+  font-size: 11px;
+  color: var(--color-ash);
+}
+
+.lobby-ready-pill {
+  flex-direction: row;
+  align-items: center;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-radius: var(--radius-sm);
+  border-width: 1px;
+  border-color: var(--color-stone);
+  background-color: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.lobby-ready-pill--ready {
+  background-color: var(--color-jade-soft);
+  border-color: var(--color-jade-border);
+}
+
+.lobby-ready-text {
+  font-size: 11px;
+  -unity-font-style: bold;
+  color: var(--color-ash);
+  margin: 0px;
+  padding: 0px;
+}
+
+.lobby-ready-pill--ready .lobby-ready-text {
+  color: var(--color-parchment);
+}
+
+.lobby-host-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top-width: 1px;
+  border-top-color: var(--color-stone);
+}
+
+.lobby-host-btn {
+  margin-left: 6px;
+}
+
+.lobby-min-notice {
+  padding: 12px;
+  border-color: var(--color-brass-border);
+  font-size: 12px;
+  -unity-text-align: middle-center;
+  white-space: normal;
+  display: none;
+}
+
+/* Right Column */
+.lobby-code-card {
+  align-items: center;
+}
+
+.lobby-code-caption {
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.lobby-code-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.lobby-code-value {
+  font-size: 24px;
+  -unity-font-style: bold;
+  color: var(--color-brass);
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  margin-right: 8px;
+}
+
+.lobby-copy-feedback {
+  font-size: 11px;
+  display: none;
+  margin-bottom: 4px;
+}
+
+.lobby-card-divider {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.lobby-connection-label {
+  font-size: 11px;
+}
+
+.lobby-collapse-btn {
+  width: 100%;
+  min-height: 40px;
+  background-color: transparent;
+  border-width: 0px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px;
+  margin-bottom: 8px;
+}
+
+.lobby-collapse-left {
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 1;
+}
+
+.lobby-collapse-title {
+  font-size: 12px;
+  -unity-font-style: bold;
+  color: var(--color-parchment);
+  margin: 0px;
+  padding: 0px;
+}
+
+.lobby-details-box {
+  padding: 12px;
+}
+
+.lobby-detail-desc {
+  font-size: 11px;
+  white-space: normal;
+}
+
+.lobby-detail-divider {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.lobby-detail-stats {
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.lobby-stat-text {
+  font-size: 11px;
+}
+
+.lobby-rule-line {
+  font-size: 11px;
+  margin-bottom: 3px;
+  white-space: normal;
+}
+
+/* Sticky Footer */
+.lobby-footer {
+  flex-shrink: 0;
+  border-top-width: 1px;
+  border-top-color: var(--color-stone);
+  background-color: var(--color-surface);
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.bp-mobile .lobby-footer {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.lobby-footer-inner {
+  width: 100%;
+  max-width: 1120px;
+  align-self: center;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lobby-footer-status {
+  font-size: 12px;
+  white-space: normal;
+  flex-shrink: 1;
+  margin-right: 12px;
+}
+
+.lobby-footer-actions {
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.bp-mobile .lobby-footer-actions {
+  width: 100%;
+}
+
+.lobby-ready-btn {
+  min-height: 48px;
+  margin-right: 8px;
+}
+
+.bp-mobile .lobby-ready-btn,
+.bp-mobile .lobby-start-btn {
+  flex-grow: 1;
+}
+
+.lobby-start-btn {
+  min-height: 48px;
+}
+
+.lobby-cta-label-light {
+  color: var(--color-parchment);
+  font-size: 12px;
+  -unity-font-style: bold;
+  margin: 0px;
+  padding: 0px;
+}
+
+.lobby-cta-label-dark {
+  color: var(--color-basalt);
+  font-size: 12px;
+  -unity-font-style: bold;
+  margin: 0px;
+  padding: 0px;
+}

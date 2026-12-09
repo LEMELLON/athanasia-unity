@@ -1,8 +1,0 @@
-﻿<Solution>
-  <Project Path="Athanasia.Runtime.csproj" />
-  <Project Path="Athanasia.Core.csproj" />
-  <Project Path="Athanasia.Tests.EditMode.csproj" />
-  <Project Path="Athanasia.Tests.PlayMode.csproj" />
-  <Project Path="Unity.2D.Welcome.csproj" />
-  <Project Path="Athanasia.Editor.csproj" />
-</Solution>

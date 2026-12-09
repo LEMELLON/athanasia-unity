@@ -51,10 +51,18 @@ namespace Athanasia.Networking
         private Task _receiveTask;
         private string _sessionToken;
         private float _heartbeatAccumulator;
-        private float _clockAccumulator;
         private float _botThinkTimer;
         private DeterministicRng _botRng;
         private bool _disposed;
+
+        // Local clock interpolation anchor (eliminates 1Hz CLOCK_TICK HTTP POST spam)
+        private int _clockAnchorRemainingSeconds;
+        private long _clockAnchorUtcMs;
+        private bool _clockAnchorIsRunning;
+
+        // Deduplication for relayed CHAT_MESSAGE frames
+        private readonly HashSet<string> _seenChatIds = new HashSet<string>(StringComparer.Ordinal);
+        private readonly Queue<string> _seenChatOrder = new Queue<string>();
 
         public float HeartbeatIntervalSeconds { get; set; } = 15f;
         public float BotActionDelaySeconds { get; set; } = 0.55f;
@@ -259,8 +267,11 @@ namespace Athanasia.Networking
                 CurrentRoom.Status = "playing";
             }
 
-            CurrentRoom.Revision = (CurrentRoom.Revision ?? 0) + 1;
+            int baseRevision = CurrentRoom.Revision ?? 0;
+            int nextRevision = baseRevision + 1;
+            CurrentRoom.Revision = nextRevision;
             CurrentRoom.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
 
             OnRoomUpdated?.Invoke(CurrentRoom);
             if (result.Events != null && result.Events.Count > 0)
@@ -270,7 +281,7 @@ namespace Athanasia.Networking
 
             string code = CurrentRoom.RoomCode;
             GameState stateSnapshot = CurrentRoom.GameState;
-            _ = SyncCommandToServerAsync(code, stateSnapshot);
+            _ = SyncCommandToServerAsync(code, command, stateSnapshot, baseRevision, nextRevision);
         }
 
         public void SendChat(RuntimeChatMessage message)
@@ -289,6 +300,7 @@ namespace Athanasia.Networking
                 message.Timestamp = DateTime.Now.ToShortTimeString();
             }
 
+            RememberChatId(message.Id);
             OnChatMessage?.Invoke(message);
 
             if (_socket != null && _socket.State == WebSocketState.Open)
@@ -572,27 +584,46 @@ namespace Athanasia.Networking
                 }
             }
 
-            if (HostDrivesBotsAndClock && IsHost && CurrentRoom.Status == "playing" && CurrentRoom.GameState != null)
+            if (CurrentRoom.Status == "playing" && CurrentRoom.GameState != null)
             {
                 GameState state = CurrentRoom.GameState;
                 if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER || state.Phase == GamePhase.PAUSED)
                 {
+                    _clockAnchorIsRunning = false;
                     return;
                 }
 
+                // Interpolate countdown locally from Clock.RemainingSeconds + anchor timestamp (zero network spam)
                 if (state.Clock != null && state.Clock.IsRunning)
                 {
-                    _clockAccumulator += deltaTime;
-                    if (_clockAccumulator >= 1.0f)
+                    if (!_clockAnchorIsRunning)
                     {
-                        _clockAccumulator -= 1.0f;
-                        DispatchCommand(new GameCommand { Type = GameCommandType.CLOCK_TICK });
-                        state = CurrentRoom.GameState;
-                        if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER) return;
+                        ResetClockAnchor(state.Clock);
+                    }
+
+                    long elapsedSec = Math.Max(0L, (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - _clockAnchorUtcMs) / 1000L);
+                    int interpolated = Math.Max(0, _clockAnchorRemainingSeconds - (int)elapsedSec);
+                    if (interpolated != state.Clock.RemainingSeconds)
+                    {
+                        state.Clock.RemainingSeconds = interpolated;
+                        if (interpolated <= 0 && IsHost)
+                        {
+                            DispatchCommand(new GameCommand { Type = GameCommandType.CLOCK_TICK });
+                            state = CurrentRoom.GameState;
+                            if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER) return;
+                        }
+                        else
+                        {
+                            OnRoomUpdated?.Invoke(CurrentRoom);
+                        }
                     }
                 }
+                else
+                {
+                    _clockAnchorIsRunning = false;
+                }
 
-                if (ShouldBotActNow(state))
+                if (HostDrivesBotsAndClock && IsHost && ShouldBotActNow(state))
                 {
                     _botThinkTimer += deltaTime;
                     if (_botThinkTimer >= BotActionDelaySeconds)
@@ -704,12 +735,12 @@ namespace Athanasia.Networking
                 string type = msg["type"]?.Value<string>();
                 if (string.IsNullOrEmpty(type)) return;
 
-                if (type == "ROOM_UPDATED")
+                if (type == "ROOM_UPDATED" || type == "SYNC_REJECTED")
                 {
                     RoomMetadata room = msg["room"]?.ToObject<RoomMetadata>();
                     if (room != null)
                     {
-                        EnqueueRoomUpdate(room);
+                        EnqueueRoomUpdate(room, forceApply: type == "SYNC_REJECTED");
                     }
                 }
                 else if (type == "CHAT_MESSAGE")
@@ -717,7 +748,29 @@ namespace Athanasia.Networking
                     RuntimeChatMessage chat = msg["message"]?.ToObject<RuntimeChatMessage>();
                     if (chat != null)
                     {
-                        _mainThreadQueue.Enqueue(() => OnChatMessage?.Invoke(chat));
+                        _mainThreadQueue.Enqueue(() =>
+                        {
+                            if (!string.IsNullOrEmpty(chat.Id) && _seenChatIds.Contains(chat.Id))
+                            {
+                                return;
+                            }
+                            RememberChatId(chat.Id);
+                            OnChatMessage?.Invoke(chat);
+                        });
+                    }
+                }
+                else if (type == "COMMAND_REQUEST")
+                {
+                    GameCommand cmd = msg["command"]?.ToObject<GameCommand>();
+                    if (cmd != null)
+                    {
+                        _mainThreadQueue.Enqueue(() =>
+                        {
+                            if (IsHost)
+                            {
+                                DispatchCommand(cmd);
+                            }
+                        });
                     }
                 }
             }
@@ -807,8 +860,11 @@ namespace Athanasia.Networking
         private void SyncFullRoomToServer()
         {
             if (CurrentRoom == null) return;
-            CurrentRoom.Revision = (CurrentRoom.Revision ?? 0) + 1;
+            int baseRevision = CurrentRoom.Revision ?? 0;
+            int nextRevision = baseRevision + 1;
+            CurrentRoom.Revision = nextRevision;
             CurrentRoom.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
             OnRoomUpdated?.Invoke(CurrentRoom);
 
             string code = CurrentRoom.RoomCode;
@@ -817,7 +873,21 @@ namespace Athanasia.Networking
             {
                 try
                 {
-                    await PostJsonAsync<RoomMetadata>($"/api/rooms/{code}/command", new { room = snapshot });
+                    if (_socket != null && _socket.State == WebSocketState.Open)
+                    {
+                        await SendSocketJsonAsync(new
+                        {
+                            type = "STATE_SYNC",
+                            roomCode = code,
+                            baseRevision,
+                            revision = nextRevision,
+                            room = snapshot
+                        });
+                    }
+                    else
+                    {
+                        await PostJsonAsync<RoomMetadata>($"/api/rooms/{code}/command", new { room = snapshot });
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -826,11 +896,32 @@ namespace Athanasia.Networking
             });
         }
 
-        private async Task SyncCommandToServerAsync(string roomCode, GameState gameState)
+        private async Task SyncCommandToServerAsync(
+            string roomCode,
+            GameCommand command,
+            GameState gameState,
+            int baseRevision,
+            int nextRevision)
         {
             try
             {
-                await PostJsonAsync<RoomMetadata>($"/api/rooms/{roomCode}/command", new { gameState });
+                if (_socket != null && _socket.State == WebSocketState.Open)
+                {
+                    await SendSocketJsonAsync(new
+                    {
+                        type = "COMMAND_REQUEST",
+                        roomCode,
+                        playerId = LocalPlayerId,
+                        baseRevision,
+                        revision = nextRevision,
+                        command,
+                        gameState
+                    });
+                }
+                else
+                {
+                    await PostJsonAsync<RoomMetadata>($"/api/rooms/{roomCode}/command", new { gameState });
+                }
             }
             catch (Exception ex)
             {
@@ -838,13 +929,47 @@ namespace Athanasia.Networking
             }
         }
 
-        private void EnqueueRoomUpdate(RoomMetadata room)
+        private void EnqueueRoomUpdate(RoomMetadata room, bool forceApply = false)
         {
             _mainThreadQueue.Enqueue(() =>
             {
+                if (!forceApply && CurrentRoom != null &&
+                    string.Equals(CurrentRoom.RoomCode, room.RoomCode, StringComparison.OrdinalIgnoreCase) &&
+                    (room.Revision ?? 0) < (CurrentRoom.Revision ?? 0))
+                {
+                    return;
+                }
+
                 CurrentRoom = room;
+                ResetClockAnchor(room?.GameState?.Clock);
                 OnRoomUpdated?.Invoke(room);
             });
+        }
+
+        private void ResetClockAnchor(GameClockState clock)
+        {
+            if (clock == null)
+            {
+                _clockAnchorIsRunning = false;
+                _clockAnchorRemainingSeconds = 0;
+                _clockAnchorUtcMs = 0;
+                return;
+            }
+
+            _clockAnchorRemainingSeconds = clock.RemainingSeconds;
+            _clockAnchorUtcMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            _clockAnchorIsRunning = clock.IsRunning;
+        }
+
+        private void RememberChatId(string chatId)
+        {
+            if (string.IsNullOrEmpty(chatId) || !_seenChatIds.Add(chatId)) return;
+            _seenChatOrder.Enqueue(chatId);
+            while (_seenChatOrder.Count > 200)
+            {
+                string oldest = _seenChatOrder.Dequeue();
+                _seenChatIds.Remove(oldest);
+            }
         }
 
         private void EnqueueStateChange(TransportConnectionState state)
