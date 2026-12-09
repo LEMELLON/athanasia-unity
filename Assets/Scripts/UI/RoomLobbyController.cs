@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Athanasia.Core.Data;
 using Athanasia.Core.Models;
 using Athanasia.Networking;
 using UnityEngine;
@@ -26,6 +27,11 @@ namespace Athanasia.UI
         private readonly Button _leaveBtn;
         private readonly Label _playerCountLabel;
         private readonly Button _addBotBtn;
+        private readonly VisualElement _addHumanBar;
+        private readonly Button _humanAvatarBtn;
+        private readonly VisualElement _humanAvatarIcon;
+        private readonly TextField _humanNameInput;
+        private readonly Button _addHumanBtn;
         private readonly VisualElement _playerList;
         private readonly Label _minNoticeLabel;
 
@@ -33,6 +39,10 @@ namespace Athanasia.UI
         private readonly Button _copyCodeBtn;
         private readonly Label _copyFeedbackLabel;
         private readonly Label _connectionLabel;
+        private readonly VisualElement _serverUrlBox;
+        private readonly Label _serverUrlValue;
+        private readonly Button _copyUrlBtn;
+        private readonly Label _copyUrlFeedback;
 
         private readonly Button _mapToggleBtn;
         private readonly VisualElement _mapDetails;
@@ -62,6 +72,8 @@ namespace Athanasia.UI
         private UserProfile _currentUser;
         private bool _isMapExpanded = true;
         private bool _isRulesExpanded = true;
+        private int _selectedHumanAvatarIdx = 1;
+        private string _hostedServerUrl;
 
         public VisualElement Root => _root;
 
@@ -88,6 +100,11 @@ namespace Athanasia.UI
             _leaveBtn = _root.Q<Button>("lobby-leave-btn");
             _playerCountLabel = _root.Q<Label>("lobby-player-count");
             _addBotBtn = _root.Q<Button>("lobby-add-bot-btn");
+            _addHumanBar = _root.Q<VisualElement>("lobby-add-human-bar");
+            _humanAvatarBtn = _root.Q<Button>("lobby-human-avatar-btn");
+            _humanAvatarIcon = _root.Q<VisualElement>("lobby-human-avatar-icon");
+            _humanNameInput = _root.Q<TextField>("lobby-human-name-input");
+            _addHumanBtn = _root.Q<Button>("lobby-add-human-btn");
             _playerList = _root.Q<VisualElement>("lobby-player-list");
             _minNoticeLabel = _root.Q<Label>("lobby-min-notice");
 
@@ -95,6 +112,10 @@ namespace Athanasia.UI
             _copyCodeBtn = _root.Q<Button>("lobby-copy-code-btn");
             _copyFeedbackLabel = _root.Q<Label>("lobby-copy-feedback");
             _connectionLabel = _root.Q<Label>("lobby-connection-label");
+            _serverUrlBox = _root.Q<VisualElement>("lobby-server-url-box");
+            _serverUrlValue = _root.Q<Label>("lobby-server-url-value");
+            _copyUrlBtn = _root.Q<Button>("lobby-copy-url-btn");
+            _copyUrlFeedback = _root.Q<Label>("lobby-copy-url-feedback");
 
             _mapToggleBtn = _root.Q<Button>("lobby-map-toggle-btn");
             _mapDetails = _root.Q<VisualElement>("lobby-map-details");
@@ -155,9 +176,38 @@ namespace Athanasia.UI
             RenderRoom();
         }
 
+        public void SetHostedServerUrl(string url)
+        {
+            _hostedServerUrl = url;
+            UpdateHostedServerUrlBox();
+        }
+
         public void SetVisible(bool visible)
         {
             _root.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void UpdateHostedServerUrlBox()
+        {
+            if (_serverUrlBox == null) return;
+            bool show = !string.IsNullOrWhiteSpace(_hostedServerUrl);
+            _serverUrlBox.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+            if (_serverUrlValue != null && show)
+            {
+                _serverUrlValue.text = _hostedServerUrl;
+            }
+            if (_copyUrlFeedback != null)
+            {
+                _copyUrlFeedback.style.display = DisplayStyle.None;
+            }
+        }
+
+        private void UpdateSelectedHumanAvatarIcon()
+        {
+            if (_humanAvatarIcon == null || AvatarCatalog.DefaultAvatars.Count == 0) return;
+            AvatarPreset preset = AvatarCatalog.DefaultAvatars[_selectedHumanAvatarIdx % AvatarCatalog.DefaultAvatars.Count];
+            Color accent = ParseHexColor(preset.Color, BrassColor);
+            UiIconHelper.SetIcon(_humanAvatarIcon, UiIconHelper.NormalizeHeroKey(preset.Id), accent);
         }
 
         private void HandleTransportRoomUpdated(RoomMetadata updated)
@@ -176,7 +226,10 @@ namespace Athanasia.UI
             UiIconHelper.SetIcon(_root.Q<VisualElement>("lobby-leave-icon"), "log-out", AshColor);
             UiIconHelper.SetIcon(_root.Q<VisualElement>("lobby-users-icon"), "users", BrassColor);
             UiIconHelper.SetIcon(_root.Q<VisualElement>("lobby-add-bot-icon"), "plus", BrassColor);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("lobby-add-human-icon"), "plus", BasaltColor);
             UiIconHelper.SetIcon(_root.Q<VisualElement>("lobby-copy-icon"), "scroll-text", ParchmentColor);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("lobby-copy-url-icon"), "scroll-text", ParchmentColor);
+            UpdateSelectedHumanAvatarIcon();
             UiIconHelper.SetIcon(_root.Q<VisualElement>("lobby-map-icon"), "map", BrassColor);
             UiIconHelper.SetIcon(_root.Q<VisualElement>("lobby-rules-icon"), "scroll-text", BrassColor);
             UiIconHelper.SetIcon(_mapChevron, "chevron-up", AshColor);
@@ -205,6 +258,52 @@ namespace Athanasia.UI
                 {
                     _transport?.AddBot();
                     OnAddBotRequested?.Invoke();
+                };
+            }
+
+            if (_humanAvatarBtn != null)
+            {
+                _humanAvatarBtn.clicked += () =>
+                {
+                    _selectedHumanAvatarIdx = (_selectedHumanAvatarIdx + 1) % Math.Max(1, AvatarCatalog.DefaultAvatars.Count);
+                    UpdateSelectedHumanAvatarIcon();
+                };
+            }
+
+            if (_addHumanBtn != null)
+            {
+                _addHumanBtn.clicked += () =>
+                {
+                    if (_transport is LocalRoomTransport local)
+                    {
+                        AvatarPreset preset = AvatarCatalog.DefaultAvatars[_selectedHumanAvatarIdx % AvatarCatalog.DefaultAvatars.Count];
+                        string rawName = (_humanNameInput?.value ?? string.Empty).Trim();
+                        local.AddLocalPlayer(rawName, preset.Id);
+                        _selectedHumanAvatarIdx = (_selectedHumanAvatarIdx + 1) % Math.Max(1, AvatarCatalog.DefaultAvatars.Count);
+                        UpdateSelectedHumanAvatarIcon();
+                        if (_humanNameInput != null && _room?.Players != null)
+                        {
+                            int humanCount = 0;
+                            foreach (RoomPlayer p in _room.Players)
+                            {
+                                if (p.IsBot != true) humanCount++;
+                            }
+                            _humanNameInput.value = $"Player {humanCount + 1}";
+                        }
+                    }
+                };
+            }
+
+            if (_copyUrlBtn != null)
+            {
+                _copyUrlBtn.clicked += () =>
+                {
+                    if (string.IsNullOrWhiteSpace(_hostedServerUrl)) return;
+                    GUIUtility.systemCopyBuffer = _hostedServerUrl;
+                    if (_copyUrlFeedback != null)
+                    {
+                        _copyUrlFeedback.style.display = DisplayStyle.Flex;
+                    }
                 };
             }
 
@@ -301,10 +400,14 @@ namespace Athanasia.UI
             }
             if (_connectionLabel != null)
             {
-                _connectionLabel.text = _transport is WebSocketRoomTransport
-                    ? "Online WebSocket Sync Active"
-                    : "Local Tabletop Sync Active";
+                if (!string.IsNullOrWhiteSpace(_hostedServerUrl))
+                    _connectionLabel.text = "Built-in Unity Server Active (LAN/Crossplay)";
+                else
+                    _connectionLabel.text = _transport is WebSocketRoomTransport
+                        ? "Online WebSocket Sync Active"
+                        : "Local Pass-and-Play Tabletop Active";
             }
+            UpdateHostedServerUrlBox();
 
             List<RoomPlayer> players = _room.Players ?? new List<RoomPlayer>();
             int boardCount = 0;
@@ -322,6 +425,12 @@ namespace Athanasia.UI
             if (_addBotBtn != null)
             {
                 _addBotBtn.style.display = isHost && boardCount < 7 ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+            if (_addHumanBar != null)
+            {
+                _addHumanBar.style.display = isHost && _transport is LocalRoomTransport && boardCount < 7
+                    ? DisplayStyle.Flex
+                    : DisplayStyle.None;
             }
             if (_minNoticeLabel != null)
             {
@@ -352,7 +461,9 @@ namespace Athanasia.UI
             {
                 if (canStartMatch)
                 {
-                    _footerStatusLabel.text = "Ready to begin match (auto-fills empty seats up to 4 with Bots)";
+                    _footerStatusLabel.text = boardCount < 4
+                        ? "Ready to begin match (auto-fills empty seats up to 4 with Bots)"
+                        : $"Ready to begin match ({boardCount} seated players)";
                 }
                 else if (isHost)
                 {

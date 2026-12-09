@@ -159,10 +159,13 @@ namespace Athanasia.UI
 
         // Pass-and-Play Privacy Curtain
         private VisualElement _privacyCurtain;
+        private Label _privacyKicker;
         private VisualElement _privacyCrest;
         private Label _privacyPlayerName;
+        private Label _privacyHint;
         private Button _revealTurnBtn;
         private string _revealedTurnKey = string.Empty;
+        private string _pendingCurtainKey = string.Empty;
 
         // Sub-controllers
         private FloatingChatController _chatController;
@@ -275,6 +278,7 @@ namespace Athanasia.UI
                 _transport.OnRoomUpdated += HandleRoomUpdated;
                 _transport.OnChatMessage += HandleChatMessage;
                 _transport.OnPresentationEvents += HandlePresentationEvents;
+                _transport.OnError += HandleTransportError;
 
                 if (_transport.CurrentRoom != null)
                 {
@@ -289,6 +293,17 @@ namespace Athanasia.UI
             _transport.OnRoomUpdated -= HandleRoomUpdated;
             _transport.OnChatMessage -= HandleChatMessage;
             _transport.OnPresentationEvents -= HandlePresentationEvents;
+            _transport.OnError -= HandleTransportError;
+        }
+
+        private void HandleTransportError(string message)
+        {
+            if (string.IsNullOrWhiteSpace(message)) return;
+            Debug.LogWarning($"[GameHudController] {message}");
+            if (_turnStatusDesc != null)
+            {
+                _turnStatusDesc.text = message;
+            }
         }
 
         private void ResolveSceneReferences()
@@ -397,8 +412,10 @@ namespace Athanasia.UI
             _mobileQuickLabel = _root.Q<Label>("gt-mobile-quick-label");
 
             _privacyCurtain = _root.Q<VisualElement>("gt-privacy-curtain");
+            _privacyKicker = _root.Q<Label>("gt-privacy-kicker");
             _privacyCrest = _root.Q<VisualElement>("gt-privacy-crest");
             _privacyPlayerName = _root.Q<Label>("gt-privacy-player-name");
+            _privacyHint = _root.Q<Label>("gt-privacy-hint");
             _revealTurnBtn = _root.Q<Button>("gt-btn-reveal-turn");
         }
 
@@ -605,9 +622,13 @@ namespace Athanasia.UI
 
             _revealTurnBtn?.RegisterCallback<ClickEvent>(_ =>
             {
-                if (_currentState != null)
+                if (!string.IsNullOrEmpty(_pendingCurtainKey))
                 {
-                    _revealedTurnKey = $"{_currentState.RoundNumber}:{_currentState.ActivePlayerId}";
+                    _revealedTurnKey = _pendingCurtainKey;
+                }
+                else if (_currentState != null)
+                {
+                    _revealedTurnKey = $"turn:{_currentState.RoundNumber}:{_currentState.ActivePlayerId}";
                 }
                 if (_privacyCurtain != null) _privacyCurtain.style.display = DisplayStyle.None;
             });
@@ -900,21 +921,66 @@ namespace Athanasia.UI
                 return;
             }
 
-            if (!state.Players.TryGetValue(state.ActivePlayerId, out PlayerState active) || active == null || active.IsBot == true)
+            int humanCount = 0;
+            foreach (PlayerState p in state.Players.Values)
+            {
+                if (p != null && p.IsBot != true) humanCount++;
+            }
+            if (humanCount <= 1)
             {
                 _privacyCurtain.style.display = DisplayStyle.None;
                 return;
             }
 
-            string key = $"{state.RoundNumber}:{active.Id}";
+            PlayerState targetHuman = null;
+            string key = string.Empty;
+            bool isSanggaHandoff = false;
+
+            if (state.SanggaWindow != null && !string.IsNullOrEmpty(state.SanggaWindow.TargetPlayerId))
+            {
+                if (state.Players.TryGetValue(state.SanggaWindow.TargetPlayerId, out PlayerState sanggaTarget) &&
+                    sanggaTarget != null && sanggaTarget.IsBot != true)
+                {
+                    targetHuman = sanggaTarget;
+                    key = $"sangga:{state.SanggaWindow.Id}:{sanggaTarget.Id}";
+                    isSanggaHandoff = true;
+                }
+            }
+
+            if (targetHuman == null)
+            {
+                if (!state.Players.TryGetValue(state.ActivePlayerId, out PlayerState active) || active == null || active.IsBot == true)
+                {
+                    _privacyCurtain.style.display = DisplayStyle.None;
+                    return;
+                }
+                targetHuman = active;
+                key = $"turn:{state.RoundNumber}:{active.Id}";
+            }
+
+            _pendingCurtainKey = key;
             if (_revealedTurnKey == key)
             {
                 _privacyCurtain.style.display = DisplayStyle.None;
                 return;
             }
 
-            if (_privacyPlayerName != null) _privacyPlayerName.text = StripBot(active.Name);
-            if (_privacyCrest != null) UiIconHelper.SetIcon(_privacyCrest, UiIconHelper.NormalizeHeroKey(active.Avatar));
+            if (_privacyKicker != null)
+            {
+                _privacyKicker.text = isSanggaHandoff ? "URGENT REACTION — PASS DEVICE TO" : "PASS DEVICE TO";
+            }
+            if (_privacyPlayerName != null) _privacyPlayerName.text = StripBot(targetHuman.Name);
+            if (_privacyCrest != null) UiIconHelper.SetIcon(_privacyCrest, UiIconHelper.NormalizeHeroKey(targetHuman.Avatar));
+            if (_privacyHint != null)
+            {
+                _privacyHint.text = isSanggaHandoff
+                    ? "You may hold a Sangga reaction card. Keep your Biyaya hand hidden from other players."
+                    : "Keep your secret Role, Sumpa, and Biyaya hand hidden from other players.";
+            }
+            if (_revealTurnBtn != null)
+            {
+                _revealTurnBtn.text = isSanggaHandoff ? "Ready — View Reaction" : "Ready — Reveal My Turn";
+            }
             _privacyCurtain.style.display = DisplayStyle.Flex;
         }
 
@@ -1026,7 +1092,12 @@ namespace Athanasia.UI
             // Sticky Footer (Haunt + Peek)
             if (_castHauntBtn != null)
             {
-                bool showHaunt = local != null && local.Id == state.ActivePlayerId && local.Role == PlayerRole.anino && local.HauntUses > 0;
+                bool showHaunt = local != null &&
+                                 local.Id == state.ActivePlayerId &&
+                                 local.Role == PlayerRole.anino &&
+                                 local.HauntUses > 0 &&
+                                 state.SanggaWindow == null &&
+                                 (state.Phase == GamePhase.TURN_START || state.Phase == GamePhase.CARD_WINDOW);
                 _castHauntBtn.style.display = showHaunt ? DisplayStyle.Flex : DisplayStyle.None;
                 if (_hauntLabel != null && local != null) _hauntLabel.text = $"Cast Haunt ({local.HauntUses})";
             }
@@ -1056,20 +1127,39 @@ namespace Athanasia.UI
             if (_handCountLabel != null) _handCountLabel.text = $"BIYAYA HAND ({handCount})";
             if (_cardsPlayedLabel != null) _cardsPlayedLabel.text = $"{active.CardsPlayedThisTurn} / {limit} Played";
 
+            int activeRealm = state.Board?.Spaces != null &&
+                              active.Position >= 0 &&
+                              active.Position < state.Board.Spaces.Count
+                ? state.Board.Spaces[active.Position].RealmIndex
+                : -1;
+
             bool hasTargeted = active.BiyayaHand != null &&
                                (active.BiyayaHand.Contains(BiyayaCardId.HATAK) || active.BiyayaHand.Contains(BiyayaCardId.PALIT_ANYO));
             if (_targetPickerBox != null) _targetPickerBox.style.display = hasTargeted ? DisplayStyle.Flex : DisplayStyle.None;
 
+            int sameRealmOpponentCount = 0;
             if (hasTargeted && _targetDropdown != null && state.Players != null)
             {
-                var choices = new List<string> { "-- Choose Target --" };
+                var choices = new List<string> { "-- Choose Target (Same Realm) --" };
                 _targetPlayerIds.Clear();
                 _targetPlayerIds.Add(string.Empty);
                 foreach (PlayerState p in state.Players.Values)
                 {
                     if (p.Id == active.Id) continue;
+                    int targetRealm = state.Board?.Spaces != null &&
+                                      p.Position >= 0 &&
+                                      p.Position < state.Board.Spaces.Count
+                        ? state.Board.Spaces[p.Position].RealmIndex
+                        : -2;
+                    if (activeRealm >= 0 && targetRealm != activeRealm) continue;
+
+                    sameRealmOpponentCount++;
                     choices.Add($"{StripBot(p.Name)} (Sp {p.Position})");
                     _targetPlayerIds.Add(p.Id);
+                }
+                if (sameRealmOpponentCount == 0)
+                {
+                    choices[0] = "-- No opponents in your realm --";
                 }
                 _targetDropdown.choices = choices;
                 if (_targetDropdown.index < 0 || _targetDropdown.index >= choices.Count) _targetDropdown.index = 0;
@@ -1115,9 +1205,9 @@ namespace Athanasia.UI
                                 DispatchCommand(new GameCommand { Type = GameCommandType.PLAY_BIYAYA, CardId = cid, TargetPlayerId = target });
                             })
                             {
-                                text = "Play Biyaya"
+                                text = card.TargetRequired && sameRealmOpponentCount == 0 ? "No Same-Realm Target" : "Play Biyaya"
                             };
-                            playBtn.SetEnabled(canPlay);
+                            playBtn.SetEnabled(canPlay && (!card.TargetRequired || sameRealmOpponentCount > 0));
                             playBtn.AddToClassList("btn-brass");
                             row.Add(playBtn);
                         }
@@ -1501,7 +1591,7 @@ namespace Athanasia.UI
         {
             if (_transport == null || string.IsNullOrWhiteSpace(text)) return;
             bool isDedicatedGM = IsDedicatedGM(_currentRoom);
-            string pid = _transport.LocalPlayerId ?? "local";
+            string pid = ResolveEffectivePlayerId(_currentRoom, _currentState, isDedicatedGM) ?? _transport.LocalPlayerId ?? "local";
             PlayerState senderP = _currentState?.Players != null && _currentState.Players.TryGetValue(pid, out PlayerState found) ? found : null;
 
             var msg = new RuntimeChatMessage
@@ -1558,7 +1648,21 @@ namespace Athanasia.UI
         private string ResolveEffectivePlayerId(RoomMetadata room, GameState state, bool isDedicatedGM)
         {
             if (isDedicatedGM || state?.Players == null) return null;
-            if (_isPassAndPlay) return state.ActivePlayerId;
+            if (_isPassAndPlay)
+            {
+                if (state.SanggaWindow != null &&
+                    !string.IsNullOrEmpty(state.SanggaWindow.TargetPlayerId) &&
+                    state.Players.TryGetValue(state.SanggaWindow.TargetPlayerId, out PlayerState sTarget) &&
+                    sTarget.IsBot != true)
+                {
+                    return sTarget.Id;
+                }
+                if (state.Players.TryGetValue(state.ActivePlayerId, out PlayerState active) && active.IsBot != true)
+                {
+                    return state.ActivePlayerId;
+                }
+                return null;
+            }
 
             string localId = _transport?.LocalPlayerId;
             if (!string.IsNullOrEmpty(localId))

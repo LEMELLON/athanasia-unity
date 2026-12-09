@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Athanasia.Core.Data;
 using Athanasia.Core.Map;
 using Athanasia.Core.Models;
+using Athanasia.Networking;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -65,7 +66,12 @@ namespace Athanasia.UI
         private readonly Button _modalCancelBtn;
         private readonly Button _modalSubmitBtn;
         private readonly TextField _crmRoomNameInput;
+        private readonly Button _crmServerEmbeddedBtn;
+        private readonly Button _crmServerExternalBtn;
+        private readonly VisualElement _crmWsUrlSection;
         private readonly TextField _crmWsUrlInput;
+        private readonly Button _crmTestServerBtn;
+        private readonly Label _crmServerStatusLabel;
         private readonly Button _crmRolePlayerBtn;
         private readonly Button _crmRoleGmBtn;
         private readonly Button _crmMapCanonicalBtn;
@@ -87,6 +93,7 @@ namespace Athanasia.UI
         private UserProfile _currentUser;
         private JoinTab _activeTab = JoinTab.Online;
         private bool _isSfxMuted;
+        private bool _crmUseEmbeddedServer = true;
         private string _crmGmMode = "player";
         private string _crmMapSource = "canonical";
         private bool _crmAdvancedExpanded;
@@ -99,11 +106,11 @@ namespace Athanasia.UI
         public event Action OnOpenMapEditorRequested;
         public event Action<MapDefinition, string> OnQuickPlayOfflineRequested;
         public event Action<MapDefinition, string> OnPassAndPlayRequested;
-        public event Action<string, string, MapDefinition, string> OnCreateOnlineRoomRequested;
-        public event Action<string, string, MapDefinition, string, string, HostOptions> OnCreateOnlineRoomWithOptionsRequested;
+        public event Action<bool, string, string, MapDefinition, string, string, HostOptions> OnCreateOnlineRoomWithOptionsRequested;
         public event Action<string, string> OnJoinOnlineRoomRequested;
         public event Action<string> OnJoinLocalRoomRequested;
         public event Action<string, string, string> OnRejoinRequested;
+        public event Action<string> OnRefreshRoomsRequested;
         public event Action<bool> OnSfxMuteToggled;
         public event Action<RoomMetadata> OnRecentRoomSelected;
 
@@ -154,7 +161,12 @@ namespace Athanasia.UI
             _modalCancelBtn = _root.Q<Button>("crm-cancel-btn");
             _modalSubmitBtn = _root.Q<Button>("crm-submit-btn");
             _crmRoomNameInput = _root.Q<TextField>("crm-room-name-input");
+            _crmServerEmbeddedBtn = _root.Q<Button>("crm-server-embedded-btn");
+            _crmServerExternalBtn = _root.Q<Button>("crm-server-external-btn");
+            _crmWsUrlSection = _root.Q<VisualElement>("crm-ws-url-section");
             _crmWsUrlInput = _root.Q<TextField>("crm-ws-url-input");
+            _crmTestServerBtn = _root.Q<Button>("crm-test-server-btn");
+            _crmServerStatusLabel = _root.Q<Label>("crm-server-status-label");
             _crmRolePlayerBtn = _root.Q<Button>("crm-role-player-btn");
             _crmRoleGmBtn = _root.Q<Button>("crm-role-gm-btn");
             _crmMapCanonicalBtn = _root.Q<Button>("crm-map-canonical-btn");
@@ -353,6 +365,8 @@ namespace Athanasia.UI
 
             UiIconHelper.SetIcon(_root.Q<VisualElement>("crm-compass-icon"), "compass", BrassColor);
             UiIconHelper.SetIcon(_root.Q<VisualElement>("crm-close-icon"), "x", AshColor);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("crm-server-embedded-icon"), "play", JadeColor);
+            UiIconHelper.SetIcon(_root.Q<VisualElement>("crm-server-external-icon"), "compass", BrassColor);
             UiIconHelper.SetIcon(_root.Q<VisualElement>("crm-role-player-icon"), "shield", JadeColor);
             UiIconHelper.SetIcon(_root.Q<VisualElement>("crm-role-gm-icon"), "crown", BrassColor);
             UiIconHelper.SetIcon(_root.Q<VisualElement>("crm-map-canonical-icon"), "map", BrassColor);
@@ -416,12 +430,38 @@ namespace Athanasia.UI
 
             if (_refreshRoomsBtn != null)
             {
-                _refreshRoomsBtn.clicked += () => RefreshCustomMaps();
+                _refreshRoomsBtn.clicked += () =>
+                {
+                    RefreshCustomMaps();
+                    string wsUrl = (_wsUrlInput?.value ?? "http://localhost:3000").Trim();
+                    OnRefreshRoomsRequested?.Invoke(wsUrl);
+                };
             }
 
             // CreateRoomModal wiring
             if (_modalCloseBtn != null) _modalCloseBtn.clicked += () => SetModalOpen(false);
             if (_modalCancelBtn != null) _modalCancelBtn.clicked += () => SetModalOpen(false);
+
+            if (_crmServerEmbeddedBtn != null)
+            {
+                _crmServerEmbeddedBtn.clicked += () =>
+                {
+                    _crmUseEmbeddedServer = true;
+                    UpdateModalSelections();
+                };
+            }
+            if (_crmServerExternalBtn != null)
+            {
+                _crmServerExternalBtn.clicked += () =>
+                {
+                    _crmUseEmbeddedServer = false;
+                    UpdateModalSelections();
+                };
+            }
+            if (_crmTestServerBtn != null)
+            {
+                _crmTestServerBtn.clicked += HandleTestServerHealth;
+            }
 
             if (_crmRolePlayerBtn != null)
             {
@@ -600,8 +640,27 @@ namespace Athanasia.UI
             }
         }
 
+        private async void HandleTestServerHealth()
+        {
+            if (_crmServerStatusLabel == null) return;
+            _crmServerStatusLabel.style.display = DisplayStyle.Flex;
+            _crmServerStatusLabel.style.color = AshColor;
+            _crmServerStatusLabel.text = "Testing server connection...";
+
+            string url = (_crmWsUrlInput?.value ?? "http://localhost:3000").Trim();
+            (bool ok, string msg) = await WebSocketRoomTransport.CheckHealthAsync(url);
+            _crmServerStatusLabel.style.color = ok ? JadeColor : TerracottaColor;
+            _crmServerStatusLabel.text = msg;
+        }
+
         private void UpdateModalSelections()
         {
+            _crmServerEmbeddedBtn?.EnableInClassList("crm-choice-card--selected", _crmUseEmbeddedServer);
+            _crmServerExternalBtn?.EnableInClassList("crm-choice-card--selected", !_crmUseEmbeddedServer);
+            if (_crmWsUrlSection != null)
+            {
+                _crmWsUrlSection.style.display = _crmUseEmbeddedServer ? DisplayStyle.None : DisplayStyle.Flex;
+            }
             _crmRolePlayerBtn?.EnableInClassList("crm-choice-card--selected", _crmGmMode == "player");
             _crmRoleGmBtn?.EnableInClassList("crm-choice-card--selected", _crmGmMode == "dedicated_gm");
             _crmMapCanonicalBtn?.EnableInClassList("crm-choice-card--selected", _crmMapSource == "canonical");
@@ -626,8 +685,14 @@ namespace Athanasia.UI
             if (_crmAutoBotToggle != null) _hostOptions.AutoBotTurns = _crmAutoBotToggle.value;
 
             SetModalOpen(false);
-            OnCreateOnlineRoomRequested?.Invoke(wsUrl, roomName, selectedMap, _crmMapSource);
-            OnCreateOnlineRoomWithOptionsRequested?.Invoke(wsUrl, roomName, selectedMap, _crmMapSource, _crmGmMode, _hostOptions);
+            OnCreateOnlineRoomWithOptionsRequested?.Invoke(
+                _crmUseEmbeddedServer,
+                wsUrl,
+                roomName,
+                selectedMap,
+                _crmMapSource,
+                _crmGmMode,
+                _hostOptions);
         }
 
         private static AvatarPreset FindAvatarPreset(string avatarId)

@@ -306,18 +306,18 @@
       </ui:Button>
     </ui:VisualElement>
 
-    <!-- 4. PASS-AND-PLAY PRIVACY CURTAIN -->
+    <!-- 4. MODALS & URGENT BANNERS HOST -->
+    <ui:VisualElement name="gt-modals-host" class="gt-modals-host" picking-mode="Ignore" />
+
+    <!-- 5. PASS-AND-PLAY PRIVACY CURTAIN (rendered above modals/banners) -->
     <ui:VisualElement name="gt-privacy-curtain" class="gt-privacy-curtain">
       <ui:VisualElement class="gt-privacy-card tabletop-card">
-        <ui:Label text="PASS DEVICE TO" class="gt-privacy-kicker font-mono" />
+        <ui:Label name="gt-privacy-kicker" text="PASS DEVICE TO" class="gt-privacy-kicker font-mono" />
         <ui:VisualElement name="gt-privacy-crest" class="gt-privacy-crest" />
         <ui:Label name="gt-privacy-player-name" text="Adventurer" class="gt-privacy-player-name font-serif" />
-        <ui:Label text="Keep your secret Role, Sumpa, and Biyaya hand hidden from other players." class="gt-privacy-hint text-ash" />
+        <ui:Label name="gt-privacy-hint" text="Keep your secret Role, Sumpa, and Biyaya hand hidden from other players." class="gt-privacy-hint text-ash" />
         <ui:Button name="gt-btn-reveal-turn" text="Ready — Reveal My Turn" class="btn-brass gt-full-btn" />
       </ui:VisualElement>
     </ui:VisualElement>
-
-    <!-- 5. MODALS & URGENT BANNERS HOST -->
-    <ui:VisualElement name="gt-modals-host" class="gt-modals-host" picking-mode="Ignore" />
   </ui:VisualElement>
 </ui:UXML>

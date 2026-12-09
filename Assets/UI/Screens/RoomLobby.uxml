@@ -49,6 +49,18 @@
               </ui:Button>
             </ui:VisualElement>
 
+            <!-- Add Local Human Player (Pass-and-Play Hotseat) -->
+            <ui:VisualElement name="lobby-add-human-bar" class="lobby-add-human-bar inner-card">
+              <ui:Button name="lobby-human-avatar-btn" class="btn-icon lobby-human-avatar-btn" tooltip="Cycle Hero Emblem">
+                <ui:VisualElement name="lobby-human-avatar-icon" class="icon-20" picking-mode="Ignore" />
+              </ui:Button>
+              <ui:TextField name="lobby-human-name-input" max-length="20" value="Player 2" class="athanasia-input lobby-human-name-input" />
+              <ui:Button name="lobby-add-human-btn" class="btn-brass lobby-add-human-btn">
+                <ui:VisualElement name="lobby-add-human-icon" class="icon-16 lobby-btn-icon" picking-mode="Ignore" />
+                <ui:Label text="Add Player" class="lobby-cta-label-dark" picking-mode="Ignore" />
+              </ui:Button>
+            </ui:VisualElement>
+
             <!-- Dynamic Player Rows -->
             <ui:VisualElement name="lobby-player-list" class="lobby-player-list" />
 
@@ -71,6 +83,17 @@
             <ui:Label name="lobby-copy-feedback" text="Copied to clipboard" class="lobby-copy-feedback text-jade" />
             <ui:VisualElement class="divider-h lobby-card-divider" />
             <ui:Label name="lobby-connection-label" text="Tabletop Sync Active" class="lobby-connection-label font-mono text-ash" />
+
+            <ui:VisualElement name="lobby-server-url-box" class="lobby-server-url-box inner-card">
+              <ui:Label text="LAN / TAILSCALE SERVER URL" class="lobby-code-caption font-mono text-ash" />
+              <ui:VisualElement class="lobby-server-url-row">
+                <ui:Label name="lobby-server-url-value" text="http://localhost:3000" class="lobby-server-url-value font-mono text-brass" />
+                <ui:Button name="lobby-copy-url-btn" class="btn-icon lobby-copy-url-btn" tooltip="Copy Server URL">
+                  <ui:VisualElement name="lobby-copy-url-icon" class="icon-16" picking-mode="Ignore" />
+                </ui:Button>
+              </ui:VisualElement>
+              <ui:Label name="lobby-copy-url-feedback" text="Server URL copied" class="lobby-copy-feedback text-jade" />
+            </ui:VisualElement>
           </ui:VisualElement>
 
           <!-- Selected Map Card -->

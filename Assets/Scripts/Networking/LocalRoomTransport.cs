@@ -36,6 +36,7 @@ namespace Athanasia.Networking
         private DeterministicRng _botRng;
 
         private float _botThinkTimer;
+        private float _activeModalTickAccum;
         private int _clockAnchorRemainingSeconds;
         private long _clockAnchorUtcMs;
         private bool _clockAnchorIsRunning;
@@ -219,6 +220,50 @@ namespace Athanasia.Networking
             ResetClockAnchor(null);
             SetConnectionState(TransportConnectionState.Disconnected);
             return Task.CompletedTask;
+        }
+
+        public RoomPlayer AddLocalPlayer(string playerName, string avatarId = null)
+        {
+            if (CurrentRoom == null || CurrentRoom.Status != "lobby" || CurrentRoom.Players.Count >= 7)
+            {
+                return null;
+            }
+
+            int humanCount = CurrentRoom.Players.Count(p => p.IsBot != true);
+            string resolvedName = string.IsNullOrWhiteSpace(playerName)
+                ? $"Adventurer {humanCount + 1}"
+                : playerName.Trim();
+
+            string resolvedAvatar = avatarId;
+            if (string.IsNullOrWhiteSpace(resolvedAvatar))
+            {
+                var usedAvatars = new HashSet<string>(
+                    CurrentRoom.Players.Select(p => p.Avatar).Where(a => !string.IsNullOrEmpty(a)),
+                    StringComparer.OrdinalIgnoreCase);
+                AvatarPreset unused = AvatarCatalog.DefaultAvatars.FirstOrDefault(a => !usedAvatars.Contains(a.Id));
+                resolvedAvatar = unused != null
+                    ? unused.Id
+                    : AvatarCatalog.DefaultAvatars[CurrentRoom.Players.Count % AvatarCatalog.DefaultAvatars.Count].Id;
+            }
+
+            var localPlayer = new RoomPlayer
+            {
+                Id = $"local_p_{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}_{CurrentRoom.Players.Count}",
+                Name = resolvedName,
+                Avatar = resolvedAvatar,
+                Color = SeatColors[CurrentRoom.Players.Count % SeatColors.Length],
+                IsHost = false,
+                IsGM = false,
+                IsReady = true,
+                IsBot = false,
+                ConnectionStatus = PlayerConnectionStatus.connected
+            };
+
+            CurrentRoom.Players.Add(localPlayer);
+            BumpRevision(CurrentRoom);
+            ResetClockAnchor(CurrentRoom.GameState?.Clock);
+            OnRoomUpdated?.Invoke(CurrentRoom);
+            return localPlayer;
         }
 
         public void AddBot()
@@ -611,6 +656,23 @@ namespace Athanasia.Networking
                 _clockAnchorIsRunning = false;
             }
 
+            // 1b. Active timed challenge / Sangga window 1-second tick
+            if (HasActiveTimedWindow(state))
+            {
+                _activeModalTickAccum += deltaTime;
+                if (_activeModalTickAccum >= 1f)
+                {
+                    _activeModalTickAccum -= 1f;
+                    DispatchCommand(new GameCommand { Type = GameCommandType.CLOCK_TICK });
+                    state = CurrentRoom.GameState;
+                    if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER) return;
+                }
+            }
+            else
+            {
+                _activeModalTickAccum = 0f;
+            }
+
             // 2. Automatic bot decision execution
             if (AutoRunBots && ShouldBotActNow(state))
             {
@@ -637,6 +699,15 @@ namespace Athanasia.Networking
             CurrentRoom = null;
             _rooms.Clear();
             SetConnectionState(TransportConnectionState.Disconnected);
+        }
+
+        private static bool HasActiveTimedWindow(GameState state)
+        {
+            if (state == null) return false;
+            return state.SanggaWindow != null ||
+                   (state.Phase == GamePhase.SPACE_RESOLUTION && state.ActivePagsubok != null && state.ActivePagsubok.HasTimedOut != true) ||
+                   (state.Phase == GamePhase.GATE_DEDUCTION && state.ActiveGateAttempt != null && state.ActiveGateAttempt.HasTimedOut != true && state.ActiveGateAttempt.AwaitingHostConfirmation != true) ||
+                   (state.Phase == GamePhase.FINAL_CHALLENGE && state.ActiveHulingHamon != null && state.ActiveHulingHamon.HasTimedOut != true);
         }
 
         private bool ShouldBotActNow(GameState state)

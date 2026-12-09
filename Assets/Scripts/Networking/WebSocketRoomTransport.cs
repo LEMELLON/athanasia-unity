@@ -52,6 +52,7 @@ namespace Athanasia.Networking
         private string _sessionToken;
         private float _heartbeatAccumulator;
         private float _botThinkTimer;
+        private float _activeModalTickAccum;
         private DeterministicRng _botRng;
         private bool _disposed;
 
@@ -78,6 +79,78 @@ namespace Athanasia.Networking
         public event Action<TransportConnectionState> OnConnectionStateChanged;
         public event Action<string> OnError;
         public event Action<IReadOnlyList<GamePresentationEvent>> OnPresentationEvents;
+
+        public static string NormalizeHttpBaseUrl(string serverBaseUrl)
+        {
+            if (string.IsNullOrWhiteSpace(serverBaseUrl)) return "http://localhost:3000";
+            string trimmed = serverBaseUrl.Trim().TrimEnd('/');
+            if (trimmed.StartsWith("ws://", StringComparison.OrdinalIgnoreCase))
+                return "http://" + trimmed.Substring(5).Replace("/ws", "");
+            if (trimmed.StartsWith("wss://", StringComparison.OrdinalIgnoreCase))
+                return "https://" + trimmed.Substring(6).Replace("/ws", "");
+            if (trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+                trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+                return trimmed;
+            return "http://" + trimmed;
+        }
+
+        public static async Task<(bool ok, string message)> CheckHealthAsync(string serverBaseUrl)
+        {
+            string baseUrl = NormalizeHttpBaseUrl(serverBaseUrl);
+            try
+            {
+                using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(4) };
+                HttpResponseMessage resp = await client.GetAsync(baseUrl + "/api/health");
+                string text = await resp.Content.ReadAsStringAsync();
+                if (!resp.IsSuccessStatusCode)
+                {
+                    return (false, $"HTTP {(int)resp.StatusCode} from {baseUrl}");
+                }
+                JObject obj = JObject.Parse(text);
+                string engine = obj["engine"]?.Value<string>() ?? "node";
+                return (true, $"Online ({engine}) at {baseUrl}");
+            }
+            catch (Exception ex)
+            {
+                return (false, $"Unreachable ({baseUrl}): {ex.Message}");
+            }
+        }
+
+        public static async Task<List<RoomMetadata>> FetchActiveRoomsAsync(string serverBaseUrl)
+        {
+            string baseUrl = NormalizeHttpBaseUrl(serverBaseUrl);
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+            HttpResponseMessage resp = await client.GetAsync(baseUrl + "/api/rooms");
+            string text = await resp.Content.ReadAsStringAsync();
+            if (!resp.IsSuccessStatusCode)
+            {
+                throw new HttpRequestException($"HTTP {(int)resp.StatusCode} fetching rooms");
+            }
+
+            JArray arr = JArray.Parse(text);
+            var list = new List<RoomMetadata>(arr.Count);
+            foreach (JObject item in arr.OfType<JObject>())
+            {
+                int count = item["playerCount"]?.Value<int>() ?? 0;
+                var placeholders = new List<RoomPlayer>(count);
+                for (int i = 0; i < count; i++)
+                {
+                    placeholders.Add(new RoomPlayer { Id = $"p_{i}" });
+                }
+
+                list.Add(new RoomMetadata
+                {
+                    RoomCode = item["roomCode"]?.Value<string>(),
+                    Name = item["name"]?.Value<string>(),
+                    HostPlayerId = item["hostPlayerId"]?.Value<string>(),
+                    Status = item["status"]?.Value<string>() ?? "lobby",
+                    MapName = item["mapName"]?.Value<string>(),
+                    CreatedAt = item["createdAt"]?.Value<string>(),
+                    Players = placeholders
+                });
+            }
+            return list;
+        }
 
         public WebSocketRoomTransport(string serverBaseUrl = "http://localhost:3000")
         {
@@ -251,6 +324,21 @@ namespace Athanasia.Networking
                 return;
             }
 
+            // Non-host connected clients forward lightweight COMMAND_REQUEST to the Host so the Host
+            // runs GameEngine.Reduce authoritatively and broadcasts ROOM_UPDATED + presentation events.
+            if (!IsHost && _socket != null && _socket.State == WebSocketState.Open)
+            {
+                var frame = new
+                {
+                    type = "COMMAND_REQUEST",
+                    roomCode = CurrentRoom.RoomCode,
+                    playerId = LocalPlayerId,
+                    command
+                };
+                _ = SendSocketJsonAsync(frame);
+                return;
+            }
+
             GameReduceResult result = GameEngine.Reduce(CurrentRoom.GameState, command);
             if (!string.IsNullOrEmpty(result.Error))
             {
@@ -281,7 +369,7 @@ namespace Athanasia.Networking
 
             string code = CurrentRoom.RoomCode;
             GameState stateSnapshot = CurrentRoom.GameState;
-            _ = SyncCommandToServerAsync(code, command, stateSnapshot, baseRevision, nextRevision);
+            _ = SyncCommandToServerAsync(code, command, stateSnapshot, result.Events, baseRevision, nextRevision);
         }
 
         public void SendChat(RuntimeChatMessage message)
@@ -623,6 +711,22 @@ namespace Athanasia.Networking
                     _clockAnchorIsRunning = false;
                 }
 
+                if (IsHost && HasActiveTimedWindow(state))
+                {
+                    _activeModalTickAccum += deltaTime;
+                    if (_activeModalTickAccum >= 1f)
+                    {
+                        _activeModalTickAccum -= 1f;
+                        DispatchCommand(new GameCommand { Type = GameCommandType.CLOCK_TICK });
+                        state = CurrentRoom.GameState;
+                        if (state.Status == "ended" || state.Phase == GamePhase.GAME_OVER) return;
+                    }
+                }
+                else
+                {
+                    _activeModalTickAccum = 0f;
+                }
+
                 if (HostDrivesBotsAndClock && IsHost && ShouldBotActNow(state))
                 {
                     _botThinkTimer += deltaTime;
@@ -738,9 +842,10 @@ namespace Athanasia.Networking
                 if (type == "ROOM_UPDATED" || type == "SYNC_REJECTED")
                 {
                     RoomMetadata room = msg["room"]?.ToObject<RoomMetadata>();
+                    List<GamePresentationEvent> events = msg["events"]?.ToObject<List<GamePresentationEvent>>();
                     if (room != null)
                     {
-                        EnqueueRoomUpdate(room, forceApply: type == "SYNC_REJECTED");
+                        EnqueueRoomUpdate(room, forceApply: type == "SYNC_REJECTED", events: events);
                     }
                 }
                 else if (type == "CHAT_MESSAGE")
@@ -900,6 +1005,7 @@ namespace Athanasia.Networking
             string roomCode,
             GameCommand command,
             GameState gameState,
+            List<GamePresentationEvent> events,
             int baseRevision,
             int nextRevision)
         {
@@ -909,13 +1015,14 @@ namespace Athanasia.Networking
                 {
                     await SendSocketJsonAsync(new
                     {
-                        type = "COMMAND_REQUEST",
+                        type = "STATE_SYNC",
                         roomCode,
                         playerId = LocalPlayerId,
                         baseRevision,
                         revision = nextRevision,
                         command,
-                        gameState
+                        gameState,
+                        events
                     });
                 }
                 else
@@ -929,7 +1036,7 @@ namespace Athanasia.Networking
             }
         }
 
-        private void EnqueueRoomUpdate(RoomMetadata room, bool forceApply = false)
+        private void EnqueueRoomUpdate(RoomMetadata room, bool forceApply = false, List<GamePresentationEvent> events = null)
         {
             _mainThreadQueue.Enqueue(() =>
             {
@@ -940,9 +1047,19 @@ namespace Athanasia.Networking
                     return;
                 }
 
+                bool isHostSelfEcho = !forceApply &&
+                                      CurrentRoom != null &&
+                                      IsHost &&
+                                      (room.Revision ?? 0) == (CurrentRoom.Revision ?? 0);
+
                 CurrentRoom = room;
                 ResetClockAnchor(room?.GameState?.Clock);
                 OnRoomUpdated?.Invoke(room);
+
+                if (!isHostSelfEcho && events != null && events.Count > 0)
+                {
+                    OnPresentationEvents?.Invoke(events);
+                }
             });
         }
 
@@ -986,6 +1103,15 @@ namespace Athanasia.Networking
         {
             if (string.IsNullOrEmpty(message)) return;
             _mainThreadQueue.Enqueue(() => OnError?.Invoke(message));
+        }
+
+        private static bool HasActiveTimedWindow(GameState state)
+        {
+            if (state == null) return false;
+            return state.SanggaWindow != null ||
+                   (state.Phase == GamePhase.SPACE_RESOLUTION && state.ActivePagsubok != null && state.ActivePagsubok.HasTimedOut != true) ||
+                   (state.Phase == GamePhase.GATE_DEDUCTION && state.ActiveGateAttempt != null && state.ActiveGateAttempt.HasTimedOut != true && state.ActiveGateAttempt.AwaitingHostConfirmation != true) ||
+                   (state.Phase == GamePhase.FINAL_CHALLENGE && state.ActiveHulingHamon != null && state.ActiveHulingHamon.HasTimedOut != true);
         }
 
         private static bool ShouldBotActNow(GameState state)

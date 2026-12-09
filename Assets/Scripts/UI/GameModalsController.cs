@@ -549,6 +549,10 @@ namespace Athanasia.UI
                 key.style.marginTop = 8;
                 promptBox.Add(key);
             }
+            else if (!isDedicatedGM && !string.IsNullOrEmpty(pag.Card?.SampleAnswer))
+            {
+                AddVerifierAnswerToggle(promptBox, pag.Card.SampleAnswer);
+            }
             body.Add(promptBox);
 
             body.Add(BuildLiveSubmittedFeedBox(pag.SubmittedAnswerText ?? latestAnswer?.Text));
@@ -652,6 +656,10 @@ namespace Athanasia.UI
                 key.style.marginTop = 8;
                 promptBox.Add(key);
             }
+            else if (!isDedicatedGM && !string.IsNullOrEmpty(hh.Card?.SampleAnswer))
+            {
+                AddVerifierAnswerToggle(promptBox, hh.Card.SampleAnswer);
+            }
             body.Add(promptBox);
 
             body.Add(BuildLiveSubmittedFeedBox(hh.SubmittedAnswerText ?? latestAnswer?.Text));
@@ -712,6 +720,32 @@ namespace Athanasia.UI
                 wait.style.fontSize = 12;
                 footer.Add(wait);
             }
+        }
+
+        private static void AddVerifierAnswerToggle(VisualElement promptBox, string sampleAnswer)
+        {
+            var keyLbl = new Label($"Verifier Answer Key: {sampleAnswer}");
+            keyLbl.AddToClassList("font-mono");
+            keyLbl.style.fontSize = 11;
+            keyLbl.style.color = new Color(0.784f, 0.573f, 0.227f);
+            keyLbl.style.whiteSpace = WhiteSpace.Normal;
+            keyLbl.style.marginTop = 6;
+            keyLbl.style.display = DisplayStyle.None;
+
+            bool shown = false;
+            var toggleBtn = new Button { text = "Reveal Answer Key (For Verifier)" };
+            toggleBtn.AddToClassList("btn-ghost");
+            toggleBtn.style.marginTop = 8;
+            toggleBtn.style.fontSize = 11;
+            toggleBtn.clicked += () =>
+            {
+                shown = !shown;
+                keyLbl.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
+                toggleBtn.text = shown ? "Hide Answer Key" : "Reveal Answer Key (For Verifier)";
+            };
+
+            promptBox.Add(toggleBtn);
+            promptBox.Add(keyLbl);
         }
 
         private void BuildSanggaBanner(GameState state, bool isHost, string effectivePlayerId, bool isMyTurn)

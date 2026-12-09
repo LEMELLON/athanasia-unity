@@ -212,10 +212,44 @@
               <ui:TextField name="crm-room-name-input" max-length="32" value="Datu Ligaya's Match" class="athanasia-input" />
             </ui:VisualElement>
 
-            <!-- Server URL -->
+            <!-- Server Hosting Mode -->
             <ui:VisualElement class="crm-section">
+              <ui:Label text="Server Hosting" class="crm-label" />
+              <ui:VisualElement class="crm-role-row">
+                <ui:Button name="crm-server-embedded-btn" class="crm-choice-card crm-choice-card--selected">
+                  <ui:VisualElement class="crm-choice-head" picking-mode="Ignore">
+                    <ui:VisualElement class="crm-choice-title-row" picking-mode="Ignore">
+                      <ui:VisualElement name="crm-server-embedded-icon" class="icon-16 crm-choice-icon" picking-mode="Ignore" />
+                      <ui:Label text="Built-in Unity Server" class="crm-choice-title font-serif" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="crm-check-dot" picking-mode="Ignore" />
+                  </ui:VisualElement>
+                  <ui:Label text="Zero setup • Hosts right inside Unity for LAN / Wi-Fi / Tailscale play." class="crm-choice-desc text-ash" picking-mode="Ignore" />
+                </ui:Button>
+
+                <ui:Button name="crm-server-external-btn" class="crm-choice-card">
+                  <ui:VisualElement class="crm-choice-head" picking-mode="Ignore">
+                    <ui:VisualElement class="crm-choice-title-row" picking-mode="Ignore">
+                      <ui:VisualElement name="crm-server-external-icon" class="icon-16 crm-choice-icon" picking-mode="Ignore" />
+                      <ui:Label text="External Server URL" class="crm-choice-title font-serif" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="crm-check-dot" picking-mode="Ignore" />
+                  </ui:VisualElement>
+                  <ui:Label text="Connect to a Node server.ts or cloud Render relay for internet crossplay." class="crm-choice-desc text-ash" picking-mode="Ignore" />
+                </ui:Button>
+              </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- External Server URL (hidden when Built-in Unity Server is selected) -->
+            <ui:VisualElement name="crm-ws-url-section" class="crm-section">
               <ui:Label text="Online Server URL" class="crm-label" />
-              <ui:TextField name="crm-ws-url-input" value="http://localhost:3000" class="athanasia-input" />
+              <ui:VisualElement class="crm-url-row">
+                <ui:TextField name="crm-ws-url-input" value="http://localhost:3000" class="athanasia-input crm-url-input" />
+                <ui:Button name="crm-test-server-btn" class="btn-stone crm-test-btn">
+                  <ui:Label text="Test Server" class="hub-btn-label-light" picking-mode="Ignore" />
+                </ui:Button>
+              </ui:VisualElement>
+              <ui:Label name="crm-server-status-label" text="" class="crm-server-status font-mono text-ash" />
             </ui:VisualElement>
 
             <!-- Host Role -->

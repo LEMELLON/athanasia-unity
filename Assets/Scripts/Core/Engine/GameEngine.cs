@@ -402,7 +402,7 @@ namespace Athanasia.Core.Engine
 
                 case GameCommandType.CLOCK_TICK:
                 {
-                    return HandleClockTick(state, events);
+                    return HandleClockTick(state, rng, events);
                 }
 
                 case GameCommandType.PAUSE_GAME:
@@ -453,6 +453,39 @@ namespace Athanasia.Core.Engine
                     if (activePlayer.SkipCounter > 0)
                     {
                         return Reduce(inputState, new GameCommand { Type = GameCommandType.SKIP_TURN_CONSUME });
+                    }
+
+                    if (activePlayer.PendingTileTrigger.HasValue)
+                    {
+                        int pendingPos = activePlayer.PendingTileTrigger.Value;
+                        activePlayer.PendingTileTrigger = null;
+                        if (pendingPos == activePlayer.Position &&
+                            state.Board?.Spaces != null &&
+                            pendingPos >= 0 &&
+                            pendingPos < state.Board.Spaces.Count)
+                        {
+                            SpaceKind pendingKind = state.Board.Spaces[pendingPos].Kind;
+                            if (pendingKind == SpaceKind.pagsubok || pendingKind == SpaceKind.kapalaran)
+                            {
+                                activePlayer.CardsPlayedThisTurn = 0;
+                                state.Clock.IsRunning = true;
+                                state.Clock.StartedAtRoll = true;
+                                state.RngSeed = nextRngSeed;
+                                state.ActionLog.Add(MakeLog(
+                                    LogCategory.system,
+                                    $"✨ Displaced tile effect triggered on {activePlayer.Name}'s turn at space {pendingPos}.",
+                                    activePlayer.Id));
+                                var displacedMove = new MoveResolution
+                                {
+                                    FromPosition = pendingPos,
+                                    ToPosition = pendingPos,
+                                    Path = new List<int> { pendingPos },
+                                    CrossedGateIds = new List<string>(),
+                                    TriggeredSpaceKind = pendingKind,
+                                };
+                                return ResolveLandingSpace(state, displacedMove, rng, events);
+                            }
+                        }
                     }
 
                     int roll = rng.NextDieRoll();
@@ -798,6 +831,14 @@ namespace Athanasia.Core.Engine
                     .ToList(),
                 rng);
 
+            var shuffledPagsubok = DeterministicRng.Shuffle(
+                CardsDatabase.PagsubokCards.Select(c => c.Id).ToList(),
+                rng);
+
+            var shuffledHulingHamon = DeterministicRng.Shuffle(
+                CardsDatabase.HulingHamonCards.Select(c => c.Id).ToList(),
+                rng);
+
             var biyayaPool = new List<BiyayaCardId>();
             foreach (var id in AllBiyayaIds)
             {
@@ -840,7 +881,7 @@ namespace Athanasia.Core.Engine
             }
 
             int highestRoll = -1;
-            string highestPlayerId = playerIds[0];
+            var tiedHighestPlayers = new List<string>();
             var rollResults = new Dictionary<string, int>();
 
             foreach (string pid in playerIds)
@@ -850,9 +891,18 @@ namespace Athanasia.Core.Engine
                 if (r > highestRoll)
                 {
                     highestRoll = r;
-                    highestPlayerId = pid;
+                    tiedHighestPlayers.Clear();
+                    tiedHighestPlayers.Add(pid);
+                }
+                else if (r == highestRoll)
+                {
+                    tiedHighestPlayers.Add(pid);
                 }
             }
+
+            string highestPlayerId = tiedHighestPlayers.Count > 0
+                ? tiedHighestPlayers[rng.NextInt(tiedHighestPlayers.Count)]
+                : playerIds[0];
 
             int startIdx = playerIds.IndexOf(highestPlayerId);
             var rotatedTurnOrder = new List<string>(playerIds.Count);
@@ -870,6 +920,8 @@ namespace Athanasia.Core.Engine
             state.TurnDirection = 1;
             state.Decks.Kapalaran = shuffledKapalaran;
             state.Decks.Pahiwatig = shuffledPahiwatig;
+            state.Decks.Pagsubok = shuffledPagsubok;
+            state.Decks.HulingHamon = shuffledHulingHamon;
             state.Decks.Biyaya = shuffledBiyaya;
             int totalSecs = state.HostOptions.ClockLengthMinutes * 60;
             state.Clock.TotalSeconds = totalSecs;
@@ -894,7 +946,10 @@ namespace Athanasia.Core.Engine
             return new GameReduceResult { State = state, Events = events };
         }
 
-        private static GameReduceResult HandleClockTick(GameState state, List<GamePresentationEvent> events)
+        private static GameReduceResult HandleClockTick(
+            GameState state,
+            DeterministicRng rng,
+            List<GamePresentationEvent> events)
         {
             if (!string.Equals(state.Status, "playing", StringComparison.Ordinal))
             {
@@ -931,6 +986,18 @@ namespace Athanasia.Core.Engine
                 }
 
                 state.Clock.RemainingSeconds = newSec;
+            }
+
+            if (state.SanggaWindow != null)
+            {
+                state.SanggaWindow.TimeoutMs = Math.Max(0, state.SanggaWindow.TimeoutMs - 1000);
+                if (state.SanggaWindow.TimeoutMs <= 0)
+                {
+                    state.ActionLog.Add(MakeLog(
+                        LogCategory.card,
+                        "⌛ Sangga reaction window expired — threat takes effect."));
+                    return HandleDeclineSangga(state, rng, events);
+                }
             }
 
             if (state.Phase == GamePhase.SPACE_RESOLUTION &&
@@ -1320,7 +1387,12 @@ namespace Athanasia.Core.Engine
                     !state.Players.TryGetValue(command.TargetPlayerId, out targetPlayer) ||
                     targetPlayer.Id == activePlayer.Id)
                 {
-                    return new GameReduceResult { State = state, Events = events };
+                    return new GameReduceResult
+                    {
+                        State = state,
+                        Events = events,
+                        Error = "Select a valid target adventurer."
+                    };
                 }
 
                 var currentSpace = state.Board?.Spaces != null && activePlayer.Position < state.Board.Spaces.Count
@@ -1332,7 +1404,12 @@ namespace Athanasia.Core.Engine
 
                 if (currentSpace == null || targetSpace == null || currentSpace.RealmIndex != targetSpace.RealmIndex)
                 {
-                    return new GameReduceResult { State = state, Events = events };
+                    return new GameReduceResult
+                    {
+                        State = state,
+                        Events = events,
+                        Error = "Target must be another adventurer in the same realm."
+                    };
                 }
             }
 
@@ -1468,6 +1545,17 @@ namespace Athanasia.Core.Engine
             GameCommand command,
             List<GamePresentationEvent> events)
         {
+            if (state.SanggaWindow != null ||
+                (state.Phase != GamePhase.CARD_WINDOW && state.Phase != GamePhase.TURN_START))
+            {
+                return new GameReduceResult
+                {
+                    State = state,
+                    Events = events,
+                    Error = "Haunt can only be cast during your turn before/after rolling (not during an active challenge)."
+                };
+            }
+
             if (!state.Players.TryGetValue(state.ActivePlayerId, out var anino) ||
                 anino.Role != PlayerRole.anino ||
                 anino.HauntUses <= 0 ||
@@ -1746,8 +1834,7 @@ namespace Athanasia.Core.Engine
             }
             else if (nextSpace.Kind == SpaceKind.aetherya)
             {
-                string hamonId = state.Decks.HulingHamon.Count > 0 ? state.Decks.HulingHamon[0] : "huling_hamon_1";
-                var card = CardsDatabase.GetHulingHamonById(hamonId) ?? CardsDatabase.HulingHamonCards[0];
+                var card = DrawNextHulingHamonCard(state);
                 state.Phase = GamePhase.FINAL_CHALLENGE;
                 state.ActiveHulingHamon = new ActiveHulingHamon
                 {
@@ -1934,8 +2021,7 @@ namespace Athanasia.Core.Engine
             if (moveRes.ReachedAetherya ||
                 (state.Board?.Spaces != null && finalPosition == state.Board.Spaces.Count - 2))
             {
-                string cardId = state.Decks.HulingHamon.Count > 0 ? state.Decks.HulingHamon[0] : "huling_hamon_1";
-                var card = CardsDatabase.GetHulingHamonById(cardId) ?? CardsDatabase.HulingHamonCards[0];
+                var card = DrawNextHulingHamonCard(state);
 
                 state.Phase = GamePhase.FINAL_CHALLENGE;
                 state.ActiveHulingHamon = new ActiveHulingHamon
@@ -1970,8 +2056,7 @@ namespace Athanasia.Core.Engine
             {
                 case SpaceKind.pagsubok:
                 {
-                    string cardId = state.Decks.Pagsubok.Count > 0 ? state.Decks.Pagsubok[0] : "pagsubok_1";
-                    var card = CardsDatabase.GetPagsubokById(cardId) ?? CardsDatabase.PagsubokCards[0];
+                    var card = DrawNextPagsubokCard(state);
 
                     state.Phase = GamePhase.SPACE_RESOLUTION;
                     state.ActivePagsubok = new ActivePagsubok
@@ -2193,7 +2278,12 @@ namespace Athanasia.Core.Engine
                         if (player.BiyayaHand.Count > 0)
                         {
                             var given = player.BiyayaHand[0];
-                            var recipient = state.Players.Values.FirstOrDefault(p => p.Id != player.Id);
+                            string nextPid = GetNextPlayerId(state);
+                            PlayerState recipient = !string.IsNullOrEmpty(nextPid) &&
+                                                    nextPid != player.Id &&
+                                                    state.Players.TryGetValue(nextPid, out var nextCandidate)
+                                ? nextCandidate
+                                : state.Players.Values.FirstOrDefault(p => p.Id != player.Id);
                             if (recipient != null)
                             {
                                 player.BiyayaHand.RemoveAt(0);
@@ -2230,6 +2320,32 @@ namespace Athanasia.Core.Engine
 
             state.Phase = GamePhase.CARD_WINDOW;
             return new GameReduceResult { State = state, Events = events };
+        }
+
+        private static PagsubokCard DrawNextPagsubokCard(GameState state)
+        {
+            if (state.Decks?.Pagsubok != null && state.Decks.Pagsubok.Count > 0)
+            {
+                string id = state.Decks.Pagsubok[0];
+                state.Decks.Pagsubok.RemoveAt(0);
+                state.Decks.Pagsubok.Add(id);
+                var card = CardsDatabase.GetPagsubokById(id);
+                if (card != null) return card;
+            }
+            return CardsDatabase.PagsubokCards[0];
+        }
+
+        private static HulingHamonCard DrawNextHulingHamonCard(GameState state)
+        {
+            if (state.Decks?.HulingHamon != null && state.Decks.HulingHamon.Count > 0)
+            {
+                string id = state.Decks.HulingHamon[0];
+                state.Decks.HulingHamon.RemoveAt(0);
+                state.Decks.HulingHamon.Add(id);
+                var card = CardsDatabase.GetHulingHamonById(id);
+                if (card != null) return card;
+            }
+            return CardsDatabase.HulingHamonCards[0];
         }
 
         private static string GetNextPlayerId(GameState state)

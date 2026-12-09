@@ -64,6 +64,8 @@ namespace Athanasia.UI
 
         private IRoomTransport _activeTransport;
         private LocalRoomTransport _sharedLocalTransport;
+        private EmbeddedHostServer _embeddedServer;
+        private string _lastServerUrl = "http://localhost:3000";
         private MapDefinition _loadedBoardMap;
         private bool _isPassAndPlay;
         private bool _initialized;
@@ -114,6 +116,7 @@ namespace Athanasia.UI
             _hudBreakpoints.Detach();
             _editorBreakpoints.Detach();
             DisposeActiveTransport();
+            StopEmbeddedServer();
             UnwireViewEvents();
         }
 
@@ -258,6 +261,7 @@ namespace Athanasia.UI
         }
 
         public async void CreateOnlineRoom(
+            bool hostEmbeddedServer,
             string wsUrl,
             string roomName,
             MapDefinition map,
@@ -269,8 +273,29 @@ namespace Athanasia.UI
 
             try
             {
-                _hubController?.ShowStatus("Connecting to server and creating room...");
-                var ws = new WebSocketRoomTransport(wsUrl);
+                string targetUrl = wsUrl;
+                string lanShareUrl = null;
+                StopEmbeddedServer();
+
+                if (hostEmbeddedServer)
+                {
+                    _hubController?.ShowStatus("Starting built-in Unity server...");
+                    _embeddedServer = new EmbeddedHostServer();
+                    if (!_embeddedServer.Start(3000))
+                    {
+                        _hubController?.ShowStatus("Failed to bind a local server port.", true);
+                        return;
+                    }
+                    targetUrl = _embeddedServer.LoopbackUrl;
+                    lanShareUrl = _embeddedServer.LanUrl;
+                }
+                else
+                {
+                    _hubController?.ShowStatus("Connecting to server and creating room...");
+                }
+
+                _lastServerUrl = targetUrl;
+                var ws = new WebSocketRoomTransport(targetUrl);
                 SetTransport(ws, isPassAndPlay: false);
 
                 await ws.CreateRoom(
@@ -281,10 +306,13 @@ namespace Athanasia.UI
                     string.IsNullOrWhiteSpace(gmMode) ? "player" : gmMode,
                     hostOptions ?? CardsDatabase.CreateDefaultHostOptions());
 
+                _lobbyController?.SetHostedServerUrl(lanShareUrl);
+                _hubController?.ShowStatus(null);
                 ShowScreen(AppScreen.RoomLobby);
             }
             catch (Exception ex)
             {
+                StopEmbeddedServer();
                 _hubController?.ShowStatus($"Create Online Room failed: {ex.Message}", true);
             }
         }
@@ -300,9 +328,11 @@ namespace Athanasia.UI
 
             try
             {
+                _lastServerUrl = wsUrl;
                 _hubController?.ShowStatus($"Joining room {roomCode}...");
                 var ws = new WebSocketRoomTransport(wsUrl);
                 SetTransport(ws, isPassAndPlay: false);
+                _lobbyController?.SetHostedServerUrl(null);
 
                 RoomMetadata joined = await ws.JoinRoom(roomCode, CurrentUser);
                 if (joined != null && joined.Status == "playing" && joined.GameState != null)
@@ -371,8 +401,17 @@ namespace Athanasia.UI
                 try { await _activeTransport.LeaveRoom(); } catch { }
             }
 
+            _lobbyController?.SetHostedServerUrl(null);
+            StopEmbeddedServer();
             _loadedBoardMap = null;
             ShowScreen(AppScreen.RoomHub);
+        }
+
+        private void StopEmbeddedServer()
+        {
+            if (_embeddedServer == null) return;
+            try { _embeddedServer.Dispose(); } catch { }
+            _embeddedServer = null;
         }
 
         public void SetTransport(IRoomTransport transport, bool isPassAndPlay)
@@ -443,26 +482,26 @@ namespace Athanasia.UI
             string mapsDir = Path.Combine(Application.persistentDataPath, "Maps");
             if (!Directory.Exists(mapsDir)) return;
 
-            var rooms = new List<RoomMetadata>();
+            MapDefinition latestMap = null;
+            DateTime latestWrite = DateTime.MinValue;
             foreach (string file in Directory.GetFiles(mapsDir, "*.json"))
             {
                 try
                 {
+                    DateTime wt = File.GetLastWriteTimeUtc(file);
                     var map = JsonConvert.DeserializeObject<MapDefinition>(File.ReadAllText(file));
-                    if (map != null)
+                    if (map != null && wt >= latestWrite)
                     {
-                        rooms.Add(new RoomMetadata
-                        {
-                            RoomCode = "CUSTOM",
-                            Name = string.IsNullOrEmpty(map.Name) ? Path.GetFileNameWithoutExtension(file) : map.Name,
-                            Map = map,
-                            MapName = map.Name,
-                            MapSource = "saved",
-                            Status = "lobby"
-                        });
+                        latestWrite = wt;
+                        latestMap = map;
                     }
                 }
                 catch { }
+            }
+
+            if (latestMap != null)
+            {
+                _hubController.RefreshCustomMaps(latestMap);
             }
         }
 
@@ -543,9 +582,19 @@ namespace Athanasia.UI
         private string ResolveEffectiveLocalPlayerId(RoomMetadata room)
         {
             string localId = _activeTransport != null ? _activeTransport.LocalPlayerId : CurrentUser?.Id;
-            if (_isPassAndPlay && room?.GameState != null && !string.IsNullOrEmpty(room.GameState.ActivePlayerId))
+            if (_isPassAndPlay && room?.GameState != null)
             {
-                if (room.GameState.Players != null &&
+                if (room.GameState.SanggaWindow != null &&
+                    !string.IsNullOrEmpty(room.GameState.SanggaWindow.TargetPlayerId) &&
+                    room.GameState.Players != null &&
+                    room.GameState.Players.TryGetValue(room.GameState.SanggaWindow.TargetPlayerId, out PlayerState sTarget) &&
+                    !(sTarget.IsBot ?? false))
+                {
+                    return sTarget.Id;
+                }
+
+                if (!string.IsNullOrEmpty(room.GameState.ActivePlayerId) &&
+                    room.GameState.Players != null &&
                     room.GameState.Players.TryGetValue(room.GameState.ActivePlayerId, out PlayerState active) &&
                     !(active.IsBot ?? false))
                 {
@@ -604,11 +653,12 @@ namespace Athanasia.UI
                 _hubController.OnOpenMapEditorRequested += HandleOpenMapEditorRequested;
                 _hubController.OnQuickPlayOfflineRequested += StartQuickPlayOffline;
                 _hubController.OnPassAndPlayRequested += StartPassAndPlayLobby;
-                _hubController.OnCreateOnlineRoomRequested += HandleCreateOnlineRoomSimple;
                 _hubController.OnCreateOnlineRoomWithOptionsRequested += CreateOnlineRoom;
                 _hubController.OnJoinOnlineRoomRequested += JoinOnlineRoom;
                 _hubController.OnJoinLocalRoomRequested += JoinLocalRoom;
                 _hubController.OnRejoinRequested += RequestRejoin;
+                _hubController.OnRefreshRoomsRequested += HandleRefreshRoomsRequested;
+                _hubController.OnRecentRoomSelected += HandleRecentRoomSelected;
             }
 
             if (_lobbyController != null)
@@ -641,11 +691,12 @@ namespace Athanasia.UI
                 _hubController.OnOpenMapEditorRequested -= HandleOpenMapEditorRequested;
                 _hubController.OnQuickPlayOfflineRequested -= StartQuickPlayOffline;
                 _hubController.OnPassAndPlayRequested -= StartPassAndPlayLobby;
-                _hubController.OnCreateOnlineRoomRequested -= HandleCreateOnlineRoomSimple;
                 _hubController.OnCreateOnlineRoomWithOptionsRequested -= CreateOnlineRoom;
                 _hubController.OnJoinOnlineRoomRequested -= JoinOnlineRoom;
                 _hubController.OnJoinLocalRoomRequested -= JoinLocalRoom;
                 _hubController.OnRejoinRequested -= RequestRejoin;
+                _hubController.OnRefreshRoomsRequested -= HandleRefreshRoomsRequested;
+                _hubController.OnRecentRoomSelected -= HandleRecentRoomSelected;
             }
 
             if (_lobbyController != null)
@@ -667,9 +718,28 @@ namespace Athanasia.UI
             }
         }
 
-        private void HandleCreateOnlineRoomSimple(string wsUrl, string roomName, MapDefinition map, string mapSource)
+        private async void HandleRefreshRoomsRequested(string wsUrl)
         {
-            CreateOnlineRoom(wsUrl, roomName, map, mapSource, "player", CardsDatabase.CreateDefaultHostOptions());
+            if (_hubController == null) return;
+            try
+            {
+                _lastServerUrl = string.IsNullOrWhiteSpace(wsUrl) ? _lastServerUrl : wsUrl;
+                List<RoomMetadata> rooms = await WebSocketRoomTransport.FetchActiveRoomsAsync(_lastServerUrl);
+                _hubController.SetRecentRooms(rooms);
+                _hubController.ShowStatus(rooms.Count == 0
+                    ? $"Connected to {_lastServerUrl} — no active rooms yet."
+                    : $"Found {rooms.Count} active room(s) on {_lastServerUrl}.");
+            }
+            catch (Exception ex)
+            {
+                _hubController.ShowStatus($"Could not list rooms: {ex.Message}", true);
+            }
+        }
+
+        private void HandleRecentRoomSelected(RoomMetadata room)
+        {
+            if (room == null || string.IsNullOrWhiteSpace(room.RoomCode)) return;
+            JoinOnlineRoom(_lastServerUrl, room.RoomCode);
         }
 
         private void HandleProfileSaved(UserProfile profile)

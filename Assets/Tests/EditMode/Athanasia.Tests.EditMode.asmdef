@@ -3,6 +3,7 @@
   "rootNamespace": "Athanasia.Tests.EditMode",
   "references": [
     "Athanasia.Core",
+    "Athanasia.Runtime",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

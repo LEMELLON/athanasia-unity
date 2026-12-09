@@ -7,6 +7,8 @@ using NUnit.Framework;
 
 namespace Athanasia.Tests.EditMode
 {
+    using Board = Athanasia.Core.Models.Board;
+
     [TestFixture]
     public class BoardAndMapTests
     {
